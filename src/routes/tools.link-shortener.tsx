@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { buildPageMeta, toolBySlug, SITE_URL } from "@/lib/seo";
 import { tools } from "@/lib/tools";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { Copy, Download, Link as LinkIcon, Loader2, Trash2, ExternalLink, Clock } from "lucide-react";
 
@@ -63,6 +63,56 @@ const WORKER_URL = "https://link-shortener.skycally-tools.workers.dev";
 const LS_KEY = "skycally:link-history";
 const MAX_HISTORY = 15;
 
+// Cloudflare Turnstile (bot protection). The site key is public by design;
+// the secret key lives only in the Worker as the TURNSTILE_SECRET secret.
+const TURNSTILE_SITE_KEY = "0x4AAAAAAGUR-IRI6JsWFp4W";
+const TURNSTILE_SCRIPT_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+interface TurnstileApi {
+  render: (
+    container: HTMLElement,
+    options: {
+      sitekey: string;
+      theme?: "auto" | "light" | "dark";
+      callback?: (token: string) => void;
+      "expired-callback"?: () => void;
+      "error-callback"?: () => void;
+    },
+  ) => string;
+  reset: (widgetId?: string) => void;
+  remove: (widgetId?: string) => void;
+}
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
+
+let turnstileLoader: Promise<TurnstileApi> | null = null;
+
+function loadTurnstile(): Promise<TurnstileApi> {
+  if (typeof window === "undefined") return Promise.reject(new Error("no window"));
+  if (window.turnstile) return Promise.resolve(window.turnstile);
+  if (turnstileLoader) return turnstileLoader;
+  turnstileLoader = new Promise<TurnstileApi>((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = TURNSTILE_SCRIPT_SRC;
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    s.onload = () => {
+      if (window.turnstile) resolve(window.turnstile);
+      else reject(new Error("turnstile unavailable"));
+    };
+    s.onerror = () => {
+      turnstileLoader = null;
+      reject(new Error("turnstile failed to load"));
+    };
+    document.head.appendChild(s);
+  });
+  return turnstileLoader;
+}
+
 interface HistoryItem {
   original: string;
   short: string;
@@ -89,6 +139,10 @@ function LinkShortener() {
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [copiedMain, setCopiedMain] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileFailed, setTurnstileFailed] = useState(false);
+  const turnstileBox = useRef<HTMLDivElement | null>(null);
+  const turnstileWidgetId = useRef<string | null>(null);
 
   useEffect(() => {
     try {
@@ -96,6 +150,50 @@ function LinkShortener() {
       if (saved) setHistory(JSON.parse(saved));
     } catch {}
   }, []);
+
+  // Render the Turnstile verification widget once the page has mounted.
+  useEffect(() => {
+    let cancelled = false;
+    loadTurnstile()
+      .then((api) => {
+        if (cancelled || !turnstileBox.current || turnstileWidgetId.current) return;
+        turnstileWidgetId.current = api.render(turnstileBox.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          theme: "auto",
+          callback: (token) => {
+            setTurnstileToken(token);
+            setTurnstileFailed(false);
+          },
+          "expired-callback": () => setTurnstileToken(""),
+          "error-callback": () => {
+            setTurnstileToken("");
+            setTurnstileFailed(true);
+          },
+        });
+      })
+      .catch(() => {
+        if (!cancelled) setTurnstileFailed(true);
+      });
+    return () => {
+      cancelled = true;
+      if (turnstileWidgetId.current && window.turnstile) {
+        try {
+          window.turnstile.remove(turnstileWidgetId.current);
+        } catch {}
+      }
+      turnstileWidgetId.current = null;
+    };
+  }, []);
+
+  // A Turnstile token can only be used once, so request a fresh one after each attempt.
+  const resetTurnstile = () => {
+    setTurnstileToken("");
+    if (turnstileWidgetId.current && window.turnstile) {
+      try {
+        window.turnstile.reset(turnstileWidgetId.current);
+      } catch {}
+    }
+  };
 
   const saveHistory = (items: HistoryItem[]) => {
     setHistory(items);
@@ -110,6 +208,10 @@ function LinkShortener() {
       toast.error("URL must start with http:// or https://");
       return;
     }
+    if (!turnstileToken) {
+      toast.error("Please complete the verification check first.");
+      return;
+    }
     setBusy(true);
     setShortUrl("");
     setQrDataUrl("");
@@ -117,7 +219,11 @@ function LinkShortener() {
       const res = await fetch(`${WORKER_URL}/create`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: trimmed, alias: alias.trim() || undefined }),
+        body: JSON.stringify({
+          url: trimmed,
+          alias: alias.trim() || undefined,
+          turnstileToken,
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -145,6 +251,7 @@ function LinkShortener() {
       toast.error("Connection error. Please try again.");
     } finally {
       setBusy(false);
+      resetTurnstile();
     }
   };
 
@@ -208,7 +315,7 @@ function LinkShortener() {
                 onKeyDown={(e) => e.key === "Enter" && shorten()}
               />
             </div>
-            <Button onClick={shorten} disabled={busy || !url} className="sm:w-32">
+            <Button onClick={shorten} disabled={busy || !url || !turnstileToken} className="sm:w-32">
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : "Shorten"}
             </Button>
           </div>
@@ -230,6 +337,17 @@ function LinkShortener() {
             />
             {alias && <span className="text-xs text-cyan-400 font-mono">→ go.skycally.com/{alias}</span>}
           </div>
+        </div>
+
+        {/* Verification (Cloudflare Turnstile) */}
+        <div>
+          <div ref={turnstileBox} className="min-h-[65px]" />
+          {turnstileFailed && (
+            <p className="text-xs text-red-400 mt-1">
+              The verification check could not load. Please reload the page, or disable any content blockers for this
+              site and try again.
+            </p>
+          )}
         </div>
 
         {/* Result */}
@@ -349,14 +467,16 @@ function LinkShortener() {
                   >
                     {copiedIdx === i ? "✓" : <Copy className="w-3 h-3" />}
                   </button>
-                  <button aria-label="Load"
+                  <button
+                    aria-label="Load"
                     onClick={() => loadFromHistory(item)}
                     className="p-1.5 rounded-lg hover:bg-secondary transition text-muted-foreground hover:text-foreground"
                     title="Load"
                   >
                     <ExternalLink className="w-3 h-3" />
                   </button>
-                  <button aria-label="Delete"
+                  <button
+                    aria-label="Delete"
                     onClick={() => removeFromHistory(i)}
                     className="p-1.5 rounded-lg hover:bg-secondary transition text-muted-foreground hover:text-red-400"
                     title="Delete"

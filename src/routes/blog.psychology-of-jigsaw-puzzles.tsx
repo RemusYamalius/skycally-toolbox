@@ -30,7 +30,7 @@ export const Route = createFileRoute("/blog/psychology-of-jigsaw-puzzles")({
               "@type": "Organization",
               name: "Skycally",
               url: "https://skycally.com",
-              logo: { "@type": "ImageObject", url: "https://skycally.com/favicon.ico" },
+              logo: { "@type": "ImageObject", url: "https://skycally.com/logo.png" },
             },
             url: `https://skycally.com${post.path}`,
             description: post.description,

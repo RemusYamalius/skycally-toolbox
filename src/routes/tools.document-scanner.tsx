@@ -842,12 +842,12 @@ function DocumentScanner() {
           {
             question: "Do I need to install an app?",
             answer:
-              "No. The scanner runs entirely in your browser using your device's camera and the Canvas API. It works on any modern mobile or desktop browser without installation.",
+              "No. The scanner runs in your browser using your device's camera and the Canvas API. It works on any modern mobile or desktop browser without installation.",
           },
           {
             question: "Are my scans uploaded to a server?",
             answer:
-              "No. Capturing, edge detection, perspective correction, filtering, and PDF export all run locally on your device. Your documents are never transmitted anywhere.",
+              "Not as a rule. Capturing, edge detection, perspective correction, filtering, text recognition and PDF export all run locally on your device, and your finished scans are never uploaded. The one exception: if on-device edge detection cannot find the page, the scanner sends a downscaled preview of that image (no more than 1024 pixels on its longest side) to an AI vision service that only returns the page corners. If you scan sensitive documents, crop them manually or make sure the page edges are clearly visible so the automatic detection does not need that fallback.",
           },
           {
             question: "How does the automatic edge detection work?",

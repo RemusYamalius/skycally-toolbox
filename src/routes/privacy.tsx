@@ -45,8 +45,8 @@ function PrivacyPage() {
         <h3>Client-side tools (the vast majority)</h3>
         <p>
           The majority of Skycally tools — including Image Compressor, Image Converter, PDF tools, Word Counter,
-          Password Generator, Loan Calculator, Compound Interest Calculator, and all game tools — run entirely in your
-          browser using JavaScript and WebAssembly.{" "}
+          Password Generator, Loan Calculator, Compound Interest Calculator, Document Scanner, and all game tools — run
+          entirely in your browser using JavaScript and WebAssembly.{" "}
           <strong>Your files, images, and documents are never transmitted to any server.</strong> Processing happens
           locally on your device and stops when you close the tab.
         </p>
@@ -71,12 +71,6 @@ function PrivacyPage() {
           <li>
             <strong>AI Image Generator</strong> — sends your prompt directly from your browser to Pollinations.ai, which
             generates the image.
-          </li>
-          <li>
-            <strong>Document Scanner</strong> — finds the page edges, corrects perspective, applies filters, recognizes
-            text and builds the PDF on your device. Only if on-device edge detection fails, a downscaled preview of the
-            image (at most 1024 pixels on its longest side) is sent to an AI vision service that returns the page
-            corners. Your finished scans are never uploaded.
           </li>
           <li>
             <strong>Invoice Generator</strong> — builds invoices in your browser. Only when you click "Send Invoice" are
@@ -176,9 +170,8 @@ function PrivacyPage() {
           </li>
           <li>
             <strong>AI Gateway (Lovable AI / underlying model providers)</strong> — powers our AI generation tools
-            (cover letters, resumes, emails, bios, writing assistance, and the Document Scanner's fallback page
-            detection). Prompts, text and generated results pass through this gateway to an underlying AI model
-            provider.
+            (cover letters, resumes, emails, bios, and writing assistance). Prompts, text and generated results pass
+            through this gateway to an underlying AI model provider.
           </li>
           <li>
             <strong>Pollinations.ai</strong> — generates the images for the AI Image Generator from the prompt you enter

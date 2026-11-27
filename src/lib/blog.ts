@@ -14,6 +14,7 @@ import {
   Ban,
   Image as ImageIcon,
   Share2,
+  ShieldCheck,
 } from "lucide-react";
 import type { BlogAccent } from "@/components/blog-hero";
 
@@ -127,18 +128,18 @@ export const blogPosts: BlogPost[] = [
     heroAccent: "pink",
   },
   {
-    slug: "silent-bug-costing-ad-revenue-39-pages",
-    path: "/blog/silent-bug-costing-ad-revenue-39-pages",
-    title: "The Silent Bug That Was Quietly Costing Us Ad Revenue on 39 Pages",
+    slug: "how-we-test-every-skycally-tool",
+    path: "/blog/how-we-test-every-skycally-tool",
+    title: "How We Test Every Tool Before It Goes Live on Skycally",
     description:
-      "No error, no crash, no console warning — just 39 tool pages on our own site with no ad slot at all. How we found it, why it happened, and what auditing your own site actually looks like.",
+      "Three checks before any tool is published — a phone test, more than one browser, and a privacy review — plus what we cannot promise and what to do if something breaks.",
     category: "Behind the Scenes",
-    date: "2026-08-07",
-    dateLabel: "August 7, 2026",
+    date: "2026-11-27",
+    dateLabel: "November 27, 2026",
     author: "Skycally Team",
-    ctaToolSlug: "link-shortener",
-    heroIcon: BarChart3,
-    heroAccent: "amber",
+    ctaToolSlug: "image-converter",
+    heroIcon: ShieldCheck,
+    heroAccent: "violet",
   },
   {
     slug: "how-compound-interest-actually-works",

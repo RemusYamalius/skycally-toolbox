@@ -46,130 +46,112 @@ function ArticlePage() {
   return (
     <BlogPostLayout post={post}>
       <p>
-        Search volume is the easiest number to find and the easiest one to misread. A keyword with a million monthly
-        searches looks like an obvious opportunity right up until you check who already occupies every spot on the first
-        page — and how long they've been sitting there. Before adding new tools to Skycally, we ran a proper competitive
-        analysis on our shortlist first, instead of just building whatever had the biggest search numbers attached to
-        it. Five ideas that looked genuinely promising on paper got cut, each for a slightly different reason. Here's
-        why, with the actual numbers behind each individual decision.
+        Free online tools are convenient: you need to compress a photo, merge two PDFs or shorten a link, and a search
+        result promises to do it in seconds. But "free" does not always mean "costs nothing". Sometimes the price is
+        your file, your email address, or a result you cannot actually use. The good news is that risky tools tend to
+        give themselves away. Here are seven red flags to look for, and a one-minute test you can run on any tool before
+        you trust it with something that matters.
       </p>
 
-      <h2>What we actually measured</h2>
+      <h2>1. Your file is uploaded just to be processed</h2>
       <p>
-        Search volume alone tells you demand exists, not whether that demand is reachable. For each candidate idea we
-        also checked domain authority of the sites currently ranking (a rough proxy for how hard they are to outrank),
-        how many well-optimized competitors occupy the first page rather than just one dominant player, and — where
-        available — a keyword difficulty score that estimates how competitive the ranking landscape actually is. A big
-        search number next to a page-one field of decade-old, high-authority competitors is a bad bet no matter how
-        attractive the raw volume looks; a smaller number with a beatable, mixed-authority field is usually the better
-        one. None of these signals alone is decisive — it's the combination that actually predicts whether an idea is
-        worth the build time.
+        Many tools send your file to a remote server, process it there, and send the result back. For a holiday photo
+        that may not matter. For a contract, an ID scan, a payslip or a medical letter, it matters a lot: you no longer
+        control where the copy lives or how long it stays there. The tell-tale signs are an "Uploading…" progress bar, a
+        delay that grows with the size of your file, and a tool that stops working when your connection drops. Many jobs
+        — compressing images, merging or splitting PDFs, formatting text — can be done entirely inside your browser, so
+        a tool that uploads for those tasks is choosing to.
       </p>
 
-      <h2>1. Background remover</h2>
+      <h2>2. An account wall appears after you have done the work</h2>
       <p>
-        The search volume is real and large — well into the millions of monthly searches for "remove background" and
-        related terms. The problem is who owns that space: remove.bg, a purpose-built AI background removal service,
-        dominates the results with a domain rating in the low 80s and tens of millions of monthly visits. Canva and
-        Adobe show up too. Beyond the sheer authority gap, the tool itself requires real machine learning infrastructure
-        to do well, not a simple client-side script — a much heavier technical lift than most of the tools on this site.
-        There's also a geography factor worth noting: a meaningful share of the dominant competitor's traffic comes from
-        markets that typically carry lower advertising rates, which dilutes the revenue picture even further beyond the
-        ranking difficulty itself. We passed.
+        A tool that asks you to sign up <em>before</em> you start is at least honest about it. The red flag is the tool
+        that lets you upload, adjust and process your file, then asks for an email address or a payment before you can
+        download the result. By that point you have already invested your time, and the sign-up form feels like the only
+        way out. Check whether the download is available without an account before you spend effort on a tool.
       </p>
 
-      <h2>2. PDF merge, compress, and convert tools</h2>
+      <h2>3. The output is quietly degraded or watermarked</h2>
       <p>
-        This is one of the most saturated categories on the entire internet. iLovePDF alone gets over 160 million
-        monthly visits and ranks inside the top 30 sites in the world by traffic — ahead of plenty of household-name
-        platforms. Smallpdf and PDF24 round out a market that's been fought over for a decade by well-funded,
-        well-optimized competitors. Generic "merge PDF" or "compress PDF" head terms simply aren't winnable for a new
-        entrant; only very specific format-pair conversions have any realistic long-tail opening, and even those are
-        thin. To put the scale of the leader in perspective: iLovePDF's traffic alone puts it among the top few dozen
-        most-visited sites in the world, ahead of many mainstream platforms people use daily.
+        Some free tools add a logo across your document, lower the resolution of your image, or cut a video after a few
+        seconds, and only tell you once the work is finished. If a tool does not state its limits on the page where you
+        start, treat the first result as a test and look at it closely — zoom in, check every page, play the whole file
+        — before you rely on it.
       </p>
 
-      <h2>3. Mortgage and loan calculators</h2>
+      <h2>4. The limits are hidden until you hit them</h2>
       <p>
-        High advertiser interest, high cost-per-click, genuinely appealing on a revenue-per-visitor basis. But the
-        competitive field here is calculator.net, Bankrate, NerdWallet, SmartAsset, Experian, LendingTree, and literal
-        banks — Capital One, Bank of America, U.S. Bank all have their own calculator pages backed by
-        financial-services-level content budgets and authority. One specific data point made the decision easy: a
-        generic "mortgage calculator" search carries a keyword difficulty score of 100 out of 100 by standard SEO
-        tooling — about as saturated as a keyword can get. When actual banks are competing directly for a keyword
-        alongside dedicated finance-media publishers, a general-purpose free tools site isn't bringing anything a
-        visitor can't already get from a source they'd trust more by default.
+        A daily cap, a maximum file size or a page count limit is fair if it is written next to the upload button. It
+        becomes a red flag when the limit only surfaces halfway through, especially when the next step is an upgrade
+        prompt. Honest tools say what the limits are up front, or have none.
       </p>
 
-      <h2>4. Tip calculator and age calculator</h2>
+      <h2>5. Ads that look like buttons</h2>
       <p>
-        These looked appealing precisely because they seemed simple to build fast. The catch is twofold: calculator.net
-        and Omnicalculator are deeply entrenched at the top of both, and — more importantly — the actual advertiser
-        value per click on these specific terms is low. Simple utility calculators without financial-services intent
-        behind them tend to carry low cost-per-click, meaning even a good ranking wouldn't translate into meaningful
-        revenue. High effort-to-reward ratio in both directions: hard to rank, and not worth much even if we did.
-        Estimated cost-per-click on "age calculator" specifically was well under a quarter of a dollar in our research —
-        a real ranking win there simply wouldn't move the needle financially.
+        On some tool pages, large green "Download" or "Start" buttons are actually advertisements that lead somewhere
+        else, sometimes to an installer you did not ask for. Before you click, hover over the button and read the
+        address that appears in the corner of the browser. If it points to a domain that has nothing to do with the page
+        you are on, do not click it. A real download button for a file produced by the tool usually appears only after
+        the tool finishes its work and is clearly part of the result area.
       </p>
 
-      <h2>5. Wheel of names / random picker</h2>
+      <h2>6. Permissions the tool has no reason to ask for</h2>
       <p>
-        wheelofnames.com owns this space outright, with several other established competitors filling out the rest of
-        the results. As an extra wrinkle, calculator.net — the same site dominating half the calculators on this list —
-        also ranks first for the adjacent "dice roller" term, meaning even the tool's near-neighbors were already spoken
-        for by the same handful of entrenched players. A crowded category with a thin margin left over for anyone new,
-        and one where the strongest competitor is a purpose-built, single-focus site rather than a generalist competitor
-        — usually the hardest kind to unseat.
+        A PDF merger does not need your location. A password generator does not need notifications. A QR code generator
+        does not need your camera. If a page asks for access that has nothing to do with its purpose, say no. There are
+        legitimate exceptions — a document scanner or a QR reader needs the camera, and a weather checker can use your
+        location — but the permission should always match the job.
       </p>
 
-      <h2>What a real opportunity looked like by contrast</h2>
+      <h2>7. No clear information about who runs it or what happens to your data</h2>
       <p>
-        The same research process that rejected these five also surfaced tools worth building — the difference wasn't
-        lower search volume, it was who occupied the results. A viral-quiz-style tool we ultimately built, for instance,
-        had a category leader ranking first with a domain rating in the mid-40s rather than the 70s-80s range every idea
-        above was competing against — a genuinely different, more approachable competitive picture despite similarly
-        large search interest. That gap between a domain rating in the 40s and one in the 80s is roughly the difference
-        between a realistic multi-month effort and a category that's effectively closed to new entrants no matter how
-        good the execution is.
+        Look for a privacy policy, a contact address and an about page. Then read the privacy policy against what the
+        tool does. A page that claims "100% secure" and "private" with no explanation, or a policy that says nothing
+        about uploaded files while the tool plainly uploads them, deserves caution. The words matter less than the
+        specifics: which tools process files on your device, which send data to a server, and to whom.
       </p>
 
-      <h2>The pattern across all five</h2>
+      <h2>A one-minute test: does the tool really work on your device?</h2>
+      <p>You do not have to take anyone's word for it. Try this with any tool, including ours:</p>
+      <ol>
+        <li>
+          <strong>Load the page fully</strong> and run the tool once with a harmless sample file, so the page has
+          downloaded everything it needs.
+        </li>
+        <li>
+          <strong>Turn on airplane mode</strong> (or disconnect from Wi-Fi), then run the tool again with the same or
+          another sample file.
+        </li>
+        <li>
+          <strong>If it still works</strong>, the processing is happening on your device. If it fails with a network
+          error, the tool depends on a server.
+        </li>
+      </ol>
       <p>
-        Every one of these ideas failed for a version of the same reason: high search volume was being used as the only
-        signal, when it's really only half the picture. The other half — who currently ranks, how strong their domain
-        authority is, and how much technical or content investment it would take to catch up — is what actually
-        determines whether building something is worth the time. A keyword with 300,000 searches and a beatable field of
-        mid-authority competitors is a better bet than one with 3 million searches locked down by a decade-old market
-        leader.
+        For a closer look, open your browser's developer tools (usually the F12 key), go to the Network tab, clear the
+        list and run the tool. A large upload request roughly the size of your file is a clear sign that the file left
+        your device. Keep in mind that a few tools legitimately need a server — AI writing and image tools, for example,
+        send your text or prompt to an AI provider — and that is fine when the page says so plainly.
       </p>
 
-      <h2>If you're evaluating your own idea</h2>
+      <h2>How we handle this on Skycally</h2>
       <p>
-        The same check works for any website or content idea, not just tools. Before committing real time to something,
-        look at who actually occupies the first page today, not just how big the search number is. Check whether the top
-        few results are dominated by one or two entrenched giants, or whether there's a mix of authority levels with at
-        least a couple of beatable, mid-tier competitors in the results. A crowded field with real diversity in who's
-        ranking is a realistic opportunity; a field owned top-to-bottom by decade-old, well-funded players usually
-        isn't, no matter how good the idea is on its own merits. It's a five-minute check that can save months of
-        building something that was structurally unlikely to be found.
+        Most Skycally tools run in your browser, so your files stay on your device. A few do not, and our{" "}
+        <Link to="/privacy">privacy policy</Link> lists them: the AI tools send your text or prompt to an AI provider,
+        the invoice generator sends the invoice through our server only when you choose to email it, and the link
+        shortener stores the link you create so it can redirect. You can run the offline test above on, for example, the{" "}
+        <Link to="/tools/image-compressor">Image Compressor</Link> or the{" "}
+        <Link to="/tools/password-generator">Password Generator</Link>, which both work entirely on your device. If you
+        spot a tool on our site whose behavior does not match what its page says, please{" "}
+        <Link to="/contact">tell us</Link>.
       </p>
 
-      <h2>What we built instead</h2>
+      <h2>If you have already used a tool you now doubt</h2>
       <p>
-        The same research process that ruled out these five also surfaced genuine gaps — categories with real search
-        volume where the top results were held by mid-tier, catchable competitors rather than entrenched giants. Our{" "}
-        <Link to="/tools/image-compressor">Image Compressor</Link> came directly out of that analysis: real search
-        demand, and a competitive field with beatable mid-authority sites mixed in among the bigger names, unlike the
-        fully locked-down categories above. It's the same evaluation process applied consistently — the only thing that
-        changed between a rejected idea and a shipped one was what the competitive field actually looked like once we
-        checked.
-      </p>
-
-      <p>
-        We'd rather publish a shorter list of tools that have a realistic shot at being found than a longer one built
-        purely because a keyword tool showed a big number next to it. Saying no to five plausible-looking ideas in one
-        sitting isn't a failure of the research — it's the actual point of doing it in the first place. The ideas that
-        survive this kind of scrutiny are the ones actually worth the weeks of build time that follow.
+        Do not panic, but be sensible. If you uploaded a document with sensitive information, avoid sharing more from
+        the same site and look for a delete or contact option. If you entered a password, change it everywhere you have
+        used it. If you gave a payment card for a "free trial", check your statement and cancel it. And for the next
+        sensitive file, pick a tool that works on your device and run the one-minute test first.
       </p>
 
       <div className="mt-6">

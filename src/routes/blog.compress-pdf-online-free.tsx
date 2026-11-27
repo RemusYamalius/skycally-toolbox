@@ -35,7 +35,7 @@ export const Route = createFileRoute("/blog/compress-pdf-online-free")({
               url: "https://skycally.com",
               logo: {
                 "@type": "ImageObject",
-                url: "https://skycally.com/favicon.ico",
+                url: "https://skycally.com/logo.png",
               },
             },
             url: "https://skycally.com/blog/compress-pdf-online-free",

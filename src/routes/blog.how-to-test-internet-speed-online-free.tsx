@@ -37,7 +37,7 @@ export const Route = createFileRoute("/blog/how-to-test-internet-speed-online-fr
               url: "https://skycally.com",
               logo: {
                 "@type": "ImageObject",
-                url: "https://skycally.com/favicon.ico",
+                url: "https://skycally.com/logo.png",
               },
             },
             url: `https://skycally.com${post.path}`,

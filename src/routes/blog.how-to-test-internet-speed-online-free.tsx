@@ -6,7 +6,7 @@ import { buildPageMeta } from "@/lib/seo";
 
 const post = getBlogPostBySlug("png-vs-jpeg-vs-webp")!;
 
-export const Route = createFileRoute("/blog/png-vs-jpeg-vs-webp")({
+export const Route = createFileRoute("/blog/how-to-test-internet-speed-online-free")({
   head: () => {
     const base = buildPageMeta({
       title: post.title,

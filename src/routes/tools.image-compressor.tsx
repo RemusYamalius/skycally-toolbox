@@ -311,7 +311,8 @@ function ImageCompressorPage() {
                   {/* Actions */}
                   <div className="flex items-center gap-2 shrink-0">
                     {it.status === "done" && it.out && (
-                      <button aria-label="Download compressed image"
+                      <button
+                        aria-label="Download compressed image"
                         onClick={() => downloadOne(it)}
                         className="p-2 rounded-xl border border-border bg-card hover:bg-secondary transition"
                         title="Download compressed image"
@@ -319,7 +320,8 @@ function ImageCompressorPage() {
                         <Download className="w-4 h-4" />
                       </button>
                     )}
-                    <button aria-label="Remove image"
+                    <button
+                      aria-label="Remove image"
                       onClick={() => remove(it.id)}
                       className="p-2 rounded-xl border border-border text-muted-foreground hover:text-red-400 hover:border-red-400/30 hover:bg-red-400/5 transition"
                     >
@@ -342,9 +344,9 @@ function ImageCompressorPage() {
         <Link to="/blog/png-vs-jpeg-vs-webp" className="text-[var(--cyan-brand)] hover:underline">
           PNG vs JPEG vs WebP
         </Link>
-        . Curious why this tool was worth building while others weren't? Read{" "}
+        . Wondering whether an online tool really keeps your images on your device? Read{" "}
         <Link to="/blog/why-we-rejected-5-tool-ideas" className="text-[var(--cyan-brand)] hover:underline">
-          why we rejected 5 tool ideas that looked profitable on paper
+          7 red flags in free online tools and a 1-minute privacy test
         </Link>
         .
       </p>

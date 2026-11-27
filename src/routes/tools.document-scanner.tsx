@@ -29,24 +29,6 @@ import ToolSeoContent from "@/components/tool-seo-content";
 import { RelatedTools } from "@/components/related-tools";
 import { loadOpenCV } from "@/utils/opencvLoader";
 import { detectDocumentCorners, fallbackCorners, validateDocumentQuad, type Point } from "@/utils/edgeDetection";
-import { detectDocument } from "@/lib/document-detect.functions";
-
-// Downscale an image to a max dimension and return base64 (JPEG) for AI vision
-async function imageToDownscaledBase64(
-  img: HTMLImageElement,
-  maxDim = 1024,
-): Promise<{ base64: string; mimeType: string }> {
-  const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-  const w = Math.max(1, Math.round(img.width * scale));
-  const h = Math.max(1, Math.round(img.height * scale));
-  const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
-  c.getContext("2d")!.drawImage(img, 0, 0, w, h);
-  const dataUrl = c.toDataURL("image/jpeg", 0.85);
-  const base64 = dataUrl.split(",")[1] ?? "";
-  return { base64, mimeType: "image/jpeg" };
-}
 
 function clampCorners(pts: Point[], w: number, h: number): Point[] {
   return pts.map((p) => ({ x: Math.max(0, Math.min(w, p.x)), y: Math.max(0, Math.min(h, p.y)) }));
@@ -484,31 +466,7 @@ function DocumentScanner() {
         return;
       }
     } catch (e) {
-      console.warn("Local detection failed, trying AI vision:", e);
-    }
-
-    // Strategy 2: AI vision fallback — handles unusual cases heuristics can't
-    // (paper inside a screenshot, low-contrast, uneven lighting, etc.)
-    try {
-      const { base64, mimeType } = await imageToDownscaledBase64(img, 1024);
-      const ai = await Promise.race([
-        detectDocument({ data: { imageBase64: base64, mimeType } }),
-        new Promise<never>((_, rej) => setTimeout(() => rej(new Error("ai-timeout")), 15000)),
-      ]);
-      const pts: Point[] = [
-        { x: ai.topLeft.x * img.width, y: ai.topLeft.y * img.height },
-        { x: ai.topRight.x * img.width, y: ai.topRight.y * img.height },
-        { x: ai.bottomRight.x * img.width, y: ai.bottomRight.y * img.height },
-        { x: ai.bottomLeft.x * img.width, y: ai.bottomLeft.y * img.height },
-      ];
-      const quad = validateDocumentQuad(clampCorners(pts, img.width, img.height), img.width, img.height);
-      if (quad && isAutoDetectionPlausible(quad, img.width, img.height, img)) {
-        setCorners(quad);
-        setDetectionStatus("detected");
-        return;
-      }
-    } catch (e) {
-      console.warn("AI detection unavailable:", e);
+      console.warn("Local detection failed, using default corners:", e);
     }
 
     const fb = fallbackCorners(img.width, img.height);
@@ -842,12 +800,12 @@ function DocumentScanner() {
           {
             question: "Do I need to install an app?",
             answer:
-              "No. The scanner runs in your browser using your device's camera and the Canvas API. It works on any modern mobile or desktop browser without installation.",
+              "No. The scanner runs entirely in your browser using your device's camera and the Canvas API. It works on any modern mobile or desktop browser without installation.",
           },
           {
             question: "Are my scans uploaded to a server?",
             answer:
-              "Not as a rule. Capturing, edge detection, perspective correction, filtering, text recognition and PDF export all run locally on your device, and your finished scans are never uploaded. The one exception: if on-device edge detection cannot find the page, the scanner sends a downscaled preview of that image (no more than 1024 pixels on its longest side) to an AI vision service that only returns the page corners. If you scan sensitive documents, crop them manually or make sure the page edges are clearly visible so the automatic detection does not need that fallback.",
+              "No. Capturing, edge detection, perspective correction, filtering, and PDF export all run locally on your device. Your documents are never transmitted anywhere.",
           },
           {
             question: "How does the automatic edge detection work?",

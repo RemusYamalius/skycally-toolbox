@@ -22,6 +22,7 @@ import { Route as BlogBestFreeOnlineToolsForDevelopers2025RouteImport } from './
 import { Route as BlogCompressPdfOnlineFreeRouteImport } from './routes/blog.compress-pdf-online-free'
 import { Route as BlogHowCompoundInterestActuallyWorksRouteImport } from './routes/blog.how-compound-interest-actually-works'
 import { Route as BlogHowToTestInternetSpeedOnlineFreeRouteImport } from './routes/blog.how-to-test-internet-speed-online-free'
+import { Route as BlogHowWeTestEverySkycallyToolRouteImport } from './routes/blog.how-we-test-every-skycally-tool'
 import { Route as BlogPngVsJpegVsWebpRouteImport } from './routes/blog.png-vs-jpeg-vs-webp'
 import { Route as BlogPsychologyBehindTruthOrDareRouteImport } from './routes/blog.psychology-behind-truth-or-dare'
 import { Route as BlogPsychologyOfJigsawPuzzlesRouteImport } from './routes/blog.psychology-of-jigsaw-puzzles'
@@ -267,6 +268,12 @@ const BlogHowToTestInternetSpeedOnlineFreeRoute =
   BlogHowToTestInternetSpeedOnlineFreeRouteImport.update({
     id: '/blog/how-to-test-internet-speed-online-free',
     path: '/blog/how-to-test-internet-speed-online-free',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogHowWeTestEverySkycallyToolRoute =
+  BlogHowWeTestEverySkycallyToolRouteImport.update({
+    id: '/blog/how-we-test-every-skycally-tool',
+    path: '/blog/how-we-test-every-skycally-tool',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogPngVsJpegVsWebpRoute = BlogPngVsJpegVsWebpRouteImport.update({
@@ -1177,6 +1184,7 @@ export interface FileRoutesByFullPath {
   '/blog/compress-pdf-online-free': typeof BlogCompressPdfOnlineFreeRoute
   '/blog/how-compound-interest-actually-works': typeof BlogHowCompoundInterestActuallyWorksRoute
   '/blog/how-to-test-internet-speed-online-free': typeof BlogHowToTestInternetSpeedOnlineFreeRoute
+  '/blog/how-we-test-every-skycally-tool': typeof BlogHowWeTestEverySkycallyToolRoute
   '/blog/png-vs-jpeg-vs-webp': typeof BlogPngVsJpegVsWebpRoute
   '/blog/psychology-behind-truth-or-dare': typeof BlogPsychologyBehindTruthOrDareRoute
   '/blog/psychology-of-jigsaw-puzzles': typeof BlogPsychologyOfJigsawPuzzlesRoute
@@ -1366,6 +1374,7 @@ export interface FileRoutesByTo {
   '/blog/compress-pdf-online-free': typeof BlogCompressPdfOnlineFreeRoute
   '/blog/how-compound-interest-actually-works': typeof BlogHowCompoundInterestActuallyWorksRoute
   '/blog/how-to-test-internet-speed-online-free': typeof BlogHowToTestInternetSpeedOnlineFreeRoute
+  '/blog/how-we-test-every-skycally-tool': typeof BlogHowWeTestEverySkycallyToolRoute
   '/blog/png-vs-jpeg-vs-webp': typeof BlogPngVsJpegVsWebpRoute
   '/blog/psychology-behind-truth-or-dare': typeof BlogPsychologyBehindTruthOrDareRoute
   '/blog/psychology-of-jigsaw-puzzles': typeof BlogPsychologyOfJigsawPuzzlesRoute
@@ -1556,6 +1565,7 @@ export interface FileRoutesById {
   '/blog/compress-pdf-online-free': typeof BlogCompressPdfOnlineFreeRoute
   '/blog/how-compound-interest-actually-works': typeof BlogHowCompoundInterestActuallyWorksRoute
   '/blog/how-to-test-internet-speed-online-free': typeof BlogHowToTestInternetSpeedOnlineFreeRoute
+  '/blog/how-we-test-every-skycally-tool': typeof BlogHowWeTestEverySkycallyToolRoute
   '/blog/png-vs-jpeg-vs-webp': typeof BlogPngVsJpegVsWebpRoute
   '/blog/psychology-behind-truth-or-dare': typeof BlogPsychologyBehindTruthOrDareRoute
   '/blog/psychology-of-jigsaw-puzzles': typeof BlogPsychologyOfJigsawPuzzlesRoute
@@ -1747,6 +1757,7 @@ export interface FileRouteTypes {
     | '/blog/compress-pdf-online-free'
     | '/blog/how-compound-interest-actually-works'
     | '/blog/how-to-test-internet-speed-online-free'
+    | '/blog/how-we-test-every-skycally-tool'
     | '/blog/png-vs-jpeg-vs-webp'
     | '/blog/psychology-behind-truth-or-dare'
     | '/blog/psychology-of-jigsaw-puzzles'
@@ -1936,6 +1947,7 @@ export interface FileRouteTypes {
     | '/blog/compress-pdf-online-free'
     | '/blog/how-compound-interest-actually-works'
     | '/blog/how-to-test-internet-speed-online-free'
+    | '/blog/how-we-test-every-skycally-tool'
     | '/blog/png-vs-jpeg-vs-webp'
     | '/blog/psychology-behind-truth-or-dare'
     | '/blog/psychology-of-jigsaw-puzzles'
@@ -2125,6 +2137,7 @@ export interface FileRouteTypes {
     | '/blog/compress-pdf-online-free'
     | '/blog/how-compound-interest-actually-works'
     | '/blog/how-to-test-internet-speed-online-free'
+    | '/blog/how-we-test-every-skycally-tool'
     | '/blog/png-vs-jpeg-vs-webp'
     | '/blog/psychology-behind-truth-or-dare'
     | '/blog/psychology-of-jigsaw-puzzles'
@@ -2315,6 +2328,7 @@ export interface RootRouteChildren {
   BlogCompressPdfOnlineFreeRoute: typeof BlogCompressPdfOnlineFreeRoute
   BlogHowCompoundInterestActuallyWorksRoute: typeof BlogHowCompoundInterestActuallyWorksRoute
   BlogHowToTestInternetSpeedOnlineFreeRoute: typeof BlogHowToTestInternetSpeedOnlineFreeRoute
+  BlogHowWeTestEverySkycallyToolRoute: typeof BlogHowWeTestEverySkycallyToolRoute
   BlogPngVsJpegVsWebpRoute: typeof BlogPngVsJpegVsWebpRoute
   BlogPsychologyBehindTruthOrDareRoute: typeof BlogPsychologyBehindTruthOrDareRoute
   BlogPsychologyOfJigsawPuzzlesRoute: typeof BlogPsychologyOfJigsawPuzzlesRoute
@@ -2583,6 +2597,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/how-to-test-internet-speed-online-free'
       fullPath: '/blog/how-to-test-internet-speed-online-free'
       preLoaderRoute: typeof BlogHowToTestInternetSpeedOnlineFreeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/how-we-test-every-skycally-tool': {
+      id: '/blog/how-we-test-every-skycally-tool'
+      path: '/blog/how-we-test-every-skycally-tool'
+      fullPath: '/blog/how-we-test-every-skycally-tool'
+      preLoaderRoute: typeof BlogHowWeTestEverySkycallyToolRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/png-vs-jpeg-vs-webp': {
@@ -3824,6 +3845,7 @@ const rootRouteChildren: RootRouteChildren = {
     BlogHowCompoundInterestActuallyWorksRoute,
   BlogHowToTestInternetSpeedOnlineFreeRoute:
     BlogHowToTestInternetSpeedOnlineFreeRoute,
+  BlogHowWeTestEverySkycallyToolRoute: BlogHowWeTestEverySkycallyToolRoute,
   BlogPngVsJpegVsWebpRoute: BlogPngVsJpegVsWebpRoute,
   BlogPsychologyBehindTruthOrDareRoute: BlogPsychologyBehindTruthOrDareRoute,
   BlogPsychologyOfJigsawPuzzlesRoute: BlogPsychologyOfJigsawPuzzlesRoute,

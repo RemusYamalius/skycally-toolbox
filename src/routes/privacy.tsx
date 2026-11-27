@@ -28,7 +28,7 @@ function PrivacyPage() {
     <div className="max-w-[720px] mx-auto px-4 sm:px-6 py-12 text-[16px] leading-[1.8]">
       <header className="mb-10">
         <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight leading-tight">Privacy Policy</h1>
-        <p className="mt-4 text-sm text-muted-foreground">Last updated: June 21, 2026</p>
+        <p className="mt-4 text-sm text-muted-foreground">Last updated: November 27, 2026</p>
       </header>
 
       <article className={articleClass}>
@@ -45,8 +45,8 @@ function PrivacyPage() {
         <h3>Client-side tools (the vast majority)</h3>
         <p>
           The majority of Skycally tools — including Image Compressor, Image Converter, PDF tools, Word Counter,
-          Password Generator, Loan Calculator, Compound Interest Calculator, Document Scanner, and all game tools — run
-          entirely in your browser using JavaScript and WebAssembly.{" "}
+          Password Generator, Loan Calculator, Compound Interest Calculator, and all game tools — run entirely in your
+          browser using JavaScript and WebAssembly.{" "}
           <strong>Your files, images, and documents are never transmitted to any server.</strong> Processing happens
           locally on your device and stops when you close the tab.
         </p>
@@ -62,6 +62,34 @@ function PrivacyPage() {
           sensitive personal information you would not want processed by that provider — see Section 6 for the services
           involved.
         </p>
+        <p>A few other tools also send limited data to our server or to a third-party service in order to work:</p>
+        <ul>
+          <li>
+            <strong>AI Writing Assistant</strong> — sends the text you enter to the same AI gateway to check, paraphrase
+            or summarize it.
+          </li>
+          <li>
+            <strong>AI Image Generator</strong> — sends your prompt directly from your browser to Pollinations.ai, which
+            generates the image.
+          </li>
+          <li>
+            <strong>Document Scanner</strong> — finds the page edges, corrects perspective, applies filters, recognizes
+            text and builds the PDF on your device. Only if on-device edge detection fails, a downscaled preview of the
+            image (at most 1024 pixels on its longest side) is sent to an AI vision service that returns the page
+            corners. Your finished scans are never uploaded.
+          </li>
+          <li>
+            <strong>Invoice Generator</strong> — builds invoices in your browser. Only when you click "Send Invoice" are
+            the invoice details and the recipient's email address sent through our server to an email delivery service
+            so the message can be delivered.
+          </li>
+          <li>
+            <strong>Link Shortener</strong> — the destination URL and the short code you create are stored on Cloudflare
+            so the link can redirect. The form is protected by Cloudflare Turnstile to block automated abuse. For new
+            links we may record the creation time and the country of the request, and we disable links that point to
+            destinations reported as abusive. Your list of recent links is kept only in your browser.
+          </li>
+        </ul>
 
         <h2>2. Information We Collect Automatically</h2>
         <p>When you visit Skycally, we automatically collect standard web analytics data including:</p>
@@ -90,8 +118,9 @@ function PrivacyPage() {
         <h2>4. Information You Provide</h2>
         <p>
           We do not require you to create an account to use any Skycally tool. If you contact us via the contact form,
-          we collect your name and email address solely to respond to your inquiry. This information is not used for
-          marketing and is not shared with third parties.
+          we collect your name, email address and message solely to respond to your inquiry. The form is delivered
+          through Formspree (see Section 6). This information is not used for marketing and is not shared with third
+          parties.
         </p>
 
         <h2>5. Cookies</h2>
@@ -147,11 +176,29 @@ function PrivacyPage() {
           </li>
           <li>
             <strong>AI Gateway (Lovable AI / underlying model providers)</strong> — powers our AI generation tools
-            (cover letters, resumes, emails, bios, and image generation). Prompts and generated results pass through
-            this gateway to an underlying AI model provider.
+            (cover letters, resumes, emails, bios, writing assistance, and the Document Scanner's fallback page
+            detection). Prompts, text and generated results pass through this gateway to an underlying AI model
+            provider.
           </li>
           <li>
-            <strong>Cloudflare</strong> — content delivery network and DDoS protection
+            <strong>Pollinations.ai</strong> — generates the images for the AI Image Generator from the prompt you enter
+          </li>
+          <li>
+            <strong>Cloudflare</strong> — content delivery network and DDoS protection, Workers and KV storage for the
+            Link Shortener, and Turnstile bot verification on the Link Shortener form
+          </li>
+          <li>
+            <strong>Formspree</strong> — delivers messages sent through our contact form
+          </li>
+          <li>
+            <strong>Email delivery service (Resend, through Lovable's connector gateway)</strong> — sends invoices that
+            you choose to email from the Invoice Generator
+          </li>
+          <li>
+            <strong>Public data services for specific tools</strong> — ipify.org and ipapi.co (IP Address Lookup, DNS
+            Leak Test and WebRTC Leak Test; your IP address is sent to return results), Nager.Date (Holiday Checker),
+            CoinGecko (Satoshi Converter) and Open-Meteo (Weather Checker; the location you search for or share is sent
+            to return the forecast)
           </li>
           <li>
             <strong>Frankfurter API</strong> — exchange rate data for Currency Converter (no personal data transmitted)

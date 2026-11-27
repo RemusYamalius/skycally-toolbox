@@ -132,16 +132,7 @@ import {
 // Layers already imported above — reused for Tetris.
 
 export type ToolCategory =
-  | "video"
-  | "image"
-  | "pdf"
-  | "text"
-  | "audio"
-  | "ai"
-  | "utility"
-  | "seo"
-  | "games"
-  | "minigames";
+  "video" | "image" | "pdf" | "text" | "audio" | "ai" | "utility" | "seo" | "games" | "minigames";
 
 export const categoryMeta: Record<ToolCategory, { label: string; color: string; icon: string }> = {
   video: { label: "Video Tools", color: "var(--cyan-brand)", icon: "🎬" },
@@ -1051,8 +1042,8 @@ export const tools: Tool[] = [
       "Automatic edge detection and cropping",
       "Enhances contrast and exports to PDF",
       "No signup required",
-      "100% browser-based",
-      "Private — files never leave your device",
+      "Edge detection, cropping and PDF export run in your browser",
+      "If on-device detection fails, a downscaled preview may be analyzed by an AI service",
       "Free forever",
     ],
     schemaCategory: "BusinessApplication",
@@ -1188,8 +1179,8 @@ export const tools: Tool[] = [
       "Generates a matching QR code",
       "No account needed to create a short link",
       "No signup required",
-      "100% browser-based",
-      "Private — files never leave your device",
+      "Short links are stored on Cloudflare so they can redirect",
+      "Your link history stays in your browser",
       "Free forever",
     ],
     schemaCategory: "UtilitiesApplication",
@@ -2655,8 +2646,8 @@ export const tools: Tool[] = [
       "3 templates and multi-currency support",
       "Add your logo and export instantly to PDF",
       "No signup required",
-      "100% browser-based",
-      "Private — files never leave your device",
+      "Invoices are built in your browser",
+      "Invoice details leave your device only if you choose to email the invoice",
       "Free forever",
     ],
     schemaCategory: "UtilitiesApplication",
@@ -2786,6 +2777,13 @@ export const tools: Tool[] = [
     category: "ai",
     icon: FileSignature,
     path: "/tools/ai-cover-letter-generator",
+    featureList: [
+      "Generates a tailored cover letter with your chosen tone, length and language",
+      "Copy the result or download it as a PDF",
+      "The text you enter is sent securely to an AI provider to generate the result",
+      "No signup required",
+      "Free to use",
+    ],
   },
   {
     slug: "ai-resume-builder",
@@ -2795,6 +2793,13 @@ export const tools: Tool[] = [
     category: "ai",
     icon: FileText,
     path: "/tools/ai-resume-builder",
+    featureList: [
+      "Builds an ATS-optimized resume from your details",
+      "Download the result as PDF or TXT",
+      "The text you enter is sent securely to an AI provider to generate the result",
+      "No signup required",
+      "Free to use",
+    ],
   },
   {
     slug: "ai-email-writer",
@@ -2804,6 +2809,13 @@ export const tools: Tool[] = [
     category: "ai",
     icon: Mail,
     path: "/tools/ai-email-writer",
+    featureList: [
+      "Generates professional emails for outreach, follow-ups, apologies and more",
+      "Copy the result in one click",
+      "The text you enter is sent securely to an AI provider to generate the result",
+      "No signup required",
+      "Free to use",
+    ],
   },
   {
     slug: "ai-bio-generator",
@@ -2813,6 +2825,13 @@ export const tools: Tool[] = [
     category: "ai",
     icon: UserRound,
     path: "/tools/ai-bio-generator",
+    featureList: [
+      "Generates bios for Instagram, TikTok, X, LinkedIn and more",
+      "Respects each platform's character limit",
+      "The text you enter is sent securely to an AI provider to generate the result",
+      "No signup required",
+      "Free to use",
+    ],
   },
   {
     slug: "ai-writing-assistant",
@@ -2828,8 +2847,7 @@ export const tools: Tool[] = [
       "Paraphrases text while preserving meaning",
       "Summarizes long documents instantly",
       "No signup required",
-      "100% browser-based",
-      "Private — files never leave your device",
+      "Your text is sent securely to an AI provider to process your request",
       "Free forever",
     ],
     schemaCategory: "UtilitiesApplication",
@@ -2848,8 +2866,7 @@ export const tools: Tool[] = [
       "Powered by the Flux AI model",
       "No signup, no limits, no watermark",
       "No signup required",
-      "100% browser-based",
-      "Private — files never leave your device",
+      "Your prompt is sent to the Pollinations AI service to generate the image",
       "Free forever",
     ],
     schemaCategory: "UtilitiesApplication",

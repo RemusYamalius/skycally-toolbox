@@ -909,7 +909,11 @@ function InvoiceGeneratorPage() {
             <div className="inv-head">
               <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
                 {state.from.logo && (
-                  <img src={state.from.logo} alt={`${state.from.name || "Your business"} logo`} style={{ width: 64, height: 64, objectFit: "contain" }} />
+                  <img
+                    src={state.from.logo}
+                    alt={`${state.from.name || "Your business"} logo`}
+                    style={{ width: 64, height: 64, objectFit: "contain" }}
+                  />
                 )}
                 <div>
                   <div style={{ fontWeight: 700, fontSize: 16 }}>{state.from.name || "Your Business Name"}</div>
@@ -1059,7 +1063,7 @@ function InvoiceGeneratorPage() {
           "Skycally's Invoice Generator lets you create a professional, print-ready invoice in under a minute — completely free, with no account required and no watermark on the downloaded PDF. Fill in your business name, client details, and line items, then click Download to get a polished A4-format PDF ready to send.",
           "Three invoice templates cover every professional context: Classic for traditional businesses, Modern for tech and creative freelancers, and Minimal for consultants and legal professionals. Switch templates instantly without losing your data — the live preview updates in real time as you type. Your business details and logo are saved locally so you never have to re-enter them.",
           "Nine currencies are supported including USD, EUR, GBP, and regional currencies such as MAD (Moroccan Dirham), SAR (Saudi Riyal), and AED (UAE Dirham) — making this one of the most internationally versatile free invoice generators available. Add per-line tax rates, a global discount (flat or percentage), and custom payment terms to handle virtually any invoicing scenario.",
-          "Everything runs in your browser — your invoice data is never uploaded to any server. Invoice numbers auto-increment from INV-001 so you maintain a clean sequential record. Once your invoice is ready, send it directly to your client by email with one click — enter their email address, add an optional personal note, and the invoice summary lands in their inbox instantly via the built-in Send Invoice feature. No third-party email client needed, no copy-pasting, no attachments to manage manually. Ideal for freelancers, consultants, small business owners, and anyone who needs to invoice clients quickly without expensive software.",
+          "Everything is built in your browser, and your invoice data is not uploaded anywhere unless you choose to email the invoice. Invoice numbers auto-increment from INV-001 so you maintain a clean sequential record. Once your invoice is ready, send it directly to your client by email with one click — enter their email address, add an optional personal note, and the invoice summary lands in their inbox instantly via the built-in Send Invoice feature. No third-party email client needed, no copy-pasting, no attachments to manage manually. Ideal for freelancers, consultants, small business owners, and anyone who needs to invoice clients quickly without expensive software.",
         ]}
         faqs={[
           {

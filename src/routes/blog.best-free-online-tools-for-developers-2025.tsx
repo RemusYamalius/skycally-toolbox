@@ -35,7 +35,7 @@ export const Route = createFileRoute("/blog/best-free-online-tools-for-developer
               url: "https://skycally.com",
               logo: {
                 "@type": "ImageObject",
-                url: "https://skycally.com/favicon.ico",
+                url: "https://skycally.com/logo.png",
               },
             },
             url: "https://skycally.com/blog/best-free-online-tools-for-developers-2025",

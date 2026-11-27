@@ -102,15 +102,15 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "3-months-of-search-console-data-free-tools-site",
     path: "/blog/3-months-of-search-console-data-free-tools-site",
-    title: "We Tracked Our Own Google Search Console Data for 3 Months — Here's What Actually Drives Traffic",
+    title: "What People Actually Look For in Free Online Tools",
     description:
-      "Real numbers from Skycally's own Search Console and Analytics data: which free tools actually get clicked, which get buried on page 7, and what that taught us about ranking a multi-tool site.",
-    category: "Behind the Scenes",
-    date: "2026-08-05",
-    dateLabel: "August 5, 2026",
+      "Games for friends, science you can play with, quick AI tricks and everyday document chores: the patterns we noticed in what visitors search for, and how they shape the way we build.",
+    category: "Insights",
+    date: "2026-11-27",
+    dateLabel: "November 27, 2026",
     author: "Skycally Team",
-    ctaToolSlug: "word-counter",
-    heroIcon: BarChart3,
+    ctaToolSlug: "element-mixer",
+    heroIcon: TrendingUp,
     heroAccent: "cyan",
   },
   {

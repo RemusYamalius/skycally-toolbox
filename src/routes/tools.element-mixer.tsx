@@ -33,7 +33,7 @@ export const Route = createFileRoute("/tools/element-mixer")({
     const tool = toolBySlug("element-mixer", tools);
     const title = "Element Mixer — Free Periodic Table & Chemical Mixer Simulator | Skycally";
     const description =
-      "Free element mixer and periodic table simulator. Combine up to 6 chemical elements to discover real compounds — chemical mixer online, no signup, 55+ elements.";
+      "Free element mixer and periodic table simulator. Combine up to 6 of the 118 elements and see what you make, from water and salt to rust — chemical mixer online, no signup.";
     const base = buildPageMeta({ title, description, path: tool.path });
     return {
       ...base,
@@ -425,12 +425,15 @@ function ElementMixerPage() {
 
   const handleShare = async () => {
     if (!result) return;
-    const formulaStr = result.formula.map((t) => (t.n > 1 ? `${t.s}${t.n}` : t.s)).join("");
+    const toStr = (tokens: Array<{ s: string; n: number }>) =>
+      tokens.map((t) => (t.n > 1 ? `${t.s}${t.n}` : t.s)).join("");
+    const formulaStr = toStr(result.formula);
     let text: string;
     if (result.known) {
-      text = `I made ${result.known.name} (${formulaStr}) in Skycally Lab!\n${result.known.funFact}\nTry it: https://skycally.com/tools/element-mixer`;
+      const prefix = result.multiple ? `${result.multiple} × ` : "";
+      text = `I made ${prefix}${result.known.name} (${toStr(result.known.display)}) in Skycally Lab!\n${result.known.funFact}\nTry it: https://skycally.com/tools/element-mixer`;
     } else {
-      text = `I discovered ${formulaStr} in Skycally Lab — a mystery compound that has never been synthesized!\nTry it: https://skycally.com/tools/element-mixer`;
+      text = `I tried ${formulaStr} in Skycally Lab — a combination that isn't in the lab's database yet!\nTry it: https://skycally.com/tools/element-mixer`;
     }
     // Phones: open the native share sheet. Desktop (or if sharing is unavailable): copy to clipboard.
     if (typeof navigator !== "undefined" && typeof navigator.share === "function" && window.innerWidth < 1024) {
@@ -506,7 +509,7 @@ function ElementMixerPage() {
             <div className="text-xs uppercase tracking-wider text-muted-foreground">Lab progress</div>
             <div className="font-display text-2xl font-bold mt-1">
               🔬 {discoveredKnownCount}{" "}
-              <span className="text-muted-foreground font-normal text-lg">/ {totalKnown}+ compounds discovered</span>
+              <span className="text-muted-foreground font-normal text-lg">/ {totalKnown} substances discovered</span>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -802,7 +805,7 @@ function ElementMixerPage() {
                 </div>
                 {isNewDiscovery && (
                   <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-bold em-new-badge">
-                    ✨ NEW DISCOVERY!
+                    {result.known ? "✨ NEW DISCOVERY!" : "✨ NEW COMBINATION!"}
                   </span>
                 )}
               </div>
@@ -813,6 +816,12 @@ function ElementMixerPage() {
                     <span className="font-semibold text-base">{result.known.name}</span>
                     <CategoryPill cat={result.known.cat} />
                   </div>
+                  {result.multiple && (
+                    <p className="text-foreground">
+                      ✅ Your atoms make exactly {result.multiple} × <Formula tokens={result.known.display} /> (
+                      {result.known.name}).
+                    </p>
+                  )}
                   <p className="text-muted-foreground">{result.known.description}</p>
                   {result.known.uses && (
                     <p className="text-muted-foreground">
@@ -829,10 +838,14 @@ function ElementMixerPage() {
                 <div className="relative mt-3 space-y-2 text-sm">
                   <CategoryPill cat="unknown" />
                   <p className="text-muted-foreground">
-                    <span className="text-foreground font-medium">🪐 Not found in nature... or is it? </span>
-                    This compound has never been synthesized. Theoretically it would be:
+                    <span className="text-foreground font-medium">🧭 Not in our lab database yet. </span>
+                    This combination is not one of the {totalKnown} substances the Lab knows, but it may still exist in
+                    the real world. A general note about it:
                   </p>
                   <p className="text-muted-foreground italic">{result.unknownDescription}</p>
+                  <p className="text-xs text-muted-foreground">
+                    Learning game only: this is a general note, not a scientific prediction.
+                  </p>
                 </div>
               )}
 
@@ -854,60 +867,59 @@ function ElementMixerPage() {
         steps={[
           "Browse the periodic table and click any element to add it to your mix. On mobile, use the Quick Add row for the most common elements.",
           "Use the +/- buttons to set how many atoms of each element you want (up to 10 per element, 6 elements max).",
-          "Press MIX to see what compound you've created — real or imaginary!",
-          "Discover real compounds to fill your Lab Progress. Each new compound unlocks a category badge. How many can you find?",
+          "Press MIX to see what you've made: a substance from our lab, or a combination we don't have details about yet.",
+          "Discover substances to fill your Lab Progress. A category unlocks when you find your first substance in it. How many can you find?",
         ]}
       />
 
       <ToolSeoContent
         title="Free Element Mixer & Periodic Table Simulator — Combine Chemical Elements"
-        description="Mix chemical elements to discover real compounds they form. Free periodic table mixer and chemical mixer simulator covering 55+ elements and hundreds of reactions. No signup."
+        description="Mix chemical elements and see what you make. Free periodic table mixer and chemical mixer with all 118 elements and about 60 common substances. No signup."
         body={[
-          "Skycally's Element Mixer — also searched for as a 'periodic table mixer' or 'chemical mixer online' — lets you combine up to 6 chemical elements at once to discover the real compounds they form together. Select elements from the periodic table, set how many atoms of each you want, and instantly see the compounds produced, their chemical formulas, common names, and key properties. It's an engaging way to explore chemistry and understand how elements interact.",
-          "The tool covers over 55 elements and hundreds of real chemical reactions, from simple compounds like water (H₂O from hydrogen and oxygen) and table salt (NaCl from sodium and chlorine) to more complex molecules like sulfuric acid (H₂SO₄), calcium carbonate (CaCO₃), and iron oxide (Fe₂O₃). All reactions shown are chemically accurate, whether you're mixing just two elements or building a more complex combination across all 6 slots.",
-          "This element mixing simulator is designed as an educational tool for students studying chemistry, curious minds exploring how materials are made, teachers looking for interactive demonstrations, and anyone who has ever wondered what happens when several elements combine. The visual, game-like interface — complete with a Lab Progress tracker that unlocks category badges as you discover new real compounds — makes chemistry exploration intuitive and enjoyable rather than a dry lookup table.",
-          "Each compound result includes the chemical formula, the common name, the type of bond formed (ionic, covalent, or metallic), and a brief description of where the compound appears in everyday life. Some element combinations produce multiple compounds depending on oxidation states and atom ratios — all valid variants are shown, making this a genuine simulator rather than a fixed lookup of textbook pairs.",
+          "Skycally's Element Mixer — also searched for as a 'periodic table mixer' or 'chemical mixer online' — lets you combine up to 6 chemical elements at once and see what you have made. Select elements from the periodic table, set how many atoms of each you want, and instantly see the formula, plus the name and a short description when it is one of the substances in our lab. It's an engaging way to explore chemistry and get a feel for how elements combine.",
+          "All 118 elements of the periodic table are available. Our lab database holds about 60 common substances, from water (H₂O) and table salt (NaCl) to sulfuric acid (H₂SO₄), calcium carbonate (CaCO₃) and iron oxide (Fe₂O₃). The tool recognises exact formulas and also whole-number multiples of them, so H₄O₂ is shown as two molecules of water. Combinations outside the database are not rejected: you see the formula and a short general note, and it may still be a real compound that simply is not in our lab yet.",
+          "This element mixing simulator is designed as a learning game for students studying chemistry, curious minds exploring how materials are made, teachers looking for interactive demonstrations, and anyone who has ever wondered what happens when several elements combine. The visual, game-like interface, with a Lab Progress tracker that shows what you have discovered in each category, makes chemistry exploration intuitive and enjoyable rather than a dry lookup table.",
+          "Each result shows the chemical formula you built and, for substances in our database, the common name, a short description, typical uses and a fun fact. The Element Mixer is a learning game, not a reaction predictor: it does not model reaction conditions, balanced equations or bond types, so it should not be used for lab work or safety decisions.",
         ]}
         faqs={[
           {
             question: "How many elements are available to mix?",
-            answer:
-              "Over 55 elements from the periodic table are available, covering the most common and educationally relevant elements including all main group elements and common transition metals.",
+            answer: "All 118 elements of the periodic table are available to select.",
           },
           {
             question: "Can I mix more than two elements at once?",
             answer:
-              "Yes. Up to 6 different elements can be combined simultaneously, with up to 10 atoms of each. This makes it a genuine element mixing simulator rather than a simple two-element lookup — try building more complex combinations to see what forms.",
+              "Yes. Up to 6 different elements can be combined simultaneously, with up to 10 atoms of each. This makes it more than a simple two-element lookup: try building more complex combinations and see what you get.",
           },
           {
-            question: "Are the compounds shown chemically accurate?",
+            question: "Are the results chemically accurate?",
             answer:
-              "Yes. All compounds and reactions shown are based on real chemistry. The formulas, names, and properties reflect actual chemical behavior.",
+              "The substances in our database use real names, formulas and facts. For combinations outside the database we show only the formula and a general note, which is not a scientific prediction. The tool is a learning game and does not simulate real reaction conditions.",
           },
           {
-            question: "What if the elements I pick don't form a compound?",
+            question: "What if my combination is not in the database?",
             answer:
-              "If the selected elements do not react under normal conditions or do not form a stable compound together, the tool will indicate that no common compound is formed between them.",
+              "You still see the formula you built and a short general note. This does not mean the compound does not exist: many real compounds, such as FeO or HCN, are simply not in our small database yet.",
           },
           {
             question: "Is this the same as a periodic table simulator?",
             answer:
-              "Yes — this tool functions as both an element mixer and an interactive periodic table simulator, letting you click directly on the table to build your mix rather than looking up elements in a separate list.",
+              "It works as both an element mixer and an interactive periodic table: you click directly on the table to build your mix instead of looking up elements in a separate list.",
           },
           {
             question: "Is this suitable for students?",
             answer:
-              "Yes. The tool is designed as an educational resource for chemistry students at secondary school and introductory university level.",
+              "Yes. It is designed as a fun learning resource for students and curious minds. It does not replace a chemistry course or lab safety training.",
           },
           {
-            question: "What information is shown for each compound?",
+            question: "What information is shown for each result?",
             answer:
-              "Each result shows the chemical formula, common name, type of chemical bond, and a description of where the compound appears in everyday life or industry.",
+              "The formula you built. For substances in our database you also see the common name, a short description, typical uses and a fun fact.",
           },
           {
-            question: "Why does mixing some elements show multiple compounds?",
+            question: "What does it mean when the result says 2 × Water?",
             answer:
-              "Some element combinations can form multiple compounds depending on the ratio of atoms or the oxidation state of the elements. For example, iron and oxygen form both FeO and Fe₂O₃.",
+              "If your atoms are an exact multiple of a known substance, for example 4 hydrogen and 2 oxygen atoms, we tell you how many molecules of it you have. Here that is 2 × water (H₂O).",
           },
           {
             question: "Does this work on mobile?",
@@ -938,8 +950,9 @@ const EM_CSS = `
   gap: 4px;
   min-width: 920px;
 }
-.em-table > button { all: unset; }
 .em-cell {
+  font: inherit;
+  margin: 0;
   position: relative;
   border: 1px solid color-mix(in oklab, var(--cat, var(--border)) 60%, var(--border));
   background: color-mix(in oklab, var(--cat, var(--card)) 14%, var(--card));

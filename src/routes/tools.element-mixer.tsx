@@ -428,9 +428,19 @@ function ElementMixerPage() {
     const formulaStr = result.formula.map((t) => (t.n > 1 ? `${t.s}${t.n}` : t.s)).join("");
     let text: string;
     if (result.known) {
-      text = `I made ${result.known.name} (${formulaStr}) in Skycally Lab!\n${result.known.funFact}\nTry it: skycally.com/tools/element-mixer`;
+      text = `I made ${result.known.name} (${formulaStr}) in Skycally Lab!\n${result.known.funFact}\nTry it: https://skycally.com/tools/element-mixer`;
     } else {
-      text = `I discovered ${formulaStr} in Skycally Lab — a mystery compound that has never been synthesized!\nTry it: skycally.com/tools/element-mixer`;
+      text = `I discovered ${formulaStr} in Skycally Lab — a mystery compound that has never been synthesized!\nTry it: https://skycally.com/tools/element-mixer`;
+    }
+    // Phones: open the native share sheet. Desktop (or if sharing is unavailable): copy to clipboard.
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function" && window.innerWidth < 1024) {
+      try {
+        await navigator.share({ text });
+        return;
+      } catch (err) {
+        // The user closed the share sheet: do nothing. Any other error falls back to copying.
+        if (err instanceof DOMException && err.name === "AbortError") return;
+      }
     }
     try {
       await navigator.clipboard.writeText(text);

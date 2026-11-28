@@ -21,7 +21,8 @@ export function SiteFooter() {
             />
           </Link>
           <p className="mt-3 text-sm text-muted-foreground max-w-xs leading-relaxed">
-            {TOOL_COUNT}+ free browser-based tools — no signup, no uploads, no limits. Fast, private, and always free.
+            {TOOL_COUNT}+ free online tools, no account needed. Most run right in your browser, so your files stay on
+            your device.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <a
@@ -163,7 +164,7 @@ export function SiteFooter() {
             </li>
           </ul>
           <div className="mt-6 rounded-xl border border-border bg-card/50 p-3 text-xs text-muted-foreground leading-relaxed">
-            🔒 Your files never leave your device.
+            🔒 Most tools run in your browser. See our Privacy Policy for the exceptions.
           </div>
         </div>
       </div>

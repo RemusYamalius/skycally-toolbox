@@ -4,8 +4,8 @@ import { TOOL_COUNT } from "@/lib/tools";
 
 export const Route = createFileRoute("/about")({
   head: () => {
-    const title = `About Skycally — ${TOOL_COUNT}+ Free Browser Tools, No Signup Required`;
-    const description = `Skycally is a free online toolkit with ${TOOL_COUNT}+ tools for images, PDFs, video, audio, calculators and more. Everything runs in your browser — no signup, no uploads, no limits.`;
+    const title = `About Skycally — Free Online Tools Built by Jamal El Kadiri`;
+    const description = `Skycally is a free online toolkit with ${TOOL_COUNT}+ practical tools for images, PDFs, video, audio, calculators and more. Founded by Jamal El Kadiri. Most tools run in your browser, with no account needed.`;
     const base = buildPageMeta({ title, description, path: "/about" });
     return {
       ...base,
@@ -22,7 +22,13 @@ export const Route = createFileRoute("/about")({
               "@type": "Organization",
               name: "Skycally",
               url: SITE_URL,
-              description: `A free online toolkit with ${TOOL_COUNT}+ browser-based tools — no signup required.`,
+              description: `A free online toolkit with ${TOOL_COUNT}+ practical tools. Most run in the browser, with no account needed.`,
+              founder: {
+                "@type": "Person",
+                name: "Jamal El Kadiri",
+                jobTitle: "Founder",
+              },
+              email: "contact@skycally.com",
             },
           }),
         },
@@ -38,23 +44,37 @@ function AboutPage() {
       <header className="mb-12">
         <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight leading-tight">About Skycally</h1>
         <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-          Skycally is a free, browser-based toolkit with {TOOL_COUNT}+ tools for images, PDFs, video, audio, text,
-          finance, and more — all running directly in your browser. No account. No file uploads. No paywalls.
+          Skycally is a free online toolkit of {TOOL_COUNT}+ practical tools for everyday work and play: images, PDFs,
+          video, audio, text, calculators, games and more. It has been online for over a year, and most tools run
+          directly in your browser, so your files stay on your device.
         </p>
       </header>
+
+      {/* Who is behind Skycally */}
+      <section className="mb-10">
+        <h2 className="font-display text-2xl font-bold mb-4">Who Is Behind Skycally</h2>
+        <p className="text-muted-foreground">
+          Skycally was founded and is built by Jamal El Kadiri. I have been building websites and apps since 2012,
+          starting with Blogger blogs, then WordPress and several WooCommerce stores, along with mobile apps that made
+          those sites easier to use on a phone, and apps for schools and associations.
+        </p>
+        <p className="text-muted-foreground mt-4">
+          AI now makes building faster, but what I care about is the part it cannot replace: testing every tool,
+          checking the details, and keeping each page honest about what the tool does and does not do.
+        </p>
+      </section>
 
       {/* Mission */}
       <section className="mb-10">
         <h2 className="font-display text-2xl font-bold mb-4">Our Mission</h2>
         <p className="text-muted-foreground">
-          We believe the best online tools should be fast, private, and free — without tricks. Too many websites bury
-          useful utilities behind signups, file size limits, watermarks, or paywalls. Skycally exists to change that.
-          Every tool on this platform is completely free to use, requires no registration, and processes your files
-          locally in your browser wherever possible.
+          Skycally started from a simple idea: useful tools should be easy to find and simple to use, without sign-ups,
+          hidden limits or watermarks. It is a platform of practical tools for people who need to get something done,
+          whether that is work, study or just having fun.
         </p>
         <p className="text-muted-foreground mt-4">
           Whether you need to compress an image, convert a PDF, calculate compound interest, generate a strong password,
-          or extract text from a photo — Skycally has you covered with a clean, fast, ad-light experience.
+          or extract text from a photo, you will find a focused tool for the job.
         </p>
       </section>
 
@@ -62,20 +82,45 @@ function AboutPage() {
       <section className="mb-10 rounded-2xl border border-border bg-card p-6">
         <h2 className="font-display text-2xl font-bold mb-4">Privacy by Default</h2>
         <p className="text-muted-foreground">
-          The majority of Skycally tools run entirely in your browser using JavaScript and WebAssembly. This means your
-          files, documents, and images are processed locally on your device and{" "}
-          <strong className="text-foreground">never transmitted to any server</strong>. We cannot see, access, or store
-          your files — because they never reach us in the first place.
+          Most Skycally tools run entirely in your browser, including image compression, PDF tools, OCR and background
+          removal. Your files are processed on your device and are{" "}
+          <strong className="text-foreground">not sent to us</strong>.
         </p>
         <p className="text-muted-foreground mt-4">
-          A small number of tools require server-side processing: our AI generation tools (AI Cover Letter Generator, AI
-          Resume Builder, AI Email Writer, AI Bio Generator, and AI Image Generator) send your prompt to an AI provider
-          to generate a result. In every case, data is sent securely over HTTPS and is not stored beyond what's needed
-          to return your result — see our{" "}
+          A few tools need a service to work: the AI writing and image tools send your prompt to an AI provider, the
+          Link Shortener stores the links you create, and the Invoice Generator sends an email only if you choose to.
+          Each of these tools says so on its page, and our{" "}
           <Link to="/privacy" className="text-foreground underline underline-offset-2 hover:opacity-80">
             Privacy Policy
           </Link>{" "}
-          for full details.
+          lists them all.
+        </p>
+      </section>
+
+      {/* How we build and test */}
+      <section className="mb-10">
+        <h2 className="font-display text-2xl font-bold mb-4">How We Build and Test Tools</h2>
+        <p className="text-muted-foreground">
+          Before a tool goes live, it is tried on a phone, in more than one browser, and checked for where your data
+          goes. You can read how we do it in{" "}
+          <Link
+            to="/blog/how-we-test-every-skycally-tool"
+            className="text-foreground underline underline-offset-2 hover:opacity-80"
+          >
+            How We Test Every Tool Before It Goes Live
+          </Link>
+          .
+        </p>
+        <p className="text-muted-foreground mt-4">
+          We also turn ideas down. Some tools are not worth building because they are unsafe or misleading, and we wrote
+          about what to watch for in{" "}
+          <Link
+            to="/blog/why-we-rejected-5-tool-ideas"
+            className="text-foreground underline underline-offset-2 hover:opacity-80"
+          >
+            7 Red Flags in Free Online Tools
+          </Link>
+          .
         </p>
       </section>
 
@@ -95,7 +140,7 @@ function AboutPage() {
             { icon: "🎨", title: "Design Utilities", desc: "Color picker, QR generator, password generator." },
             { icon: "🎮", title: "Games & Fun", desc: "Tetris, Chess, 2048, Flappy Bird, Typing Speed Test." },
             { icon: "📡", title: "Network Tools", desc: "IP lookup, DNS leak test, WebRTC leak test, speed test." },
-            { icon: "🤖", title: "AI-Powered", desc: "Image to text (OCR), remove background, upscale images." },
+            { icon: "🤖", title: "Smart Tools", desc: "Image to text (OCR), remove background, AI writing helpers." },
           ].map((item) => (
             <div key={item.title} className="rounded-xl border border-border bg-card p-4">
               <div className="text-2xl mb-2">{item.icon}</div>
@@ -113,36 +158,28 @@ function AboutPage() {
           <li className="flex gap-3">
             <span className="text-green-400 font-bold shrink-0">✓</span>
             <span>
-              <strong className="text-foreground">Free forever.</strong> Every tool on Skycally is free to use with no
-              hidden tiers or usage limits.
-            </span>
-          </li>
-          <li className="flex gap-3">
-            <span className="text-green-400 font-bold shrink-0">✓</span>
-            <span>
-              <strong className="text-foreground">No registration.</strong> You never need to create an account or
-              provide an email address.
+              <strong className="text-foreground">Free to use.</strong> Every tool is free, with no account needed.
             </span>
           </li>
           <li className="flex gap-3">
             <span className="text-green-400 font-bold shrink-0">✓</span>
             <span>
               <strong className="text-foreground">Privacy first.</strong> Most tools process files locally in your
-              browser. Nothing is stored on our servers.
+              browser, and we tell you clearly when one does not.
             </span>
           </li>
           <li className="flex gap-3">
             <span className="text-green-400 font-bold shrink-0">✓</span>
             <span>
-              <strong className="text-foreground">No watermarks.</strong> Downloads are clean — no branding, no
-              watermarks, no strings attached.
+              <strong className="text-foreground">No watermarks.</strong> Downloads are clean, with no branding added to
+              your files.
             </span>
           </li>
           <li className="flex gap-3">
             <span className="text-green-400 font-bold shrink-0">✓</span>
             <span>
-              <strong className="text-foreground">Fast and lightweight.</strong> Tools load instantly and work on any
-              device — desktop, tablet, or mobile.
+              <strong className="text-foreground">Honest descriptions.</strong> Each page says what a tool does, how to
+              use it, and what it cannot do.
             </span>
           </li>
         </ul>
@@ -167,7 +204,7 @@ function AboutPage() {
           <Link to="/contact" className="text-foreground underline underline-offset-2 hover:opacity-80">
             Get in touch
           </Link>{" "}
-          — we read every message.
+          — we read every message at contact@skycally.com.
         </p>
       </section>
     </div>

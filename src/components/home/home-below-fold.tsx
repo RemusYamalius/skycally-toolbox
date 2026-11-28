@@ -347,7 +347,7 @@ export default function HomeBelowFold() {
               <span style={{ color: "var(--cyan-brand)" }}>Completely free.</span>
             </h2>
             <p className="text-lg mb-8" style={{ color: "rgba(255,255,255,0.65)" }}>
-              No account. No credit card. No limits. Just tools.
+              No account. No credit card. Just tools.
             </p>
             <Link
               to="/tools"

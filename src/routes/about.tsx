@@ -121,7 +121,7 @@ function AboutPage() {
         />
         <div className="relative max-w-[900px] mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">About Skycally</p>
-          <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] mt-4">
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] mt-4 text-balance">
             Practical free tools,{" "}
             <span
               style={{
@@ -180,7 +180,7 @@ function AboutPage() {
             A Note From the Founder
           </h2>
           <figure className="rounded-3xl border border-border bg-card p-6 sm:p-10 shadow-sm">
-            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-[10rem_1fr] justify-items-center sm:justify-items-start gap-6 sm:gap-8">
               <FounderPhoto />
               <div className="text-center sm:text-left">
                 <Quote className="w-7 h-7 mx-auto sm:mx-0 mb-3" style={{ color: "var(--cyan-brand)" }} />

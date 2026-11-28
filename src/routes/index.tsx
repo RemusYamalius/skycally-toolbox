@@ -91,12 +91,9 @@ function HeroParticles() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const ric = (window as any).requestIdleCallback as
-      | ((cb: () => void, o?: { timeout: number }) => number)
-      | undefined;
+      ((cb: () => void, o?: { timeout: number }) => number) | undefined;
     let t = 0;
-    const id = ric
-      ? ric(() => setReady(true), { timeout: 2500 })
-      : (t = window.setTimeout(() => setReady(true), 1200));
+    const id = ric ? ric(() => setReady(true), { timeout: 2500 }) : (t = window.setTimeout(() => setReady(true), 1200));
     return () => {
       if (ric && (window as any).cancelIdleCallback) (window as any).cancelIdleCallback(id);
       if (t) window.clearTimeout(t);
@@ -356,9 +353,9 @@ function HomePage() {
             className="hero-fade-up-delay mt-6 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed"
             style={{ color: "rgba(255,255,255,0.65)" }}
           >
-            {TOOL_COUNT}+ browser-based tools that run entirely on your device.
+            {TOOL_COUNT}+ free tools for images, PDFs, video, text and more.
             <br className="hidden sm:block" />
-            No uploads. No accounts. No waiting.
+            Most run right in your browser, with no account needed.
           </p>
 
           <div className="hero-fade-up-delay mt-5 flex flex-wrap items-center justify-center gap-4">
@@ -534,6 +531,23 @@ function HomePage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* ===== INTRO ===== */}
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 py-12 text-center">
+        <h2 className="font-display text-2xl font-bold mb-4">What is Skycally?</h2>
+        <p className="text-muted-foreground leading-relaxed">
+          Skycally is a free toolkit built and tested by Jamal El Kadiri, a web developer since 2012. Every tool page
+          explains what the tool does, how to use it, and where your data goes.{" "}
+          <Link to="/blog/how-we-test-every-skycally-tool" className="text-foreground underline underline-offset-2">
+            Read how we test our tools
+          </Link>{" "}
+          or{" "}
+          <Link to="/about" className="text-foreground underline underline-offset-2">
+            learn more about Skycally
+          </Link>
+          .
+        </p>
       </section>
 
       {/* ===== BODY (lazy) ===== */}

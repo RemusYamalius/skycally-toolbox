@@ -29,7 +29,7 @@ const HomeBelowFold = lazy(() => import("@/components/home/home-below-fold"));
 
 const HOME_META = buildPageMeta({
   title: `Skycally — ${TOOL_COUNT}+ Free Online Tools, No Signup Required`,
-  description: `${TOOL_COUNT}+ free browser-based tools for images, videos, PDFs, audio and more. No signup, no file uploads. Everything runs instantly in your browser.`,
+  description: `${TOOL_COUNT}+ free browser-based tools for images, videos, PDFs, audio and more. No account needed. Most tools run instantly in your browser.`,
   path: "/",
 });
 
@@ -71,9 +71,9 @@ const QUICK_CATS = [
 
 const STATS = [
   { value: `${TOOL_COUNT}+`, label: "Free Tools" },
-  { value: "100%", label: "Browser-Based" },
+  { value: "Most", label: "Run in Your Browser" },
   { value: "0", label: "Sign-ups Needed" },
-  { value: "∞", label: "Free Forever" },
+  { value: "Free", label: "To Use" },
 ];
 
 const TRUST_BADGES = [

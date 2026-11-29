@@ -367,7 +367,7 @@ function ScreenRecorderDesktop() {
           {[
             { icon: "🖥️", label: "Full Screen", desc: "or any window / tab" },
             { icon: "🎙️", label: "With Audio", desc: "system + mic (optional)" },
-            { icon: "🔒", label: "100% Private", desc: "no upload, local only" },
+            { icon: "🔒", label: "Stays on Your Device", desc: "no upload, local only" },
           ].map((b) => (
             <div key={b.label} className="rounded-2xl border border-border bg-card p-4 text-center">
               <p className="text-2xl mb-1">{b.icon}</p>
@@ -534,7 +534,8 @@ function CameraRecorderMobile() {
             )}
           </button>
         ) : (
-          <button aria-label="Flip camera"
+          <button
+            aria-label="Flip camera"
             onClick={reset}
             className="w-20 h-20 rounded-full border-4 border-border bg-card flex items-center justify-center text-muted-foreground hover:text-foreground transition"
           >

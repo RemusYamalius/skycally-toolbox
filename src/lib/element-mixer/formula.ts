@@ -158,7 +158,7 @@ export const COMPOUNDS: Compound[] = [
     "Food, preservation, melting ice",
   ),
   c(
-    "CHNaO3",
+    "NaHCO3",
     "Baking Soda",
     "Sodium bicarbonate — the kitchen chemistry hero.",
     "Add vinegar: CO₂ bubbles, water, sodium acetate — instant volcano!",
@@ -432,7 +432,7 @@ export const COMPOUNDS: Compound[] = [
     "minerals",
   ),
   c(
-    "OZn",
+    "ZnO",
     "Zinc Oxide",
     "In diaper cream, sunscreen, and white paint.",
     "Blocks both UVA and UVB — the original mineral sunscreen.",
@@ -530,7 +530,7 @@ export const COMPOUNDS: Compound[] = [
     "industrial",
   ),
   c(
-    "CNa2O3",
+    "Na2CO3",
     "Sodium Carbonate",
     "Washing soda — a key ingredient in glass.",
     "Used by ancient Egyptians (called natron) to mummify bodies.",

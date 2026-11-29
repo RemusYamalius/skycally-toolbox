@@ -481,7 +481,7 @@ function WordProcessor() {
           "Skycally's Word Processor is a full-featured document editor that runs entirely in your browser. It uses the same TipTap editor engine trusted by thousands of developers, delivering a clean A4 page layout with draggable rulers, real margin control, and the formatting tools you expect — headings, bold, italic, underline, text color, highlight, tables, images, bulleted and numbered lists, and text alignment. Your document auto-saves to your browser every 30 seconds, so your work is never lost if you accidentally close the tab.",
           "Exporting is straightforward. Click the File menu to download your document as a fully formatted .docx file compatible with Microsoft Word, LibreOffice, and Google Docs — all formatting including fonts, colors, bold, lists, tables, and embedded images is preserved. You can also export as PDF using your browser's built-in print dialog, or copy the plain text if you just need the words. For longer documents, Reading Mode eliminates all toolbars and gives you a distraction-free full-screen view.",
           "One feature that sets this editor apart is full right-to-left (RTL) writing support. Switch text direction with one click and choose from Arabic-optimized fonts including Cairo, Tajawal, Amiri, and Scheherazade New. This makes it one of the few free browser-based editors that handles Arabic, Hebrew, and other RTL languages correctly without any plugin or extension. The editor also supports Voice Typing on compatible browsers, so you can dictate your document hands-free.",
-          "Because everything runs locally in your browser, your documents are completely private. No text is ever uploaded to a server. This makes the editor suitable for sensitive documents — contracts, personal letters, academic work — where privacy matters. There are no file size limits, no page count limits, and no watermarks on exported documents.",
+          "Because editing happens locally in your browser, the text you type is not uploaded to a server. This makes the editor suitable for sensitive documents — contracts, personal letters, academic work — where privacy matters. The one exception is voice typing: it uses your browser's speech recognition, which in Chrome and Edge sends the audio to Google or Microsoft. There are no file size limits, no page count limits, and no watermarks on exported documents.",
         ]}
         faqs={[
           {
@@ -522,7 +522,7 @@ function WordProcessor() {
           {
             question: "Are my documents private?",
             answer:
-              "Completely. All text processing happens locally in your browser. Nothing you type is ever transmitted to any server. This makes it safe for sensitive documents including contracts, personal letters, and confidential work.",
+              "Yes. All text editing happens locally in your browser, and the text you type is not transmitted to any server. The one exception is voice typing, which uses your browser's speech recognition (in Chrome and Edge the audio is sent to Google or Microsoft). Typing instead of dictating keeps sensitive documents such as contracts and personal letters on your device.",
           },
         ]}
       />

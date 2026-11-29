@@ -130,7 +130,7 @@ function InsuranceEstimatorPage() {
         body={[
           "Skycally's Insurance Estimator gives you an honest ballpark of what life insurance you actually need and what car insurance typically costs — in seconds, with no email gate. The Life Insurance mode uses the DIME method (Debt, Income replacement, Mortgage, Education) alongside the classic 10-to-15-times-income rule so you can sanity-check both against each other. The Car Insurance mode starts from your state's published average full-coverage premium and applies transparent multipliers for driver age, vehicle age, driving record, coverage level, and deductible — so you see exactly where the number came from.",
           "The DIME method beats the income-multiplier rule for most families because it adds up the actual dollar obligations your family would have to cover. Debt covers credit cards, personal loans, and auto loans. Income replaces your paycheck for the number of years dependents need support (5–15 years is typical). Mortgage pays off what's left on the house. Education budgets for future college costs per child. The sum is the amount of term-life coverage that would let your survivors keep their standard of living without financial pressure. Because term life is dramatically cheaper than most people expect, buying enough coverage is usually more important than buying the cheapest policy.",
-          "Car insurance premiums vary enormously — Florida drivers pay roughly 3× what Vermont drivers pay for the same coverage — but the drivers of that difference are consistent. State-level litigation and repair costs set the base. Coverage level is the single biggest lever a driver can pull: dropping from full coverage to state-minimum liability cuts most premiums by 55–60%, at the cost of losing collision and comprehensive protection. Age matters enormously in the teens and eases off after 25. A single at-fault accident adds roughly 20–25% for three years; a DUI can nearly double your rate. Raising your deductible from $500 to $1000 typically shaves 8–10% off the comp/collision portion. One more thing worth knowing: national full-coverage premiums rose roughly 17% in 2024 and another 7–8% in 2025, so whatever base figure you start from — ours included — is likely lower than what you'd actually be quoted today.",
+          "Car insurance premiums vary enormously — Florida drivers pay roughly 3× what Vermont drivers pay for the same coverage — but the drivers of that difference are consistent. State-level litigation and repair costs set the base. Coverage level is the single biggest lever a driver can pull: dropping from full coverage to state-minimum liability cuts most premiums by 55–60%, at the cost of losing collision and comprehensive protection. Age matters enormously in the teens and eases off after 25. A single at-fault accident adds roughly 20–25% for three years; a DUI can nearly double your rate. Raising your deductible from $500 to $1000 typically shaves 8–10% off the comp/collision portion. One more thing worth knowing: prices have moved since 2024 and published averages differ widely between sources, so treat any base figure — ours included — as a rough starting point rather than what you'd actually be quoted today.",
           "Skycally is different from most 'free insurance calculators' online because we don't sell your data. Every calculation runs in your browser — nothing is transmitted, nothing is stored on our servers, and there is no email or phone field anywhere. Compare us to the typical lead-gen calculator that gates the actual number behind a form and then sells your info to a dozen agents who will call you for weeks. Use this tool to walk into a real quote conversation already knowing what a fair number looks like — and if you want to see how a monthly premium fits your budget, run it through our Paycheck Calculator or Debt Payoff Calculator.",
         ]}
         faqs={[
@@ -377,8 +377,8 @@ function LifeMode() {
           </div>
           <p className="mt-3 text-xs text-muted-foreground">
             <Info className="inline w-3.5 h-3.5 mr-1 -mt-0.5" aria-hidden="true" />
-            Based on Policygenius/Term4Sale 2024 published average rates. Individual quotes depend on your actual
-            medical exam and insurer.
+            Based on Policygenius/Term4Sale 2024 published average rates, so prices today may differ. Individual quotes
+            depend on your actual medical exam and insurer.
           </p>
         </div>
 
@@ -491,9 +491,9 @@ function CarMode() {
 
           <p className="text-xs text-muted-foreground pt-2 border-t border-border">
             <Info className="inline w-3.5 h-3.5 mr-1 -mt-0.5" aria-hidden="true" />
-            Base premium sourced from Bankrate's 2024 state-average full-coverage data. Adjustment factors reflect
-            industry norms. National full-coverage rates rose roughly 17% in 2024 and another 7–8% in 2025, so actual
-            current costs are likely meaningfully higher than the figures shown here — your real quote will vary.
+            Base premium is modelled on Bankrate's 2024 state-average full-coverage data. Adjustment factors reflect
+            industry norms. Car insurance prices have moved since 2024, and published 2025–2026 averages differ widely
+            between sources, so treat these figures as rough, dated estimates. Your real quote can be higher or lower.
           </p>
         </div>
       </aside>

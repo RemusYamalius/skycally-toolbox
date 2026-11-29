@@ -14,12 +14,7 @@ import { AdZone } from "@/components/ad-zone";
 import ToolSeoContent from "@/components/tool-seo-content";
 import { RelatedTools } from "@/components/related-tools";
 import { playSound } from "@/lib/sound";
-import {
-  BEHAVIORS,
-  BEHAVIOR_TOTAL,
-  CATEGORY_META,
-  type FlagCategory,
-} from "@/lib/red-flag-green-flag/behaviors";
+import { BEHAVIORS, BEHAVIOR_TOTAL, CATEGORY_META, type FlagCategory } from "@/lib/red-flag-green-flag/behaviors";
 
 const STORAGE_KEY = "skycally:rfgf:custom";
 const SESSION_SIZE = 25;
@@ -80,8 +75,7 @@ const shuffle = <T,>(arr: T[]): T[] => {
 export const Route = createFileRoute("/tools/red-flag-green-flag")({
   head: () => {
     const tool = toolBySlug("red-flag-green-flag", tools);
-    const title =
-      "Red Flag / Green Flag — Test Your Relationship Tolerance & Couple Compatibility | Skycally";
+    const title = "Red Flag / Green Flag — Relationship Tolerance Test";
     const description =
       "Free red flag green flag quiz: rate 200 relationship behaviors as red or green flags, get your tolerance score, and use couple mode as a compatibility test to see exactly where you and your partner disagree.";
     const base = buildPageMeta({ title, description, path: tool.path });
@@ -271,9 +265,7 @@ function RedFlagGreenFlag() {
 
   const coupleResult = useMemo(() => {
     if (mode !== "couple" || p2.length !== p1.length || !p1.length) return null;
-    const disagreements = deck
-      .map((card, i) => ({ card, a: p1[i], b: p2[i] }))
-      .filter((row) => row.a !== row.b);
+    const disagreements = deck.map((card, i) => ({ card, a: p1[i], b: p2[i] })).filter((row) => row.a !== row.b);
     const agree = p1.length - disagreements.length;
     const match = Math.round((agree / p1.length) * 100);
     const p1Red = p1.filter((v) => v === "red").length;
@@ -406,9 +398,7 @@ function RedFlagGreenFlag() {
                     <span className="inline-flex items-center gap-2">
                       <Settings2 className="w-4 h-4" /> Add your own behaviors ({custom.length})
                     </span>
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform ${showCustomize ? "rotate-180" : ""}`}
-                    />
+                    <ChevronDown className={`w-4 h-4 transition-transform ${showCustomize ? "rotate-180" : ""}`} />
                   </Button>
                 </CollapsibleTrigger>
                 <CollapsibleContent className="mt-3 rounded-2xl border border-border bg-card/50 p-4">
@@ -465,9 +455,7 @@ function RedFlagGreenFlag() {
                 <div className="mb-3 flex items-center justify-center gap-2 text-sm font-semibold">
                   <span
                     className={`rounded-full px-3 py-1 ${
-                      player === 1
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-secondary text-muted-foreground"
+                      player === 1 ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground"
                     }`}
                   >
                     Player 1 {player === 2 ? "✓" : ""}
@@ -475,9 +463,7 @@ function RedFlagGreenFlag() {
                   <span className="text-muted-foreground">→</span>
                   <span
                     className={`rounded-full px-3 py-1 ${
-                      player === 2
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-secondary text-muted-foreground"
+                      player === 2 ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground"
                     }`}
                   >
                     Player 2
@@ -593,8 +579,8 @@ function RedFlagGreenFlag() {
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-black">Player 1 done ✓</h2>
               <p className="mt-3 opacity-90">
-                Hand the device to Player 2. They'll see exactly the same {total} cards, in exactly the same order —
-                and Player 1's answers stay hidden.
+                Hand the device to Player 2. They'll see exactly the same {total} cards, in exactly the same order — and
+                Player 1's answers stay hidden.
               </p>
               <motion.button
                 type="button"
@@ -681,9 +667,7 @@ function RedFlagGreenFlag() {
                       className="rounded-3xl p-8 text-center text-white shadow-2xl"
                       style={{ background: soloResult.tier.gradient }}
                     >
-                      <p className="text-xs font-bold uppercase tracking-widest opacity-80">
-                        Red flag tolerance score
-                      </p>
+                      <p className="text-xs font-bold uppercase tracking-widest opacity-80">Red flag tolerance score</p>
                       <p className="mt-2 font-display text-6xl sm:text-7xl font-black">{soloResult.score}%</p>
                       <p className="mt-2 text-2xl font-black">{soloResult.tier.name}</p>
                       <p className="mt-3 text-sm opacity-90 max-w-md mx-auto">{soloResult.tier.blurb}</p>
@@ -703,7 +687,8 @@ function RedFlagGreenFlag() {
 
                     {soloResult.meta && (
                       <p className="mt-4 text-center text-sm text-muted-foreground">
-                        Strictest area: <span className="font-semibold text-foreground">
+                        Strictest area:{" "}
+                        <span className="font-semibold text-foreground">
                           {soloResult.meta.emoji} {soloResult.meta.label}
                         </span>
                       </p>

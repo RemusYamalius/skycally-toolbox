@@ -25,7 +25,7 @@ type PoolCategory = MltCategory | "custom";
 export const Route = createFileRoute("/tools/most-likely-to")({
   head: () => {
     const tool = toolBySlug("most-likely-to", tools);
-    const title = "Most Likely To — 200+ Questions for Groups, Parties & Friends | Skycally";
+    const title = "Most Likely To — 200+ Questions for Groups & Parties";
     const description =
       "Free Most Likely To game with 200+ most likely to questions for friends. Six categories, no-repeat shuffle and your own custom questions — the party game that starts arguments.";
     const base = buildPageMeta({ title, description, path: tool.path });

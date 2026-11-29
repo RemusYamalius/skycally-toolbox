@@ -148,7 +148,11 @@ function ImageToPdf() {
                   <GripVertical className="w-4 h-4 text-muted-foreground" />
                   <img src={it.url} alt={`Preview of ${it.file.name}`} className="w-12 h-12 object-cover rounded" />
                   <span className="flex-1 truncate text-xs">{it.file.name}</span>
-                  <button aria-label="Remove image" onClick={() => remove(it.id)} className="p-1 hover:bg-secondary rounded transition-colors">
+                  <button
+                    aria-label="Remove image"
+                    onClick={() => remove(it.id)}
+                    className="p-1 hover:bg-secondary rounded transition-colors"
+                  >
                     <X className="w-4 h-4" />
                   </button>
                 </li>
@@ -241,7 +245,7 @@ function ImageToPdf() {
           "Skycally's Image to PDF converter lets you combine any number of images into a single, professional PDF document — directly in your browser. Upload JPG, PNG, or WEBP files, drag them into the order you want, configure the page settings, and download your PDF in seconds. No server upload, no account required.",
           "Each image becomes one page in the PDF. You can choose from A4, A3, or US Letter page sizes, set portrait or landscape orientation, and adjust the margin from 0 to 30mm. The 'Fit to page' option scales each image proportionally to fill the page without distortion, while 'Fill page' stretches the image to cover the full page area.",
           "This tool is ideal for a wide range of everyday tasks: compiling scanned documents or receipts into a single file, creating photo albums or portfolios in PDF format, packaging multiple screenshots into a single document to share with clients, or preparing print-ready image sheets.",
-          "All conversion runs locally in your browser using the jsPDF library. Your images never leave your device, making this tool completely private. There is no file count limit and no enforced file size restriction.",
+          "All conversion runs locally in your browser using the jsPDF library. Your images never leave your device, so nothing is uploaded to a server. There is no file count limit and no enforced file size restriction.",
         ]}
         faqs={[
           {

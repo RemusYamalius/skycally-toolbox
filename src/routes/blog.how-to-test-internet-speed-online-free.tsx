@@ -236,7 +236,7 @@ function ArticlePage() {
           <strong>No signup, no apps</strong> — just open the page and click Run Test
         </li>
         <li>
-          <strong>Runs entirely in your browser</strong> — nothing to install, no tracking
+          <strong>Runs in your browser</strong> — nothing to install, no account needed
         </li>
         <li>
           <strong>Powered by Cloudflare's global network</strong> for accurate results from a server near you

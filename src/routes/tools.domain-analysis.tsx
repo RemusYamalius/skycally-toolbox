@@ -144,7 +144,7 @@ function DomainAnalysisPage() {
 
       <ToolSeoContent
         title="Website Traffic Checker — Estimate Any Domain's SEO in Seconds"
-        description="See how much organic traffic any website gets, how many keywords it ranks for, and which pages drive the most visitors. Powered by live Semrush data. Free forever, no signup."
+        description="See how much organic traffic any website gets, how many keywords it ranks for, and which pages drive the most visitors. Powered by live Semrush data. Free to use, no signup."
         body={[
           "Whether you're sizing up a competitor, evaluating a site you want to buy, or just curious about how a favourite blog is doing, a domain traffic checker gives you the answer in seconds. Skycally's tool pulls real ranking data from Semrush's index of billions of keywords across 140+ countries. Enter any domain, choose the market you care about, and you'll see estimated monthly organic traffic, the total number of keywords the site ranks for on Google, and the equivalent Google Ads value of that traffic.",
           "The keyword breakdown is where the real intelligence lives. Instead of just a traffic number, you see the exact search terms that bring visitors to the site, their Google ranking position, and the estimated share of traffic each one drives. This tells you what topics work in your niche, which content formats rank, and which long-tail keywords your competitors are winning — invaluable when you're planning your own content roadmap. If a rival ranks position 3 for a high-volume keyword, that's a page you should study and beat.",
@@ -189,8 +189,7 @@ function DomainAnalysisPage() {
           },
           {
             question: "Do you store the domains I look up?",
-            answer:
-              "No. Domain queries are proxied to the Semrush API and not logged or saved.",
+            answer: "No. Domain queries are proxied to the Semrush API and not logged or saved.",
           },
         ]}
       />

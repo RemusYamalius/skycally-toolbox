@@ -156,7 +156,7 @@ function BacklinkCheckerPage() {
 
       <ToolSeoContent
         title="Free Backlink Checker — See Any Domain's Link Profile Instantly"
-        description="Check any domain's backlink profile in seconds: authority score, total backlinks, referring domains, follow/nofollow ratio and top referring sites. Powered by live Semrush data. Free forever, no signup."
+        description="Check any domain's backlink profile in seconds: authority score, total backlinks, referring domains, follow/nofollow ratio and top referring sites. Powered by live Semrush data. Free to use, no signup."
         body={[
           "Backlinks — links from other websites to yours — remain one of Google's top three ranking factors alongside content and user experience. The Skycally Backlink Checker gives you an instant snapshot of any site's link profile using Semrush's index of trillions of backlinks. Enter a domain and you'll see the total number of inbound links, the number of unique referring domains (a much better authority signal than raw link count), the follow/nofollow ratio, and Semrush's proprietary Authority Score on a 0–100 scale.",
           "The top referring domains table is where competitive intelligence happens. Sort by authority score and you'll see exactly which high-quality sites link to your competitor. Many of those sites — resource pages, roundups, industry blogs, journalist databases — will also link to you if you pitch them well. This is the classic 'link intersect' outreach tactic used by top SEO agencies: find the sites that link to three or more of your competitors but not to you, and you have a warm list of prospects who clearly write about your niche.",
@@ -201,8 +201,7 @@ function BacklinkCheckerPage() {
           },
           {
             question: "Do you save the domains I check?",
-            answer:
-              "No. Queries are forwarded to the Semrush API and are not stored, logged or shared.",
+            answer: "No. Queries are forwarded to the Semrush API and are not stored, logged or shared.",
           },
         ]}
       />

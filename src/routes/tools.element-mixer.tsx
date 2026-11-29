@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { buildPageMeta, toolBySlug, SITE_URL } from "@/lib/seo";
 import { tools } from "@/lib/tools";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -203,7 +203,7 @@ const sounds = {
 // ─── Constants ────────────────────────────────────────────────────────────────
 const STORAGE_KEY = "skycally.element-mixer.discovered";
 const MAX_ELEMENTS = 6;
-const MAX_COUNT = 10;
+const MAX_COUNT = 24;
 
 // Most-used elements for mobile quick-select
 const QUICK_ELEMENTS = ["H", "C", "N", "O", "Na", "Cl", "Ca", "Fe", "S", "K", "Mg", "P"];
@@ -866,7 +866,7 @@ function ElementMixerPage() {
       <HowToUse
         steps={[
           "Browse the periodic table and click any element to add it to your mix. On mobile, use the Quick Add row for the most common elements.",
-          "Use the +/- buttons to set how many atoms of each element you want (up to 10 per element, 6 elements max).",
+          "Use the +/- buttons to set how many atoms of each element you want (up to 24 per element, 6 elements max).",
           "Press MIX to see what you've made: a substance from our lab, or a combination we don't have details about yet.",
           "Discover substances to fill your Lab Progress. A category unlocks when you find your first substance in it. How many can you find?",
         ]}
@@ -889,7 +889,7 @@ function ElementMixerPage() {
           {
             question: "Can I mix more than two elements at once?",
             answer:
-              "Yes. Up to 6 different elements can be combined simultaneously, with up to 10 atoms of each. This makes it more than a simple two-element lookup: try building more complex combinations and see what you get.",
+              "Yes. Up to 6 different elements can be combined simultaneously, with up to 24 atoms of each. This makes it more than a simple two-element lookup: try building more complex combinations and see what you get.",
           },
           {
             question: "Are the results chemically accurate?",
@@ -927,6 +927,17 @@ function ElementMixerPage() {
           },
         ]}
       />
+
+      <p className="mt-8 text-center text-sm text-muted-foreground">
+        New to the Element Mixer? Read our{" "}
+        <Link
+          to="/blog/element-mixer-guide-mix-elements-read-formulas"
+          className="text-[var(--cyan-brand)] hover:underline"
+        >
+          step-by-step guide to mixing elements and reading formulas
+        </Link>
+        .
+      </p>
 
       <RelatedTools currentSlug="element-mixer" />
     </ToolPageShell>

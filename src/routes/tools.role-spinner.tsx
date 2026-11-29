@@ -17,7 +17,7 @@ import { RelatedTools } from "@/components/related-tools";
 export const Route = createFileRoute("/tools/role-spinner")({
   head: () => {
     const tool = toolBySlug("role-spinner", tools);
-    const title = "Mafia Role Spinner — Free Random Role Generator for Party Games | Skycally";
+    const title = "Mafia Role Spinner — Free Random Role Generator";
     const description =
       "Free Mafia role spinner and random role generator. Assign secret roles for Mafia, Werewolf, Among Us and other party games — no signup, private, browser-based.";
     const base = buildPageMeta({ title, description, path: tool.path });

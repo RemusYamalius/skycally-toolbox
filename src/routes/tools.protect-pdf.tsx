@@ -277,7 +277,7 @@ function ProtectPdfPage() {
           "Skycally's Protect PDF tool applies genuine AES-256 password encryption to any PDF document directly in your browser — the same encryption standard used by professional tools like Adobe Acrobat. Upload your PDF, enter a password, and download the encrypted file — no server upload, no account, no data transmitted.",
           "A built-in password strength indicator helps you choose a strong password — scoring for length, uppercase letters, numbers, and special characters. Once encrypted, the PDF will prompt for that password whenever it's opened in any standard PDF reader, including Adobe Acrobat Reader, Chrome's built-in viewer, and macOS Preview.",
           "The encryption runs entirely client-side using the browser's built-in Web Crypto API — the same cryptographic primitives used by HTTPS itself — to generate the encryption keys. Nothing about your file or your password is ever sent to a server.",
-          "All processing happens locally in your browser. Your PDF is never uploaded to any server, making this tool completely private. Even the password you enter never leaves your device. The downloaded file is a standard, universally-compatible encrypted PDF.",
+          "All processing happens locally in your browser. Your PDF is never uploaded to any server, so it stays on your device. Even the password you enter never leaves your device. The downloaded file is a standard, universally-compatible encrypted PDF.",
         ]}
         faqs={[
           {

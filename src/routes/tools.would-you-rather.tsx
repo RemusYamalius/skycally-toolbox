@@ -21,7 +21,7 @@ const SLUG = "would-you-rather";
 export const Route = createFileRoute("/tools/would-you-rather")({
   head: () => {
     const tool = toolBySlug(SLUG, tools);
-    const title = "Would You Rather Generator — 160+ Free Questions, No Signup | Skycally";
+    const title = "Would You Rather Generator — 160+ Free Questions";
     const description =
       "Free Would You Rather generator with 160+ hand-written questions across funny, deep, gross, couples, kids and fantasy categories. Unlimited plays, add your own, no signup.";
     const base = buildPageMeta({ title, description, path: tool.path });
@@ -385,7 +385,7 @@ function WouldYouRatherPage() {
           {
             question: "Is this free with no signup?",
             answer:
-              "Yes. Every question, every category and the custom-question feature are all free forever with no signup, no email address and no app download. There is no paywall for 'unlimited' play — the full question bank is always immediately available.",
+              "Yes. Every question, every category and the custom-question feature are all free to use with no signup, no email address and no app download. There is no paywall for 'unlimited' play — the full question bank is always immediately available.",
           },
           {
             question: "Can I play with a large group?",

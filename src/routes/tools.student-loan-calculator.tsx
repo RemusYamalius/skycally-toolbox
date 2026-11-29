@@ -19,6 +19,7 @@ import { HowToUse } from "@/components/how-to-use";
 import { AdZone } from "@/components/ad-zone";
 import ToolSeoContent from "@/components/tool-seo-content";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolSources } from "@/components/tool-sources";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -516,6 +517,25 @@ function StudentLoanCalculatorPage() {
             question: "Are private student loans eligible for IDR or RAP?",
             answer:
               "No. Income-driven repayment, RAP and federal forgiveness programs apply only to federal loans. RAP is limited to Direct Loans (it excludes Parent PLUS and FFEL loans). Private loans follow the terms in your promissory note, so use the Standard tab of this calculator to model them and talk to your lender about hardship options.",
+          },
+        ]}
+      />
+
+      <ToolSources
+        verified="November 2026"
+        note="The RAP principal match (up to $50 a month) is not included, so real balances can fall slightly faster than shown."
+        items={[
+          {
+            label: "Federal Student Aid: SAVE plan status and next steps",
+            href: "https://studentaid.gov/articles/save/",
+          },
+          {
+            label: "Federal Student Aid servicer page: RAP payment formula",
+            href: "https://edfinancial.studentaid.gov/income-driven-repaymentinformation-center/rap",
+          },
+          {
+            label: "U.S. Department of Education: simplifying student loan repayment",
+            href: "https://www.ed.gov/about/news/press-release/fact-sheet-trump-administration-simplifying-student-loan-repayment",
           },
         ]}
       />

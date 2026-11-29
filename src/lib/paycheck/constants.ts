@@ -9,14 +9,19 @@
  * ⚠️ STILL VERIFY BEFORE LAUNCH ⚠️
  * - MFS federal brackets are derived from a documented IRS pattern, not an
  *   independently located citation — confirm against Rev. Proc. 2025-32 §1(f).
- * - Georgia: one source cited an intermediate 5.09% rate vs. the 4.99% used
- *   here — confirm with the Georgia DOR.
- * - CA and NY brackets are intentionally left at their 2025-published values:
- *   their tax authorities (FTB / NY DTF) had not yet published final 2026
- *   inflation-indexed thresholds as of this update (typically released in
- *   fall each year, same timing as the IRS). Re-check and update once
- *   published, likely Q4 2026.
- * - NJ and VA brackets were not independently re-verified this round.
+ * - Georgia: confirmed at 4.99% for 2026 on the Georgia DOR "Important Tax
+ *   Updates" page (an earlier 5.09% figure was a stale intermediate step).
+ * - California: updated to the 2026 indexed amounts published by the FTB in
+ *   its October 2026 Tax News (3.4% inflation factor). The FTB says the full
+ *   schedules will also be posted on its site in late December; re-check
+ *   then.
+ * - New York: updated to the 2026 rates in Tax Law section 601 and Form
+ *   IT-2105-I (2026). The five lowest rates fell by 0.1 point (3.9% to
+ *   5.9%); thresholds and standard deductions did not change.
+ * - NJ: the NJ Division of Taxation lists one set of rate schedules for
+ *   2020 and after, and the values here match it. VA: no rate or bracket
+ *   change for 2026 (its legislative summary moves the higher standard
+ *   deduction to 2027). MI: 4.25% confirmed for 2026 by Michigan Treasury.
  * - Local/city taxes (e.g. NYC, Ohio municipal income tax) are still not
  *   modeled anywhere in this file — this remains a known simplification.
  *
@@ -163,56 +168,57 @@ export const STATES: StateInfo[] = [
   { code: "WA", name: "Washington", tax: { kind: "none" } },
   { code: "WY", name: "Wyoming", tax: { kind: "none" } },
 
-  // Top-10 populous income-tax states — 2025 baseline
+  // Top-10 populous income-tax states — 2026 figures where noted below
   {
     code: "CA",
     name: "California",
+    // 2026 indexed amounts from the FTB (Tax News, October 2026, 3.4% inflation factor).
     tax: {
       kind: "brackets",
-      stdDeduction: { single: 5540, mfj: 11080, mfs: 5540, hoh: 11080 },
+      stdDeduction: { single: 5900, mfj: 11800, mfs: 5900, hoh: 11800 },
       brackets: {
         single: [
-          { rate: 0.01, upTo: 10756 },
-          { rate: 0.02, upTo: 25499 },
-          { rate: 0.04, upTo: 40245 },
-          { rate: 0.06, upTo: 55866 },
-          { rate: 0.08, upTo: 70606 },
-          { rate: 0.093, upTo: 360659 },
-          { rate: 0.103, upTo: 432787 },
-          { rate: 0.113, upTo: 721314 },
+          { rate: 0.01, upTo: 11456 },
+          { rate: 0.02, upTo: 27157 },
+          { rate: 0.04, upTo: 42861 },
+          { rate: 0.06, upTo: 59498 },
+          { rate: 0.08, upTo: 75197 },
+          { rate: 0.093, upTo: 384109 },
+          { rate: 0.103, upTo: 460927 },
+          { rate: 0.113, upTo: 768213 },
           { rate: 0.123, upTo: Infinity },
         ],
         mfj: [
-          { rate: 0.01, upTo: 21512 },
-          { rate: 0.02, upTo: 50998 },
-          { rate: 0.04, upTo: 80490 },
-          { rate: 0.06, upTo: 111732 },
-          { rate: 0.08, upTo: 141212 },
-          { rate: 0.093, upTo: 721318 },
-          { rate: 0.103, upTo: 865574 },
-          { rate: 0.113, upTo: 1442628 },
+          { rate: 0.01, upTo: 22912 },
+          { rate: 0.02, upTo: 54314 },
+          { rate: 0.04, upTo: 85722 },
+          { rate: 0.06, upTo: 118996 },
+          { rate: 0.08, upTo: 150394 },
+          { rate: 0.093, upTo: 768218 },
+          { rate: 0.103, upTo: 921854 },
+          { rate: 0.113, upTo: 1536426 },
           { rate: 0.123, upTo: Infinity },
         ],
         mfs: [
-          { rate: 0.01, upTo: 10756 },
-          { rate: 0.02, upTo: 25499 },
-          { rate: 0.04, upTo: 40245 },
-          { rate: 0.06, upTo: 55866 },
-          { rate: 0.08, upTo: 70606 },
-          { rate: 0.093, upTo: 360659 },
-          { rate: 0.103, upTo: 432787 },
-          { rate: 0.113, upTo: 721314 },
+          { rate: 0.01, upTo: 11456 },
+          { rate: 0.02, upTo: 27157 },
+          { rate: 0.04, upTo: 42861 },
+          { rate: 0.06, upTo: 59498 },
+          { rate: 0.08, upTo: 75197 },
+          { rate: 0.093, upTo: 384109 },
+          { rate: 0.103, upTo: 460927 },
+          { rate: 0.113, upTo: 768213 },
           { rate: 0.123, upTo: Infinity },
         ],
         hoh: [
-          { rate: 0.01, upTo: 21527 },
-          { rate: 0.02, upTo: 51000 },
-          { rate: 0.04, upTo: 65744 },
-          { rate: 0.06, upTo: 81364 },
-          { rate: 0.08, upTo: 96107 },
-          { rate: 0.093, upTo: 490493 },
-          { rate: 0.103, upTo: 588593 },
-          { rate: 0.113, upTo: 980987 },
+          { rate: 0.01, upTo: 22927 },
+          { rate: 0.02, upTo: 54316 },
+          { rate: 0.04, upTo: 70018 },
+          { rate: 0.06, upTo: 86654 },
+          { rate: 0.08, upTo: 102356 },
+          { rate: 0.093, upTo: 522385 },
+          { rate: 0.103, upTo: 626864 },
+          { rate: 0.113, upTo: 1044771 },
           { rate: 0.123, upTo: Infinity },
         ],
       },
@@ -221,49 +227,51 @@ export const STATES: StateInfo[] = [
   {
     code: "NY",
     name: "New York",
+    // 2026 rates: NY Tax Law section 601 and Form IT-2105-I (2026). Thresholds and
+    // standard deductions are unchanged from 2025. NYC/Yonkers tax is not modelled.
     tax: {
       kind: "brackets",
       stdDeduction: { single: 8000, mfj: 16050, mfs: 8000, hoh: 11200 },
       brackets: {
         single: [
-          { rate: 0.04, upTo: 8500 },
-          { rate: 0.045, upTo: 11700 },
-          { rate: 0.0525, upTo: 13900 },
-          { rate: 0.055, upTo: 80650 },
-          { rate: 0.06, upTo: 215400 },
+          { rate: 0.039, upTo: 8500 },
+          { rate: 0.044, upTo: 11700 },
+          { rate: 0.0515, upTo: 13900 },
+          { rate: 0.054, upTo: 80650 },
+          { rate: 0.059, upTo: 215400 },
           { rate: 0.0685, upTo: 1077550 },
           { rate: 0.0965, upTo: 5000000 },
           { rate: 0.103, upTo: 25000000 },
           { rate: 0.109, upTo: Infinity },
         ],
         mfj: [
-          { rate: 0.04, upTo: 17150 },
-          { rate: 0.045, upTo: 23600 },
-          { rate: 0.0525, upTo: 27900 },
-          { rate: 0.055, upTo: 161550 },
-          { rate: 0.06, upTo: 323200 },
+          { rate: 0.039, upTo: 17150 },
+          { rate: 0.044, upTo: 23600 },
+          { rate: 0.0515, upTo: 27900 },
+          { rate: 0.054, upTo: 161550 },
+          { rate: 0.059, upTo: 323200 },
           { rate: 0.0685, upTo: 2155350 },
           { rate: 0.0965, upTo: 5000000 },
           { rate: 0.103, upTo: 25000000 },
           { rate: 0.109, upTo: Infinity },
         ],
         mfs: [
-          { rate: 0.04, upTo: 8500 },
-          { rate: 0.045, upTo: 11700 },
-          { rate: 0.0525, upTo: 13900 },
-          { rate: 0.055, upTo: 80650 },
-          { rate: 0.06, upTo: 215400 },
+          { rate: 0.039, upTo: 8500 },
+          { rate: 0.044, upTo: 11700 },
+          { rate: 0.0515, upTo: 13900 },
+          { rate: 0.054, upTo: 80650 },
+          { rate: 0.059, upTo: 215400 },
           { rate: 0.0685, upTo: 1077550 },
           { rate: 0.0965, upTo: 5000000 },
           { rate: 0.103, upTo: 25000000 },
           { rate: 0.109, upTo: Infinity },
         ],
         hoh: [
-          { rate: 0.04, upTo: 12800 },
-          { rate: 0.045, upTo: 17650 },
-          { rate: 0.0525, upTo: 20900 },
-          { rate: 0.055, upTo: 107650 },
-          { rate: 0.06, upTo: 269300 },
+          { rate: 0.039, upTo: 12800 },
+          { rate: 0.044, upTo: 17650 },
+          { rate: 0.0515, upTo: 20900 },
+          { rate: 0.054, upTo: 107650 },
+          { rate: 0.059, upTo: 269300 },
           { rate: 0.0685, upTo: 1616450 },
           { rate: 0.0965, upTo: 5000000 },
           { rate: 0.103, upTo: 25000000 },

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { BlogPostLayout } from "@/components/blog-post-layout";
 import { getBlogPostBySlug } from "@/lib/blog";
 import { buildPageMeta } from "@/lib/seo";
+import { BlogSources } from "@/components/blog-sources";
 import networkSpeedTestThumb from "@/assets/blog-network-speed-test.png";
 
 const post = getBlogPostBySlug("how-to-test-internet-speed-online-free")!;
@@ -300,6 +301,17 @@ function ArticlePage() {
           Run a free speed test <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
+      <BlogSources
+        verified="November 2026"
+        note="The speed table in this article is a practical guideline with some headroom. The FCC lists lower minimums for some activities (for example 4 Mbps for online multiplayer gaming and 1 to 6 Mbps for video calls) and describes its own figures as rough guidelines. Netflix recommends 5 Mbps for 1080p and 15 Mbps for 4K."
+        items={[
+          { label: "FCC — Broadband Speed Guide", href: "https://www.fcc.gov/consumers/guides/broadband-speed-guide" },
+          {
+            label: "Netflix Help Center — Netflix-recommended internet speeds",
+            href: "https://help.netflix.com/en/node/306",
+          },
+        ]}
+      />
     </BlogPostLayout>
   );
 }

@@ -19,7 +19,7 @@ import { RelatedTools } from "@/components/related-tools";
 export const Route = createFileRoute("/tools/speech-to-text")({
   head: () => {
     const tool = toolBySlug("speech-to-text", tools);
-    const title = "Free Speech to Text Online — Best Real-Time Voice Transcription | Skycally";
+    const title = "Free Speech to Text Online — Real-Time Voice Transcription";
     const description =
       "The best free speech to text tool online. Real-time voice transcription, multiple languages, no signup. Recognition is handled by your browser's speech service.";
     const base = buildPageMeta({ title, description, path: tool.path });

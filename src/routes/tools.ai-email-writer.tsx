@@ -143,7 +143,7 @@ function splitSubject(text: string): { subject: string; body: string } {
 }
 
 const SEO_BODY = [
-  "Writing the perfect professional email is one of the most time-consuming tasks in any workday — especially when the stakes are high. Skycally's AI Email Writer generates polished, context-aware emails in seconds across 8 categories: cold outreach, follow-ups, apologies, sales pitches, job applications, thank-you notes, meeting requests, and professional complaints. Fill in who you are, who you're writing to, and what you need to say — the AI handles structure, tone, and wording. No signup, no daily limits, free forever.",
+  "Writing the perfect professional email is one of the most time-consuming tasks in any workday — especially when the stakes are high. Skycally's AI Email Writer generates polished, context-aware emails in seconds across 8 categories: cold outreach, follow-ups, apologies, sales pitches, job applications, thank-you notes, meeting requests, and professional complaints. Fill in who you are, who you're writing to, and what you need to say — the AI handles structure, tone, and wording. No signup, free to use.",
   "The tone selector is where this tool separates itself from generic email templates. A cold outreach email to a startup founder needs a completely different voice than a formal complaint to a vendor or an empathetic apology to a client. Choose from Professional, Friendly & Warm, Formal & Authoritative, Concise & Direct, Persuasive, or Empathetic — and the AI adjusts not just word choice but structure, opening hook, and call to action to match.",
   "Subject lines account for over 47% of email open rates according to email marketing research. Toggle on subject line generation and the AI produces a compelling subject alongside the body — one that avoids spam trigger words and matches the tone and context of the email. For cold outreach and sales pitches in particular, a great subject line is often the difference between a reply and a delete.",
   "Every email is generated in real time and never stored on our servers. Regenerate as many times as needed to get a version that feels right — each call produces a unique result from the same inputs. The Copy button captures both the subject line and body together, ready to paste directly into Gmail, Outlook, or any email client. For multilingual teams and international outreach, the tool supports English, French, Spanish, Arabic, and German.",
@@ -655,7 +655,7 @@ function AiEmailWriter() {
 
       <ToolSeoContent
         title="Free AI Email Writer — Professional Emails in Seconds"
-        description="Write professional emails instantly with AI. Cold outreach, follow-ups, apologies, sales pitches, job applications and more. No signup, no daily limits. Free forever."
+        description="Write professional emails instantly with AI. Cold outreach, follow-ups, apologies, sales pitches, job applications and more. No signup, no daily limits. Free to use."
         body={SEO_BODY}
         faqs={SEO_FAQS}
       />

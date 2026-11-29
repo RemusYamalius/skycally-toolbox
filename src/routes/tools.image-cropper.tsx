@@ -220,7 +220,7 @@ function ImageCropper() {
           "Skycally's Image Cropper gives you a precise, browser-based tool for cropping any photo or image exactly the way you want. Upload an image, drag the crop handles to select your area, and download the result in JPG, PNG, or WEBP — entirely in your browser with no server upload required.",
           "Six aspect ratio presets cover the most common cropping needs: Free for custom shapes, 1:1 Square for Instagram posts and avatars, 4:3 for standard photos and presentations, 16:9 for YouTube thumbnails and widescreen, 3:4 for portrait photos, and 9:16 for Instagram Stories and TikTok. Switch between presets instantly at any time.",
           "Additional transform tools let you rotate the image 90 degrees left or right, and flip horizontally or vertically — useful for correcting mirror-image selfies, fixing scanned documents, or adjusting landscape orientation. The real-time pixel counter shows the exact dimensions of your crop selection as you drag.",
-          "All cropping runs locally in your browser using the CropperJS library. Your image never leaves your device, making this tool completely private. Output quality is set to 92% for JPEG, which preserves virtually all visible detail while keeping file sizes manageable.",
+          "All cropping runs locally in your browser using the CropperJS library. Your image never leaves your device, so nothing is uploaded to a server. Output quality is set to 92% for JPEG, which preserves virtually all visible detail while keeping file sizes manageable.",
         ]}
         faqs={[
           {

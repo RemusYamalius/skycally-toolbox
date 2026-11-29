@@ -112,7 +112,7 @@ ${html}
 
       <ToolSeoContent
         title="Word to PDF Converter Free Online — Convert .docx to PDF Instantly"
-        description="Convert Word documents (.docx) to PDF for free in your browser. No file uploads, no server, 100% private. Supports Arabic RTL, tables, images, and all formatting."
+        description="Convert Word documents (.docx) to PDF for free in your browser. No file uploads, no server — your files stay in your browser. Supports Arabic RTL, tables, images, and all formatting."
         body={[
           "Skycally's Word to PDF converter transforms your .docx files into PDF documents entirely in your browser using the mammoth.js library. There are no file uploads, no server processing, and no account required — your document never leaves your device at any point during conversion. Simply drop your Word file, click Convert, and save the result as PDF from your browser's print dialog.",
           "The conversion preserves your document's structure including headings, paragraphs, bold and italic formatting, numbered and bulleted lists, tables, and embedded images. Arabic and other right-to-left text is fully supported — the tool correctly renders RTL content without any special configuration.",

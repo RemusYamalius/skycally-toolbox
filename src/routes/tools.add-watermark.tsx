@@ -15,7 +15,7 @@ import { RelatedTools } from "@/components/related-tools";
 export const Route = createFileRoute("/tools/add-watermark")({
   head: () => {
     const tool = toolBySlug("add-watermark", tools);
-    const title = "Add Watermark to Image Online — Free Watermark Creator | Skycally";
+    const title = "Add Watermark to Image Online — Free Watermark Creator";
     const description =
       "Add or create a text watermark on any image online, free. Adjustable position, opacity, size and rotation. No signup, batch mode, runs in your browser.";
     const base = buildPageMeta({ title, description, path: tool.path });
@@ -319,7 +319,7 @@ function AddWatermark() {
           "Skycally's Add Watermark tool lets you permanently stamp any image with a custom text watermark in seconds — directly in your browser. Type your watermark text, customize the font size, opacity, color, and choose from 9 placement positions, then click Apply to see the result and download it as a PNG.",
           "Watermarking is essential for photographers, content creators, and businesses who share images online. A well-placed watermark protects your work from unauthorized use, establishes brand identity, and makes it clear who created or owns the content. With opacity control from 10% to 100%, you can make the watermark subtle and professional or bold and visible depending on your needs.",
           "The 9-position grid covers all corners, all four edges, and the center — giving you precise placement control. Font size ranges from 12px to 120px to accommodate everything from small copyright notices to large prominent branding stamps.",
-          "All processing runs locally in your browser using the Canvas API. Your image never leaves your device, making this tool completely private and safe for sensitive or proprietary images. Output is always a full-quality PNG regardless of the input format.",
+          "All processing runs locally in your browser using the Canvas API. Your image never leaves your device, which suits sensitive or proprietary images. Output is always a full-quality PNG regardless of the input format.",
         ]}
         faqs={[
           {

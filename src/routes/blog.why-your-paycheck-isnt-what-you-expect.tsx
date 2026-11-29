@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { BlogPostLayout } from "@/components/blog-post-layout";
 import { getBlogPostBySlug } from "@/lib/blog";
 import { buildPageMeta } from "@/lib/seo";
+import { BlogSources } from "@/components/blog-sources";
 
 const post = getBlogPostBySlug("why-your-paycheck-isnt-what-you-expect")!;
 
@@ -176,6 +177,34 @@ function ArticlePage() {
           Try the Paycheck Calculator <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
+      <BlogSources
+        verified="November 2026"
+        note="Payroll rules change every year, and your own withholding depends on your Form W-4 and your employer's payroll setup."
+        items={[
+          {
+            label: "SSA — Contribution and benefit base (2026 Social Security wage base)",
+            href: "https://www.ssa.gov/oact/cola/cbbdet.html",
+          },
+          {
+            label: "IRS — Topic no. 751: Social Security and Medicare withholding rates",
+            href: "https://www.irs.gov/taxtopics/tc751",
+          },
+          { label: "IRS — Topic no. 560: Additional Medicare Tax", href: "https://www.irs.gov/taxtopics/tc560" },
+          {
+            label: "IRS — Publication 15 (2026), Employer's Tax Guide (supplemental wages, FICA)",
+            href: "https://www.irs.gov/publications/p15",
+          },
+          {
+            label: "IRS — Publication 15-B, Employer's Tax Guide to Fringe Benefits (cafeteria plans)",
+            href: "https://www.irs.gov/publications/p15b",
+          },
+          { label: "IRS — Topic no. 424: 401(k) plans", href: "https://www.irs.gov/taxtopics/tc424" },
+          {
+            label: "Kiplinger — 9 states without income tax in 2026 (secondary source)",
+            href: "https://www.kiplinger.com/slideshow/taxes/t054-s001-states-without-income-tax/",
+          },
+        ]}
+      />
     </BlogPostLayout>
   );
 }

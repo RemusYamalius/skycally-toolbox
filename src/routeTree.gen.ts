@@ -20,6 +20,7 @@ import { Route as BlogAttachmentStylesExplainedRouteImport } from './routes/blog
 import { Route as BlogBestFreeOnlineToolsForDesignersRouteImport } from './routes/blog.best-free-online-tools-for-designers'
 import { Route as BlogBestFreeOnlineToolsForDevelopers2025RouteImport } from './routes/blog.best-free-online-tools-for-developers-2025'
 import { Route as BlogCompressPdfOnlineFreeRouteImport } from './routes/blog.compress-pdf-online-free'
+import { Route as BlogElementMixerGuideMixElementsReadFormulasRouteImport } from './routes/blog.element-mixer-guide-mix-elements-read-formulas'
 import { Route as BlogHowCompoundInterestActuallyWorksRouteImport } from './routes/blog.how-compound-interest-actually-works'
 import { Route as BlogHowToTestInternetSpeedOnlineFreeRouteImport } from './routes/blog.how-to-test-internet-speed-online-free'
 import { Route as BlogHowWeTestEverySkycallyToolRouteImport } from './routes/blog.how-we-test-every-skycally-tool'
@@ -256,6 +257,12 @@ const BlogCompressPdfOnlineFreeRoute =
   BlogCompressPdfOnlineFreeRouteImport.update({
     id: '/blog/compress-pdf-online-free',
     path: '/blog/compress-pdf-online-free',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogElementMixerGuideMixElementsReadFormulasRoute =
+  BlogElementMixerGuideMixElementsReadFormulasRouteImport.update({
+    id: '/blog/element-mixer-guide-mix-elements-read-formulas',
+    path: '/blog/element-mixer-guide-mix-elements-read-formulas',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogHowCompoundInterestActuallyWorksRoute =
@@ -1182,6 +1189,7 @@ export interface FileRoutesByFullPath {
   '/blog/best-free-online-tools-for-designers': typeof BlogBestFreeOnlineToolsForDesignersRoute
   '/blog/best-free-online-tools-for-developers-2025': typeof BlogBestFreeOnlineToolsForDevelopers2025Route
   '/blog/compress-pdf-online-free': typeof BlogCompressPdfOnlineFreeRoute
+  '/blog/element-mixer-guide-mix-elements-read-formulas': typeof BlogElementMixerGuideMixElementsReadFormulasRoute
   '/blog/how-compound-interest-actually-works': typeof BlogHowCompoundInterestActuallyWorksRoute
   '/blog/how-to-test-internet-speed-online-free': typeof BlogHowToTestInternetSpeedOnlineFreeRoute
   '/blog/how-we-test-every-skycally-tool': typeof BlogHowWeTestEverySkycallyToolRoute
@@ -1372,6 +1380,7 @@ export interface FileRoutesByTo {
   '/blog/best-free-online-tools-for-designers': typeof BlogBestFreeOnlineToolsForDesignersRoute
   '/blog/best-free-online-tools-for-developers-2025': typeof BlogBestFreeOnlineToolsForDevelopers2025Route
   '/blog/compress-pdf-online-free': typeof BlogCompressPdfOnlineFreeRoute
+  '/blog/element-mixer-guide-mix-elements-read-formulas': typeof BlogElementMixerGuideMixElementsReadFormulasRoute
   '/blog/how-compound-interest-actually-works': typeof BlogHowCompoundInterestActuallyWorksRoute
   '/blog/how-to-test-internet-speed-online-free': typeof BlogHowToTestInternetSpeedOnlineFreeRoute
   '/blog/how-we-test-every-skycally-tool': typeof BlogHowWeTestEverySkycallyToolRoute
@@ -1563,6 +1572,7 @@ export interface FileRoutesById {
   '/blog/best-free-online-tools-for-designers': typeof BlogBestFreeOnlineToolsForDesignersRoute
   '/blog/best-free-online-tools-for-developers-2025': typeof BlogBestFreeOnlineToolsForDevelopers2025Route
   '/blog/compress-pdf-online-free': typeof BlogCompressPdfOnlineFreeRoute
+  '/blog/element-mixer-guide-mix-elements-read-formulas': typeof BlogElementMixerGuideMixElementsReadFormulasRoute
   '/blog/how-compound-interest-actually-works': typeof BlogHowCompoundInterestActuallyWorksRoute
   '/blog/how-to-test-internet-speed-online-free': typeof BlogHowToTestInternetSpeedOnlineFreeRoute
   '/blog/how-we-test-every-skycally-tool': typeof BlogHowWeTestEverySkycallyToolRoute
@@ -1755,6 +1765,7 @@ export interface FileRouteTypes {
     | '/blog/best-free-online-tools-for-designers'
     | '/blog/best-free-online-tools-for-developers-2025'
     | '/blog/compress-pdf-online-free'
+    | '/blog/element-mixer-guide-mix-elements-read-formulas'
     | '/blog/how-compound-interest-actually-works'
     | '/blog/how-to-test-internet-speed-online-free'
     | '/blog/how-we-test-every-skycally-tool'
@@ -1945,6 +1956,7 @@ export interface FileRouteTypes {
     | '/blog/best-free-online-tools-for-designers'
     | '/blog/best-free-online-tools-for-developers-2025'
     | '/blog/compress-pdf-online-free'
+    | '/blog/element-mixer-guide-mix-elements-read-formulas'
     | '/blog/how-compound-interest-actually-works'
     | '/blog/how-to-test-internet-speed-online-free'
     | '/blog/how-we-test-every-skycally-tool'
@@ -2135,6 +2147,7 @@ export interface FileRouteTypes {
     | '/blog/best-free-online-tools-for-designers'
     | '/blog/best-free-online-tools-for-developers-2025'
     | '/blog/compress-pdf-online-free'
+    | '/blog/element-mixer-guide-mix-elements-read-formulas'
     | '/blog/how-compound-interest-actually-works'
     | '/blog/how-to-test-internet-speed-online-free'
     | '/blog/how-we-test-every-skycally-tool'
@@ -2326,6 +2339,7 @@ export interface RootRouteChildren {
   BlogBestFreeOnlineToolsForDesignersRoute: typeof BlogBestFreeOnlineToolsForDesignersRoute
   BlogBestFreeOnlineToolsForDevelopers2025Route: typeof BlogBestFreeOnlineToolsForDevelopers2025Route
   BlogCompressPdfOnlineFreeRoute: typeof BlogCompressPdfOnlineFreeRoute
+  BlogElementMixerGuideMixElementsReadFormulasRoute: typeof BlogElementMixerGuideMixElementsReadFormulasRoute
   BlogHowCompoundInterestActuallyWorksRoute: typeof BlogHowCompoundInterestActuallyWorksRoute
   BlogHowToTestInternetSpeedOnlineFreeRoute: typeof BlogHowToTestInternetSpeedOnlineFreeRoute
   BlogHowWeTestEverySkycallyToolRoute: typeof BlogHowWeTestEverySkycallyToolRoute
@@ -2583,6 +2597,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/compress-pdf-online-free'
       fullPath: '/blog/compress-pdf-online-free'
       preLoaderRoute: typeof BlogCompressPdfOnlineFreeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/element-mixer-guide-mix-elements-read-formulas': {
+      id: '/blog/element-mixer-guide-mix-elements-read-formulas'
+      path: '/blog/element-mixer-guide-mix-elements-read-formulas'
+      fullPath: '/blog/element-mixer-guide-mix-elements-read-formulas'
+      preLoaderRoute: typeof BlogElementMixerGuideMixElementsReadFormulasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/how-compound-interest-actually-works': {
@@ -3841,6 +3862,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogBestFreeOnlineToolsForDevelopers2025Route:
     BlogBestFreeOnlineToolsForDevelopers2025Route,
   BlogCompressPdfOnlineFreeRoute: BlogCompressPdfOnlineFreeRoute,
+  BlogElementMixerGuideMixElementsReadFormulasRoute:
+    BlogElementMixerGuideMixElementsReadFormulasRoute,
   BlogHowCompoundInterestActuallyWorksRoute:
     BlogHowCompoundInterestActuallyWorksRoute,
   BlogHowToTestInternetSpeedOnlineFreeRoute:

@@ -15,6 +15,7 @@ import {
   Image as ImageIcon,
   Share2,
   ShieldCheck,
+  FlaskConical,
 } from "lucide-react";
 import type { BlogAccent } from "@/components/blog-hero";
 
@@ -238,6 +239,20 @@ export const blogPosts: BlogPost[] = [
     ctaToolSlug: "purity-test",
     heroIcon: Share2,
     heroAccent: "pink",
+  },
+  {
+    slug: "element-mixer-guide-mix-elements-read-formulas",
+    path: "/blog/element-mixer-guide-mix-elements-read-formulas",
+    title: "Element Mixer Guide: How to Mix Elements, Read Formulas and Discover Compounds",
+    description:
+      "A step-by-step guide to the Element Mixer: how to build a formula, ten combinations to try first, what happens when a mix is not in the database, and challenges for students and teachers.",
+    category: "Guides",
+    date: "2026-11-29",
+    dateLabel: "November 29, 2026",
+    author: "Skycally Team",
+    ctaToolSlug: "element-mixer",
+    heroIcon: FlaskConical,
+    heroAccent: "cyan",
   },
 ];
 

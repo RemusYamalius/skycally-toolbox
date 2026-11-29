@@ -31,7 +31,7 @@ import {
 export const Route = createFileRoute("/tools/element-mixer")({
   head: () => {
     const tool = toolBySlug("element-mixer", tools);
-    const title = "Element Mixer — Free Periodic Table & Chemical Mixer Simulator | Skycally";
+    const title = "Element Mixer — Free Periodic Table & Chemical Mixer";
     const description =
       "Free element mixer and periodic table simulator. Combine up to 6 of the 118 elements and see what you make, from water and salt to rust — chemical mixer online, no signup.";
     const base = buildPageMeta({ title, description, path: tool.path });

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { BlogPostLayout } from "@/components/blog-post-layout";
 import { getBlogPostBySlug } from "@/lib/blog";
 import { buildPageMeta } from "@/lib/seo";
+import { BlogSources } from "@/components/blog-sources";
 
 const post = getBlogPostBySlug("how-compound-interest-actually-works")!;
 
@@ -134,11 +135,12 @@ function ArticlePage() {
         actually buy years from now is a different question, and it depends on inflation eating into that growth the
         entire time. The rough version of the math (known as the Fisher approximation) is: real return ≈ nominal rate −
         inflation rate. At a 6% nominal return and 3% average inflation, your real return is closer to 3%, not 6%. Run
-        that same $10,000 for 20 years at a nominal 6% and you land at roughly $32,071. Run it at the inflation-adjusted
-        2.9% real rate instead, and the same starting point only reaches about $17,757 in today's purchasing power.
-        Neither number is "wrong" — one tells you what your statement will say, the other tells you what that money will
-        actually be worth. Long-term financial planning should generally use the real number, since it's the one that
-        reflects what you can actually buy with it later.
+        that same $10,000 for 20 years at a nominal 6% (compounded annually here, to match an annual inflation rate) and
+        you land at roughly $32,071. Run it at the inflation-adjusted 2.9% real rate instead, and the same starting
+        point only reaches about $17,757 in today's purchasing power. Neither number is "wrong" — one tells you what
+        your statement will say, the other tells you what that money will actually be worth. Long-term financial
+        planning should generally use the real number, since it's the one that reflects what you can actually buy with
+        it later.
       </p>
 
       <h2>Three misconceptions worth clearing up</h2>
@@ -201,6 +203,21 @@ function ArticlePage() {
           Try the Compound Interest Calculator <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
+      <BlogSources
+        verified="November 2026"
+        note="Every number in the worked examples is calculated from the formulas shown on this page. The 6%, 7% and 3% rates are illustrative assumptions, not forecasts or promises of returns."
+        items={[
+          {
+            label: "CFPB — What is compound interest?",
+            href: "https://www.consumerfinance.gov/ask-cfpb/what-is-compound-interest-en-1683/",
+          },
+          {
+            label:
+              "Regulation DD (12 CFR Part 1030, Truth in Savings) — how banks must calculate and disclose annual percentage yield (APY)",
+            href: "https://www.ecfr.gov/current/title-12/chapter-X/part-1030",
+          },
+        ]}
+      />
     </BlogPostLayout>
   );
 }

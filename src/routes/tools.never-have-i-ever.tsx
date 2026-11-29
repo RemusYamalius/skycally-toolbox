@@ -21,7 +21,7 @@ const STORAGE_KEY = "skycally:nhie:custom";
 export const Route = createFileRoute("/tools/never-have-i-ever")({
   head: () => {
     const tool = toolBySlug("never-have-i-ever", tools);
-    const title = "Never Have I Ever Online — Free Generator with Custom Questions | Skycally";
+    const title = "Never Have I Ever — Free Generator with Custom Questions";
     const description =
       "Play Never Have I Ever online free. 160 original questions across 7 categories, no-repeat shuffle and custom never have i ever questions saved in your browser.";
     const base = buildPageMeta({ title, description, path: tool.path });

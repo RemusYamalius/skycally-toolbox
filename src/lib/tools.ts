@@ -1277,9 +1277,9 @@ export const tools: Tool[] = [
     featureList: [
       "Standard fixed-payment amortization (PMT formula)",
       "Graduated repayment that starts at half the standard payment and steps up every two years",
-      "Income-Driven Repayment modeled on the SAVE formula (225% poverty-line protection, 5% of discretionary income)",
-      "SAVE unpaid-interest waiver so the balance never grows",
-      "Estimated forgiveness amount after 20 years on IDR",
+      "Income-Driven Repayment modeled on the Repayment Assistance Plan (RAP): 1% to 10% of adjusted gross income, minus $50 per dependent",
+      "RAP unpaid-interest waiver so the balance never grows",
+      "Estimated forgiveness amount after 30 years on RAP",
       "Side-by-side comparison of all three plans: monthly, total paid, total interest and payoff time",
       "Repayment terms of 10, 20, 25 or 30 years",
       "Cumulative principal vs interest area chart with clickable legend",

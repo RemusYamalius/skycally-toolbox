@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { BlogPostLayout } from "@/components/blog-post-layout";
 import { getBlogPostBySlug } from "@/lib/blog";
 import { buildPageMeta } from "@/lib/seo";
+import { BlogSources } from "@/components/blog-sources";
 
 const post = getBlogPostBySlug("psychology-of-jigsaw-puzzles")!;
 
@@ -77,11 +78,11 @@ function ArticlePage() {
 
       <h2>Why finishing one piece makes you want to place another</h2>
       <p>
-        Each successful placement is a tiny, complete win — and completing a small goal is associated with a modest
-        release of dopamine, the neurotransmitter tied to motivation and reward-seeking, not just pleasure itself.
-        Because a 500-piece puzzle offers 500 of these tiny "goal completed" moments rather than one single distant
-        payoff, it creates a steady drip of small motivational rewards instead of one large one at the very end. This is
-        the same general mechanism that makes checklist apps and habit trackers satisfying — the reward isn't really
+        Each successful placement is a tiny, complete win. Because a 500-piece puzzle offers 500 of these "goal
+        completed" moments rather than one single distant payoff, it creates a steady drip of small motivational rewards
+        instead of one large one at the very end. Psychologists often describe this as the brain's reward system
+        responding to visible progress, though how strongly it applies to any one person's puzzle session varies. This
+        is the same general mechanism that makes checklist apps and habit trackers satisfying — the reward isn't really
         about the size of each individual win, it's about how frequently a clear, unambiguous "yes, that was correct"
         signal arrives.
       </p>
@@ -99,24 +100,28 @@ function ArticlePage() {
 
       <h2>Why an unfinished puzzle is so hard to leave</h2>
       <p>
-        There's a well-known psychological effect called the Zeigarnik effect — named after psychologist Bluma
-        Zeigarnik, who observed that people remember and mentally return to interrupted or unfinished tasks more
-        persistently than completed ones. An unfinished puzzle sitting on a table is a visible, ongoing reminder of an
-        incomplete task, which is exactly the condition that effect describes. It's a large part of why walking past a
-        half-finished puzzle so often pulls you back in for "just a few more pieces" even when you'd genuinely intended
-        to stop.
+        There's a well-known idea called the Zeigarnik effect, named after psychologist Bluma Zeigarnik, who reported in
+        the 1920s that people seemed to remember interrupted tasks better than finished ones. It deserves some care: a
+        2025 meta-analysis of the research (Ghibellini and Meier) found no reliable memory advantage for unfinished
+        tasks. What it did support is a related effect named after Maria Ovsiankina, a general tendency to go back to a
+        task once it has been interrupted. That is the part that fits puzzling. An unfinished puzzle on a table is a
+        visible, interrupted task, and the pull to return to it for "just a few more pieces" matches that resumption
+        tendency, even though it doesn't show that people remember unfinished tasks better.
       </p>
 
       <h2>Why puzzles show up in cognitive health research</h2>
       <p>
         Because jigsaw puzzles combine visual-spatial processing, working memory, and sustained attention in one
-        activity, they're frequently used as a low-cost cognitive engagement tool in research on aging and cognitive
-        stimulation, including in some dementia care and cognitive stimulation therapy programs. It's worth being
-        precise about what this does and doesn't mean: puzzles are a genuinely engaging, multi-domain cognitive
-        activity, not a scientifically proven treatment for any specific condition, and no single game or puzzle should
-        be mistaken for medical care. What the research consistently supports is more modest and still genuinely useful:
-        regularly engaging in mentally stimulating activities you enjoy is a reasonable part of staying cognitively
-        active, and jigsaw puzzles are one accessible, low-pressure way to do that.
+        activity, researchers have studied them as a form of cognitive engagement in older adults. It's worth being
+        precise about what that research shows. A 2018 study by Fissler and colleagues, published in Frontiers in Aging
+        Neuroscience, found that jigsaw puzzling engages several visuospatial abilities and that people with more puzzle
+        experience tended to score higher on visuospatial tests. That is a correlation, and the authors describe
+        puzzling as a "not necessarily causal" protective factor. In the same study's 30-day trial with 100 healthy
+        adults aged 50 and over, a month of daily puzzling improved puzzle skill but did not improve overall
+        visuospatial cognition more than a comparison group did. (The study was funded by a puzzle manufacturer, which
+        the authors disclosed.) Puzzles are an engaging, low-pressure activity, not a proven treatment or a way to
+        prevent any condition, and no single game should be mistaken for medical care. Enjoying mentally stimulating
+        activities is a reasonable part of an active life, and jigsaw puzzles are one accessible way to do that.
       </p>
 
       <h2>Why doing it with someone else changes the experience</h2>
@@ -180,6 +185,27 @@ function ArticlePage() {
           Try the Jigsaw Puzzle Maker <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
+      <BlogSources
+        verified="November 2026"
+        note="Nothing here is medical advice."
+        items={[
+          {
+            label:
+              "Fissler et al. (2018) — Jigsaw puzzling taps multiple cognitive abilities and is a potential protective factor for cognitive aging (Frontiers in Aging Neuroscience)",
+            href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6174231",
+          },
+          {
+            label:
+              "Ghibellini & Meier (2025) — Interruption, recall and resumption: a meta-analysis of the Zeigarnik and Ovsiankina effects",
+            href: "https://ideas.repec.org/a/pal/palcom/v12y2025i1d10.1057_s41599-025-05000-w.html",
+          },
+          {
+            label:
+              "Kaplan (1995) — The restorative benefits of nature: toward an integrative framework (attention restoration theory)",
+            href: "https://deepblue.lib.umich.edu/handle/2027.42/150704",
+          },
+        ]}
+      />
     </BlogPostLayout>
   );
 }

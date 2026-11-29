@@ -21,7 +21,7 @@ import { RelatedTools } from "@/components/related-tools";
 export const Route = createFileRoute("/tools/satoshi-converter")({
   head: () => {
     const tool = toolBySlug("satoshi-converter", tools);
-    const title = "Satoshi Converter & Calculator — Bitcoin Unit Converter, Live Price | Skycally";
+    const title = "Satoshi Converter — Bitcoin Unit Converter & Live Price";
     const description =
       "Free Satoshi converter and calculator. Convert between Bitcoin, Satoshi, mBTC, bits, USD, EUR and MAD instantly — live BTC price, no signup.";
     const base = buildPageMeta({ title, description, path: tool.path });

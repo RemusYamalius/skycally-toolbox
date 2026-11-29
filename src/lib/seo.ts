@@ -3,7 +3,7 @@ import type { Tool } from "@/lib/tools";
 export const SITE_URL = "https://skycally.com";
 export const OG_IMAGE = "https://skycally.com/og-image.png";
 
-/** Tools that have their own social-share image at public/og/<slug>.png (1200x630).
+/** Tools that have their own social-share image at public/og-<slug>.png (1200x630).
  *  Add a slug here after uploading its image; every other page keeps the default. */
 export const TOOL_OG_SLUGS = new Set<string>([
   "element-mixer",
@@ -21,7 +21,7 @@ export const TOOL_OG_SLUGS = new Set<string>([
 
 function defaultOgImage(path: string): string {
   const m = /^\/tools\/([^/]+)\/?$/.exec(path);
-  return m && TOOL_OG_SLUGS.has(m[1]) ? `${SITE_URL}/og/${m[1]}.png` : OG_IMAGE;
+  return m && TOOL_OG_SLUGS.has(m[1]) ? `${SITE_URL}/og-${m[1]}.png` : OG_IMAGE;
 }
 
 const truncate = (s: string, n: number) => (s.length <= n ? s : s.slice(0, n - 1).trimEnd() + "…");

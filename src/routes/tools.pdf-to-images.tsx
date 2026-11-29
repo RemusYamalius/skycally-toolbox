@@ -239,7 +239,7 @@ function PdfToImages() {
         body={[
           "Skycally's PDF to Images converter turns every page of any PDF into a crisp PNG image, directly in your browser. Upload a PDF, choose your output resolution — Standard (1×), High (2×), or Ultra (4×) — and each page renders as a separate downloadable PNG file. No server upload, no account, no watermarks.",
           "Three quality tiers cover every use case. Standard resolution (approximately 750px wide) is ideal for web preview images, email attachments, and thumbnails. High resolution (approximately 1,500px wide) suits presentations, social media posts, and print-at-home documents. Ultra resolution (approximately 3,000px wide) is designed for large-format printing, detailed archiving, and professional graphic design workflows.",
-          "All rendering uses PDF.js — the same open-source engine Mozilla Firefox uses to display PDFs — running entirely in your browser tab. This means your PDF content is never transmitted over the internet, making the tool completely private and suitable for confidential documents such as contracts, medical records, and financial statements.",
+          "All rendering uses PDF.js — the same open-source engine Mozilla Firefox uses to display PDFs — running entirely in your browser tab. This means your PDF content is never transmitted over the internet, which suits confidential documents such as contracts, medical records, and financial statements.",
           "After conversion, each page thumbnail is shown in a gallery view. Download individual pages with a single click, or use the Download All as ZIP button to package every page into one file. ZIP download uses JSZip running in the browser — again, no server involved.",
         ]}
         faqs={[

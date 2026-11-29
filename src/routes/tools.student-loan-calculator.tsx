@@ -27,9 +27,11 @@ import {
   compareAll,
   fmtMonths,
   fmtUSD,
-  idrExemptIncome,
   payoffDateLabel,
   PLAN_LABELS,
+  RAP_DEPENDENT_REDUCTION,
+  rapMonthlyPayment,
+  rapRatePct,
   type LoanInput,
   type RepaymentPlan,
   type SimResult,
@@ -58,7 +60,7 @@ function StudentLoanCalculatorPage() {
   const [termYears, setTermYears] = useState(String(SAMPLE_LOAN.termYears));
   const [plan, setPlan] = useState<RepaymentPlan>(SAMPLE_LOAN.plan);
   const [grossIncome, setGrossIncome] = useState(String(SAMPLE_LOAN.grossIncome ?? 45000));
-  const [familySize, setFamilySize] = useState(String(SAMPLE_LOAN.familySize ?? 1));
+  const [dependents, setDependents] = useState(String(SAMPLE_LOAN.dependents ?? 0));
   const [showAll, setShowAll] = useState(false);
   const [hidden, setHidden] = useState<Record<string, boolean>>({});
 
@@ -69,9 +71,9 @@ function StudentLoanCalculatorPage() {
       termYears: num(termYears) || 10,
       plan,
       grossIncome: num(grossIncome),
-      familySize: Math.max(1, parseInt(familySize, 10) || 1),
+      dependents: Math.max(0, parseInt(dependents, 10) || 0),
     }),
-    [balance, rate, termYears, plan, grossIncome, familySize],
+    [balance, rate, termYears, plan, grossIncome, dependents],
   );
 
   const results = useMemo(() => compareAll(input), [input]);
@@ -104,7 +106,8 @@ function StudentLoanCalculatorPage() {
   }, [results]);
 
   const visibleRows = showAll ? active.schedule : active.schedule.slice(0, 12);
-  const exempt = idrExemptIncome(input.familySize ?? 1);
+  const rapRate = rapRatePct(input.grossIncome ?? 0);
+  const rapPayment = rapMonthlyPayment(input.grossIncome ?? 0, input.dependents ?? 0);
 
   const toggleSeries = (key: string) => setHidden((h) => ({ ...h, [key]: !h[key] }));
 
@@ -184,7 +187,7 @@ function StudentLoanCalculatorPage() {
             <div className="space-y-4 rounded-xl border border-border bg-secondary/30 p-4">
               <div>
                 <label htmlFor="sl-income" className="block text-sm font-medium mb-2">
-                  Annual gross income ($)
+                  Adjusted gross income, AGI ($ per year)
                 </label>
                 <Input
                   id="sl-income"
@@ -197,22 +200,24 @@ function StudentLoanCalculatorPage() {
                 />
               </div>
               <div>
-                <label htmlFor="sl-family" className="block text-sm font-medium mb-2">
-                  Family size
+                <label htmlFor="sl-dependents" className="block text-sm font-medium mb-2">
+                  Dependents claimed on your tax return
                 </label>
                 <Input
-                  id="sl-family"
+                  id="sl-dependents"
                   type="number"
-                  min={1}
+                  min={0}
                   max={12}
                   step={1}
-                  value={familySize}
-                  onChange={(e) => setFamilySize(e.target.value)}
+                  value={dependents}
+                  onChange={(e) => setDependents(e.target.value)}
                 />
               </div>
               <p className="text-xs text-muted-foreground">
-                SAVE shelters 225% of the poverty guideline for your household — {fmtUSD(exempt)} of your income is
-                protected, and you pay 5% of anything above it.
+                RAP charges {rapRate > 0 ? `${rapRate}% of your AGI` : "a flat $120 a year"} at this income, minus{" "}
+                {fmtUSD(RAP_DEPENDENT_REDUCTION)} a month per dependent, with a $10 monthly minimum. Your estimated
+                payment is {fmtUSD(rapPayment, { decimals: 2 })} a month, and the calculator assumes your income stays
+                the same.
               </p>
             </div>
           )}
@@ -221,7 +226,9 @@ function StudentLoanCalculatorPage() {
             <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm flex items-start gap-3">
               <AlertTriangle className="w-5 h-5 shrink-0 text-amber-500" aria-hidden="true" />
               <p className="text-amber-100/90">
-                SAVE plan is subject to ongoing legal challenges — verify current status at studentaid.gov
+                The SAVE plan has ended; RAP is its replacement. Loans first disbursed on or after July 1, 2026 can use
+                only RAP or the Tiered Standard plan, so Graduated is shown for older loans. This tool estimates —
+                confirm your options at studentaid.gov.
               </p>
             </div>
           )}
@@ -258,7 +265,7 @@ function StudentLoanCalculatorPage() {
                   <SummaryCard
                     label="Estimated forgiveness"
                     value={fmtUSD(active.forgiven)}
-                    sub="Remaining balance written off after 20 years"
+                    sub="Remaining balance written off after 30 years (360 payments)"
                     accent="#8b5cf6"
                     wide
                   />
@@ -269,7 +276,7 @@ function StudentLoanCalculatorPage() {
               <div className="rounded-2xl border border-border bg-card p-5">
                 <h2 className="font-display text-lg font-bold mb-1">Compare all three plans</h2>
                 <p className="text-sm text-muted-foreground mb-4">
-                  The same loan, run through Standard, Graduated and IDR (SAVE) side by side.
+                  The same loan, run through Standard, Graduated and IDR (RAP) side by side.
                 </p>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm min-w-[420px]">
@@ -455,30 +462,30 @@ function StudentLoanCalculatorPage() {
       <HowToUse
         steps={[
           "Enter your total student loan balance and its annual interest rate, then pick a repayment term of 10, 20, 25 or 30 years.",
-          "Choose Standard, Graduated or IDR (SAVE). For IDR, add your annual gross income and family size so the 5% discretionary-income formula can run.",
+          "Choose Standard, Graduated or IDR (RAP). For IDR, add your adjusted gross income and the number of dependents you claim so the RAP formula can run.",
           "Read the summary cards, compare all three plans in the table, and scroll the month-by-month amortization schedule to see how interest shrinks over time.",
         ]}
       />
 
       <ToolSeoContent
         title="Student Loan Repayment Calculator — Standard, Graduated & IDR Plans"
-        description="Estimate your monthly student loan payment, total interest, payoff date and possible forgiveness, and compare Standard, Graduated and Income-Driven (SAVE) repayment side by side."
+        description="Estimate your monthly student loan payment, total interest, payoff date and possible forgiveness, and compare Standard, Graduated and Income-Driven (RAP) repayment side by side."
         body={[
           "This student loan repayment calculator turns a balance, an interest rate and a term into the three numbers that actually matter: what you pay each month, what the loan costs you in total, and the month you finally clear it. Everything recalculates as you type, entirely in your browser — nothing about your balance or income is sent anywhere.",
           "The Standard plan uses the same fixed-payment amortization formula your servicer uses: payment = balance × r(1+r)^n ÷ ((1+r)^n − 1), where r is your monthly rate and n is the number of months. It is the cheapest federal option in total interest because the balance falls fastest. The Graduated plan starts at roughly half that payment and steps up every two years, sized so the loan still retires inside the same term — easier early on, more expensive overall.",
-          "Income-Driven Repayment models the SAVE formula: 225% of the federal poverty guideline for your household is protected, and the monthly payment is 5% of whatever income sits above that, divided by twelve. Under SAVE, interest your payment does not cover is waived rather than added to the balance, so a low payment never makes the loan grow. Anything left after 20 years of undergraduate payments is treated as forgiven, and the calculator shows that amount explicitly.",
-          "Use the side-by-side comparison to see the real trade-off. A borrower with a $30,000 balance at 5.5% pays about $326 a month on Standard and clears the loan in ten years; the same borrower on IDR with a modest income may pay a fraction of that but carry the loan for two decades and finish with a forgiven balance. Neither is automatically right — the answer depends on your cash flow now, your expected income growth, and whether you are pursuing Public Service Loan Forgiveness.",
+          "Income-Driven Repayment models the Repayment Assistance Plan (RAP), the plan that replaced SAVE after a court order ended SAVE in 2026. Under RAP your payment is a percentage of your adjusted gross income that rises from 1% to 10% as income grows (a flat $120 a year up to $10,000, and 10% above $100,000), reduced by $50 a month for each dependent, with a $10 monthly minimum. Interest your on-time payment does not cover is waived, so a low payment never makes the loan grow, and any balance left after 360 payments (30 years) is forgiven. The calculator shows that amount explicitly. It does not include the principal match of up to $50 a month that the Department adds for low payments, so real balances can fall slightly faster than shown.",
+          "Use the side-by-side comparison to see the real trade-off. A borrower with a $30,000 balance at 5.5% pays about $326 a month on Standard and clears the loan in ten years; the same borrower on IDR with a modest income may pay a fraction of that but carry the loan for years longer, and a very low income can end with a forgiven balance. Neither is automatically right — the answer depends on your cash flow now, your expected income growth, and whether you are pursuing Public Service Loan Forgiveness.",
         ]}
         faqs={[
           {
-            question: "What is the SAVE plan?",
+            question: "What happened to the SAVE plan?",
             answer:
-              "SAVE (Saving on a Valuable Education) is a federal income-driven repayment plan that sets your monthly payment at 5% of discretionary income for undergraduate loans, protects 225% of the federal poverty guideline for your family size, and waives interest your payment does not cover so the balance never grows. SAVE is subject to ongoing legal challenges — verify its current status at studentaid.gov before relying on it.",
+              "A court order ended the SAVE plan in March 2026, and Federal Student Aid has told SAVE borrowers to choose another plan. The Repayment Assistance Plan (RAP), available since July 1, 2026, is the main income-driven option for new borrowers. This calculator models RAP. Check studentaid.gov for the plans open to your loans.",
           },
           {
-            question: "How is an IDR payment calculated?",
+            question: "How is a RAP payment calculated?",
             answer:
-              "Take your annual gross income, subtract 225% of the poverty guideline for your household (about $35,213 for a single person in 2026), multiply what remains by 5%, and divide by twelve. If your income is at or below the protected amount, your calculated payment is $0.",
+              "Take your adjusted gross income (AGI), find the percentage for your $10,000 income band (a flat $120 a year up to $10,000, then 1% for $10,001 to $20,000, rising one point per band to 9% for $90,001 to $100,000, and 10% above $100,000), divide the result by twelve, subtract $50 for each dependent, and the payment cannot go below $10 a month. For example, an AGI of $55,000 with no dependents pays 5%, about $229 a month. Joint filers use combined AGI.",
           },
           {
             question: "Should I choose Standard or Graduated repayment?",
@@ -488,12 +495,12 @@ function StudentLoanCalculatorPage() {
           {
             question: "How long until my student loans are forgiven?",
             answer:
-              "Under income-driven repayment, undergraduate loans are generally forgiven after 20 years (240 qualifying monthly payments) and graduate loans after 25 years. Public Service Loan Forgiveness can cut that to 10 years of qualifying payments while working full-time for a government or eligible nonprofit employer.",
+              "Under RAP, any remaining balance is forgiven after 360 qualifying monthly payments (30 years). Older plans such as Income-Based Repayment use 20 or 25 years and are not modelled here. Public Service Loan Forgiveness can cut the time to 10 years of qualifying payments while working full-time for a government or eligible nonprofit employer. Forgiven amounts can be taxable, so check the current rules.",
           },
           {
             question: "What happens if I can't afford my student loan payment?",
             answer:
-              "Contact your servicer before you miss a payment. Switching to an income-driven plan can drop the payment to as little as $0 without penalty, and deferment or forbearance can pause payments temporarily. Default — generally 270 days past due on federal loans — triggers wage garnishment and severe credit damage, so it is worth acting early.",
+              "Contact your servicer before you miss a payment. Switching to an income-driven plan can lower the payment (on RAP the minimum is $10 a month) without penalty, and deferment or forbearance can pause payments temporarily. Default — generally 270 days past due on federal loans — triggers wage garnishment and severe credit damage, so it is worth acting early.",
           },
           {
             question: "How much interest will I pay on a $30,000 student loan?",
@@ -503,12 +510,12 @@ function StudentLoanCalculatorPage() {
           {
             question: "Does paying extra each month help?",
             answer:
-              "Yes. On Standard and Graduated plans, any amount above the scheduled payment goes straight to principal once the month's interest is covered, which shortens the term and cuts total interest. On income-driven plans, extra payments reduce the balance but do not reduce the number of months to forgiveness.",
+              "Yes. On Standard and Graduated plans, any amount above the scheduled payment goes straight to principal once the month's interest is covered, which shortens the term and cuts total interest. On income-driven plans, extra payments reduce the balance but do not reduce the number of payments needed for forgiveness.",
           },
           {
-            question: "Are private student loans eligible for IDR or SAVE?",
+            question: "Are private student loans eligible for IDR or RAP?",
             answer:
-              "No. Income-driven repayment, SAVE and federal forgiveness programs apply only to federal loans. Private loans follow the terms in your promissory note, so use the Standard tab of this calculator to model them and talk to your lender about hardship options.",
+              "No. Income-driven repayment, RAP and federal forgiveness programs apply only to federal loans. RAP is limited to Direct Loans (it excludes Parent PLUS and FFEL loans). Private loans follow the terms in your promissory note, so use the Standard tab of this calculator to model them and talk to your lender about hardship options.",
           },
         ]}
       />
@@ -534,7 +541,10 @@ function SummaryCard({
   return (
     <div className={`rounded-2xl border border-border bg-card p-4 ${wide ? "sm:col-span-2" : ""}`}>
       <p className="text-xs uppercase tracking-wide text-muted-foreground">{label}</p>
-      <p className="mt-1 font-display text-2xl font-bold tabular-nums break-words" style={accent ? { color: accent } : undefined}>
+      <p
+        className="mt-1 font-display text-2xl font-bold tabular-nums break-words"
+        style={accent ? { color: accent } : undefined}
+      >
         {value}
       </p>
       {sub && <p className="text-xs text-muted-foreground mt-1">{sub}</p>}

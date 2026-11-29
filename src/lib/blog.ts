@@ -105,7 +105,7 @@ export const blogPosts: BlogPost[] = [
     path: "/blog/3-months-of-search-console-data-free-tools-site",
     title: "What People Actually Look For in Free Online Tools",
     description:
-      "Games for friends, science you can play with, quick AI tricks and everyday document chores: the patterns we noticed in what visitors search for, and how they shape the way we build.",
+      "Games for friends, science you can play with, quick AI tricks and everyday document chores: what visitors search for, and how it shapes what we build.",
     category: "Insights",
     date: "2026-11-27",
     dateLabel: "November 27, 2026",
@@ -119,7 +119,7 @@ export const blogPosts: BlogPost[] = [
     path: "/blog/psychology-behind-truth-or-dare",
     title: "The Psychology Behind Truth or Dare: Why We Confess to Near-Strangers",
     description:
-      "Why does a party game get people to admit things they'd never say otherwise? A look at self-disclosure, reciprocity, and the 'stranger on a train' effect behind Truth or Dare.",
+      "Why does a party game make people admit things they'd never say otherwise? Self-disclosure, reciprocity and the 'stranger on a train' effect in Truth or Dare.",
     category: "Psychology",
     date: "2026-08-06",
     dateLabel: "August 6, 2026",
@@ -133,7 +133,7 @@ export const blogPosts: BlogPost[] = [
     path: "/blog/how-we-test-every-skycally-tool",
     title: "How We Test Every Tool Before It Goes Live on Skycally",
     description:
-      "Three checks before any tool is published — a phone test, more than one browser, and a privacy review — plus what we cannot promise and what to do if something breaks.",
+      "Three checks before any tool is published — a phone test, several browsers and a privacy review — plus what we can't promise and what to do if something breaks.",
     category: "Behind the Scenes",
     date: "2026-11-27",
     dateLabel: "November 27, 2026",
@@ -147,7 +147,7 @@ export const blogPosts: BlogPost[] = [
     path: "/blog/how-compound-interest-actually-works",
     title: "How Compound Interest Actually Works: The Math Behind the Calculator",
     description:
-      "The real formula behind compound interest, worked examples with actual numbers, why monthly contributions change everything, and the difference between interest rate and APY that most explanations skip.",
+      "The real formula behind compound interest, worked examples with actual numbers, why monthly contributions matter, and how interest rate differs from APY.",
     category: "Finance",
     date: "2026-08-08",
     dateLabel: "August 8, 2026",
@@ -161,7 +161,7 @@ export const blogPosts: BlogPost[] = [
     path: "/blog/why-your-paycheck-isnt-what-you-expect",
     title: "Why Your Paycheck Isn't What You Expect: FICA, Taxes, and Deductions Explained",
     description:
-      "The real math behind the gap between your salary and your take-home pay — Social Security and Medicare tax, the wage base cap high earners hit, and how pre-tax deductions actually work.",
+      "The math behind the gap between salary and take-home pay: Social Security and Medicare tax, the wage base cap high earners hit, and how pre-tax deductions work.",
     category: "Finance",
     date: "2026-08-09",
     dateLabel: "August 9, 2026",
@@ -175,7 +175,7 @@ export const blogPosts: BlogPost[] = [
     path: "/blog/psychology-of-jigsaw-puzzles",
     title: "The Psychology of Jigsaw Puzzles: Why Your Brain Finds Them So Satisfying",
     description:
-      "What's actually happening in your brain when you solve a jigsaw puzzle — the dopamine, the flow state, why it's used in cognitive research, and why unfinished puzzles are so hard to walk away from.",
+      "What happens in your brain when you solve a jigsaw puzzle: dopamine, flow, why it's used in cognitive research, and why unfinished puzzles are hard to leave.",
     category: "Psychology",
     date: "2026-08-10",
     dateLabel: "August 10, 2026",
@@ -189,7 +189,7 @@ export const blogPosts: BlogPost[] = [
     path: "/blog/attachment-styles-explained",
     title: "Attachment Styles Explained: What Secure, Anxious, and Avoidant Actually Mean",
     description:
-      "Where attachment theory actually comes from, what the four adult attachment styles really describe, and why your style isn't a fixed label you're stuck with forever.",
+      "Where attachment theory comes from, what the four adult attachment styles describe, and why your style isn't a fixed label you're stuck with forever.",
     category: "Psychology",
     date: "2026-08-10",
     dateLabel: "August 10, 2026",
@@ -203,7 +203,7 @@ export const blogPosts: BlogPost[] = [
     path: "/blog/why-we-rejected-5-tool-ideas",
     title: "7 Red Flags in Free Online Tools (and a 1-Minute Privacy Test)",
     description:
-      "Uploads you did not expect, account walls after the work, hidden watermarks and fake download buttons: how to spot a risky free online tool and check whether it really works on your device.",
+      "Surprise uploads, account walls after the work, hidden watermarks and fake download buttons: how to spot a risky free online tool and test it on your device.",
     category: "Privacy & Safety",
     date: "2026-11-27",
     dateLabel: "November 27, 2026",
@@ -217,7 +217,7 @@ export const blogPosts: BlogPost[] = [
     path: "/blog/png-vs-jpeg-vs-webp",
     title: "PNG vs JPEG vs WebP: Which Image Format Should You Actually Use?",
     description:
-      "The real difference between lossless and lossy compression, when transparency actually matters, and why WebP usually beats both older formats — with the specific exceptions where it doesn't.",
+      "Lossless vs lossy compression, when transparency matters, and why WebP usually beats both older formats — plus the exceptions where it doesn't.",
     category: "Image Tools",
     date: "2026-08-12",
     dateLabel: "August 12, 2026",
@@ -231,7 +231,7 @@ export const blogPosts: BlogPost[] = [
     path: "/blog/why-purity-test-quizzes-go-viral",
     title: "Why 'Purity Test' Quizzes Keep Going Viral",
     description:
-      "A decades-old college tradition keeps resurfacing on every new social platform. The psychology of social comparison, shareable scores, and why a simple checklist format is so hard to walk away from.",
+      "A decades-old college tradition keeps resurfacing on new platforms: social comparison, shareable scores, and why a simple checklist is hard to leave.",
     category: "Psychology",
     date: "2026-08-13",
     dateLabel: "August 13, 2026",
@@ -245,7 +245,7 @@ export const blogPosts: BlogPost[] = [
     path: "/blog/element-mixer-guide-mix-elements-read-formulas",
     title: "Element Mixer Guide: How to Mix Elements, Read Formulas and Discover Compounds",
     description:
-      "A step-by-step guide to the Element Mixer: how to build a formula, ten combinations to try first, what happens when a mix is not in the database, and challenges for students and teachers.",
+      "A step-by-step guide to the Element Mixer: build a formula, ten combinations to try first, what happens when a mix isn't in the database, and class challenges.",
     category: "Guides",
     date: "2026-11-29",
     dateLabel: "November 29, 2026",

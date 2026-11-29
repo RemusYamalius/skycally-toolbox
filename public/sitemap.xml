@@ -1086,4 +1086,10 @@
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
   </url>
+  <url>
+  <loc>https://skycally.com/blog/element-mixer-guide-mix-elements-read-formulas</loc>
+  <lastmod>2026-11-29</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.6</priority>
+  </url>
 </urlset>

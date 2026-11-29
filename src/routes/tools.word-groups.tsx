@@ -33,7 +33,7 @@ import {
 import { buildShareText, type ShareRow } from "@/lib/word-groups/share";
 
 const PATH = "/tools/word-groups";
-const TITLE = "Word Groups — Free Daily Puzzle & Unlimited Archive | Skycally";
+const TITLE = "Word Groups — Free Daily Puzzle & Unlimited Archive";
 const DESCRIPTION =
   "Play Word Groups free — sort 16 words into 4 hidden categories, connections-style. New daily puzzle, unlimited practice mode, and free archive of every past puzzle. No signup.";
 
@@ -343,9 +343,24 @@ function WordGroupsPage() {
     >
       {/* Mode tabs */}
       <div className="flex flex-wrap items-center gap-2 mb-6">
-        <ModeTab active={mode === "daily" && archiveDay === null} onClick={startDaily} label="Daily" icon={<Sparkles className="w-4 h-4" />} />
-        <ModeTab active={mode === "practice"} onClick={startPractice} label="Practice" icon={<RefreshCw className="w-4 h-4" />} />
-        <ModeTab active={mode === "archive"} onClick={openArchive} label="Archive" icon={<Calendar className="w-4 h-4" />} />
+        <ModeTab
+          active={mode === "daily" && archiveDay === null}
+          onClick={startDaily}
+          label="Daily"
+          icon={<Sparkles className="w-4 h-4" />}
+        />
+        <ModeTab
+          active={mode === "practice"}
+          onClick={startPractice}
+          label="Practice"
+          icon={<RefreshCw className="w-4 h-4" />}
+        />
+        <ModeTab
+          active={mode === "archive"}
+          onClick={openArchive}
+          label="Archive"
+          icon={<Calendar className="w-4 h-4" />}
+        />
         {mode === "daily" && archiveDay === null && (
           <span className="ml-auto text-xs text-muted-foreground">Puzzle #{today - LAUNCH_DAY_INDEX + 1}</span>
         )}
@@ -400,10 +415,7 @@ function WordGroupsPage() {
 
           {/* Remaining grid */}
           {rowsRemaining > 0 && (
-            <div
-              className="grid gap-2 w-full max-w-2xl"
-              style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}
-            >
+            <div className="grid gap-2 w-full max-w-2xl" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}>
               {remaining.map((w) => {
                 const isSel = selected.includes(w);
                 return (
@@ -458,10 +470,11 @@ function WordGroupsPage() {
           {gameOver && (
             <div className="w-full max-w-2xl rounded-lg border border-border bg-card p-5 text-center">
               <div className="flex items-center justify-center gap-2 mb-2">
-                <Trophy className="w-5 h-5" style={{ color: won ? "var(--green-brand, #22c55e)" : "var(--muted-foreground)" }} />
-                <h3 className="font-display text-xl font-bold">
-                  {won ? "Solved!" : "Better luck next time"}
-                </h3>
+                <Trophy
+                  className="w-5 h-5"
+                  style={{ color: won ? "var(--green-brand, #22c55e)" : "var(--muted-foreground)" }}
+                />
+                <h3 className="font-display text-xl font-bold">{won ? "Solved!" : "Better luck next time"}</h3>
               </div>
               <p className="text-sm text-muted-foreground mb-4">
                 {won
@@ -606,7 +619,9 @@ function ModeTab({
     <button
       onClick={onClick}
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition ${
-        active ? "bg-foreground text-background border-foreground" : "border-border text-muted-foreground hover:text-foreground"
+        active
+          ? "bg-foreground text-background border-foreground"
+          : "border-border text-muted-foreground hover:text-foreground"
       }`}
     >
       {icon}
@@ -667,19 +682,11 @@ function ArchiveView({
   return (
     <div className="max-w-md mx-auto">
       <div className="flex items-center justify-between mb-4">
-        <button
-          onClick={prevMonth}
-          className="p-2 rounded-md hover:bg-muted"
-          aria-label="Previous month"
-        >
+        <button onClick={prevMonth} className="p-2 rounded-md hover:bg-muted" aria-label="Previous month">
           <ChevronLeft className="w-4 h-4" />
         </button>
         <div className="font-semibold">{monthLabel}</div>
-        <button
-          onClick={nextMonth}
-          className="p-2 rounded-md hover:bg-muted"
-          aria-label="Next month"
-        >
+        <button onClick={nextMonth} className="p-2 rounded-md hover:bg-muted" aria-label="Next month">
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
@@ -711,11 +718,7 @@ function ArchiveView({
               } ${dayIdx === today ? "ring-2 ring-foreground/40" : ""}`}
             >
               <span>{d}</span>
-              <span
-                className="mt-0.5 w-1.5 h-1.5 rounded-full"
-                style={{ background: dot }}
-                aria-hidden="true"
-              />
+              <span className="mt-0.5 w-1.5 h-1.5 rounded-full" style={{ background: dot }} aria-hidden="true" />
             </button>
           );
         })}

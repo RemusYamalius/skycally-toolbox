@@ -522,7 +522,7 @@ function YouTubeCommentAnalyzer() {
           "Skycally's YouTube Comment Analyzer fetches up to 100 comments from any public YouTube video and transforms them into clear, visual insights. Paste a YouTube URL or video ID and instantly see the overall audience sentiment, the top comments by like count, the most active commenters, and an interactive word cloud highlighting the most discussed topics.",
           "Sentiment analysis uses keyword and emoji matching to classify each comment as Positive, Negative, or Neutral — displayed as color-coded progress bars showing the percentage breakdown of all fetched comments. This gives content creators, marketers, and researchers a fast reading of how an audience is responding to a video without manually reading hundreds of comments.",
           "The word cloud is interactive: click any word to instantly filter and read all comments containing that word. This makes it easy to investigate specific topics — click 'camera' on a review video to read all comments mentioning the camera quality, or click 'price' to see what commenters are saying about pricing. The top 5 comments by like count surface the responses other viewers found most valuable.",
-          "All comment analysis happens locally in your browser. The tool relays the video ID through a lightweight Cloudflare Worker to fetch YouTube's public comment thread, but no comments, personal data, or analysis results are stored anywhere. Refresh the page and the data is gone — there is no account, no history, and no tracking.",
+          "All comment analysis happens locally in your browser. The tool relays the video ID through a lightweight Cloudflare Worker to fetch YouTube's public comment thread, but no comments, personal data, or analysis results are stored anywhere. Refresh the page and the data is gone — there is no account and no history.",
         ]}
         faqs={[
           {
@@ -553,7 +553,7 @@ function YouTubeCommentAnalyzer() {
           {
             question: "Is any data stored?",
             answer:
-              "No. Comments are fetched on demand, analyzed in your browser, and discarded when you leave the page. No accounts, no history, no tracking.",
+              "No. Comments are fetched on demand, analyzed in your browser, and discarded when you leave the page. No accounts and no history.",
           },
           {
             question: "What is the most active commenter?",

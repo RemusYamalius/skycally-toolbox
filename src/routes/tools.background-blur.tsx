@@ -175,7 +175,7 @@ function BackgroundBlurTool() {
         </div>
         <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-3 py-1.5 text-xs text-muted-foreground">
           <Shield className="w-3.5 h-3.5" style={{ color: "var(--green-brand)" }} aria-hidden="true" />
-          100% private — your images never leave your device
+          Your images never leave your device
         </div>
       </div>
 
@@ -344,7 +344,7 @@ function BackgroundBlurTool() {
 
       <ToolSeoContent
         title="Free AI Background Blur — Blur Photo Backgrounds Online Instantly"
-        description="Blur photo or webcam backgrounds instantly using AI. Portrait mode for any image — 4 blur presets, real-time camera preview. 100% private, runs in your browser. No signup."
+        description="Blur photo or webcam backgrounds instantly using AI. Portrait mode for any image — 4 blur presets, real-time camera preview. Runs in your browser; your images stay on your device. No signup."
         body={[
           "Skycally's AI Background Blur uses MediaPipe Selfie Segmentation to automatically detect the person in your photo or webcam feed and apply a smooth blur to everything behind them. The result looks like portrait mode on a high-end smartphone — without needing one. Upload any JPG, PNG, or WebP image and the blurred version appears in seconds.",
           "Four blur presets cover every use case: Subtle (8px) for a gentle depth-of-field effect, Portrait (15px) for the classic smartphone bokeh look, Studio (22px) for a professional photography feel, and Maximum (30px) for heavily defocused backgrounds. A slider lets you fine-tune to any value between 5 and 30 pixels.",

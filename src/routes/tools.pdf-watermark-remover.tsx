@@ -1579,7 +1579,7 @@ function PdfWatermarkRemover() {
 
       <ToolSeoContent
         title="PDF Watermark Remover Online Free — Remove Watermarks from PDF"
-        description="Remove text, image, diagonal and stamp watermarks from PDF files for free, directly in your browser. Works on single-page and multi-page documents. No upload, no signup, 100% private."
+        description="Remove text, image, diagonal and stamp watermarks from PDF files for free, directly in your browser. Works on single-page and multi-page documents. No upload, no signup — your PDF stays in your browser."
         body={[
           "Skycally's PDF Watermark Remover automatically detects and removes three types of watermarks from PDF files: text overlays (including diagonal and rotated watermarks like DRAFT, CONFIDENTIAL, SAMPLE, and COPY), large background image watermarks, and stamp or annotation watermarks. All processing runs locally in your browser using pdf-lib — your document never leaves your device.",
           "The tool works by parsing the PDF content streams directly and identifying elements that match watermark patterns: text blocks with rotated transformation matrices (the diagonal text typical of most watermarks), elements with low opacity or transparency, text matching common watermark keywords, and images covering more than 40% of the page area. Matching elements are surgically removed from the page content while leaving all other text, images, and formatting intact.",

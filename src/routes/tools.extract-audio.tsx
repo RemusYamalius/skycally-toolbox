@@ -233,7 +233,7 @@ function ExtractAudio() {
           "Skycally's Extract Audio tool lets you pull the audio track from any video file and save it as MP3, AAC, or WAV, directly in your browser. Upload a video in MP4, MOV, AVI, MKV, or WEBM format, choose your preferred audio format, and download the audio file in seconds using FFmpeg WebAssembly — no server required.",
           "Extracting audio from video is useful in many everyday situations: saving the soundtrack from a recorded concert, converting a lecture video into a podcast episode, pulling music from a screen recording, or extracting narration from a presentation. This tool handles all of those needs in a simple, distraction-free interface.",
           "MP3 is the most universally compatible format and works on every device and platform. AAC offers better audio quality at the same file size and is the preferred format for Apple devices, Spotify, and YouTube. WAV is uncompressed lossless audio — the largest file size but perfect when you need to preserve every detail for professional editing.",
-          "All audio extraction runs locally using FFmpeg WebAssembly. Your video file never leaves your browser tab, making this tool completely private. There is no account required, no file size restriction enforced by a server, and no waiting in upload queues.",
+          "All audio extraction runs locally using FFmpeg WebAssembly. Your video file never leaves your browser tab, so nothing is uploaded to a server. There is no account required, no file size restriction enforced by a server, and no waiting in upload queues.",
         ]}
         faqs={[
           {

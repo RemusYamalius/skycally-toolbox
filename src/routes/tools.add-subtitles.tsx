@@ -243,7 +243,8 @@ function Page() {
                 <div key={s.id} className="rounded-xl bg-secondary/40 border border-border p-3 space-y-2">
                   <div className="flex justify-between items-center">
                     <span className="text-xs text-muted-foreground">#{i + 1}</span>
-                    <button aria-label="Remove subtitle"
+                    <button
+                      aria-label="Remove subtitle"
                       onClick={() => setSubs((p) => p.filter((x) => x.id !== s.id))}
                       className="text-muted-foreground hover:text-destructive"
                     >
@@ -353,7 +354,7 @@ function Page() {
           "Skycally's Add Subtitles tool lets you permanently burn text captions into any video, directly in your browser. Write subtitle lines with custom start and end times, or upload an existing SRT file. Choose font size and color, then click Burn Subtitles to produce a video with hardcoded captions ready to share anywhere.",
           "Burned-in subtitles (also called hardcoded or open captions) are permanently embedded in the video frames — they appear on every device and platform without needing a subtitle player or separate caption file. This makes them ideal for social media videos, Instagram Reels, TikTok, YouTube Shorts, and any platform where soft subtitle tracks are not supported.",
           "The tool supports SRT (SubRip) subtitle files, the most widely used caption format. SRT files are simple text files that you can create in any text editor. If you already have a subtitle file from a previous project or from a transcript service, you can upload it directly.",
-          "All processing runs entirely in your browser using the Canvas API and MediaRecorder — your video never leaves your device. This makes the tool completely private and works without any backend infrastructure.",
+          "All processing runs entirely in your browser using the Canvas API and MediaRecorder — your video never leaves your device. This keeps your files on your device and works without any backend infrastructure.",
         ]}
         faqs={[
           {

@@ -21,7 +21,7 @@ export const Route = createFileRoute("/tools/speech-to-text")({
     const tool = toolBySlug("speech-to-text", tools);
     const title = "Free Speech to Text Online — Best Real-Time Voice Transcription | Skycally";
     const description =
-      "The best free speech to text tool online. Real-time voice transcription, multiple languages, no signup, 100% private — runs in your browser.";
+      "The best free speech to text tool online. Real-time voice transcription, multiple languages, no signup. Recognition is handled by your browser's speech service.";
     const base = buildPageMeta({ title, description, path: tool.path });
     return {
       ...base,
@@ -111,7 +111,7 @@ function Page() {
   return (
     <ToolPageShell
       title="Speech to Text"
-      description="Click the mic and speak. Your words appear instantly — no upload, no signup."
+      description="Click the mic and speak. Your words appear instantly — no signup needed."
     >
       <div className="space-y-6">
         <div className="rounded-2xl border border-border bg-card p-8 flex flex-col items-center gap-4">
@@ -202,7 +202,7 @@ function Page() {
         title="Free Speech to Text — Voice to Text Converter Online, Real-Time"
         description="Convert speech to text in real-time for free. Supports Arabic, English, French, Spanish and more. Uses your microphone directly in the browser. No app, no signup needed."
         body={[
-          "Skycally's Speech to Text tool converts your spoken words into written text in real time, directly in your browser. Click the microphone button, grant microphone access, and start speaking — your words appear on screen as you talk. The tool uses the Web Speech API built into modern browsers, which means no audio files are uploaded to Skycally's servers at any point.",
+          "Skycally's Speech to Text tool converts your spoken words into written text in real time, directly in your browser. Click the microphone button, grant microphone access, and start speaking — your words appear on screen as you talk. The tool uses the Web Speech API built into modern browsers, which means no audio files are uploaded to Skycally's servers at any point. Keep in mind that the recognition itself is done by your browser's speech service (Google in Chrome, Microsoft in Edge), which may process the audio.",
           "Accuracy depends heavily on the browser you use. Google Chrome delivers the best speech recognition results because it uses Google's cloud-based recognition engine. Microsoft Edge also performs well. Safari on macOS and iOS supports the API but may have lower accuracy on some accents and languages. Firefox does not currently support the Web Speech API.",
           "Arabic speech recognition is supported for multiple regional variants including Modern Standard Arabic (ar-SA), Egyptian Arabic, and Moroccan Arabic. Select the appropriate Arabic dialect from the language dropdown for best results. The recognized text is displayed with correct right-to-left alignment.",
           "The full transcript can be copied to your clipboard with one click or downloaded as a plain text (.txt) file. This makes Speech to Text useful for transcribing voice memos, dictating notes hands-free, creating captions for videos, or converting meeting recordings into written summaries.",

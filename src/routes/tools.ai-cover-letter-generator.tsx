@@ -98,7 +98,7 @@ function errorToMessage(err: unknown): string {
 
 // ─── SEO content nodes (plain strings — no JSX) ─────────────────────────────
 const SEO_BODY = [
-  "A great cover letter still moves the needle in 2026 — recruiters scan it for fit, tone, and specifics that your résumé can't show on its own. This AI Cover Letter Generator turns a handful of structured fields (your name, the role, the company, your skills and achievements) into a polished, ready-to-send letter in your chosen language and tone. No signup, no daily limits, and no paywalls — generate as many versions as you need until one feels exactly right.",
+  "A great cover letter still moves the needle — recruiters scan it for fit, tone, and specifics that your résumé can't show on its own. This AI Cover Letter Generator turns a handful of structured fields (your name, the role, the company, your skills and achievements) into a polished, ready-to-send letter in your chosen language and tone. No signup, no daily limits, and no paywalls — generate as many versions as you need until one feels exactly right.",
 
   "The best AI-written cover letters are still personalised. Paste the job description into the optional field to anchor the letter in the actual requirements, and list two or three concrete achievements with numbers — 'lifted conversion 23%', 'shipped to 40k users' — so the model has real material to work with. Generic outputs come from generic inputs. The generator reads every field you provide and weaves them into a cohesive narrative rather than slotting them into a rigid template.",
 

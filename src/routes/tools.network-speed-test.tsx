@@ -516,7 +516,7 @@ function NetworkSpeedTest() {
         </div>
 
         <p className="mt-6 text-center text-xs text-muted-foreground">
-          Powered by Cloudflare's global speed test network · runs entirely in your browser
+          Powered by Cloudflare's global speed test network · the test runs from your browser
         </p>
       </div>
 

@@ -28,7 +28,7 @@ function PrivacyPage() {
     <div className="max-w-[720px] mx-auto px-4 sm:px-6 py-12 text-[16px] leading-[1.8]">
       <header className="mb-10">
         <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight leading-tight">Privacy Policy</h1>
-        <p className="mt-4 text-sm text-muted-foreground">Last updated: November 27, 2026</p>
+        <p className="mt-4 text-sm text-muted-foreground">Last updated: November 29, 2026</p>
       </header>
 
       <article className={articleClass}>
@@ -82,6 +82,16 @@ function PrivacyPage() {
             so the link can redirect. The form is protected by Cloudflare Turnstile to block automated abuse. For new
             links we may record the creation time and the country of the request, and we disable links that point to
             destinations reported as abusive. Your list of recent links is kept only in your browser.
+          </li>
+          <li>
+            <strong>Speech to Text and voice typing in the Word Processor</strong> — use your browser's built-in speech
+            recognition. In Chrome and Edge the audio is sent to the browser vendor's speech service (Google or
+            Microsoft) for transcription. Skycally does not receive or store your audio.
+          </li>
+          <li>
+            <strong>YouTube Comment Analyzer</strong> — the video ID you enter is relayed through a Cloudflare Worker
+            that fetches the public comments from YouTube. The comments are analyzed in your browser and are not stored
+            by us.
           </li>
         </ul>
 
@@ -178,7 +188,8 @@ function PrivacyPage() {
           </li>
           <li>
             <strong>Cloudflare</strong> — content delivery network and DDoS protection, Workers and KV storage for the
-            Link Shortener, and Turnstile bot verification on the Link Shortener form
+            Link Shortener, Workers that relay requests for the Currency Converter and YouTube Comment Analyzer, and
+            Turnstile bot verification on the Link Shortener form
           </li>
           <li>
             <strong>Formspree</strong> — delivers messages sent through our contact form
@@ -190,8 +201,8 @@ function PrivacyPage() {
           <li>
             <strong>Public data services for specific tools</strong> — ipify.org and ipapi.co (IP Address Lookup, DNS
             Leak Test and WebRTC Leak Test; your IP address is sent to return results), Nager.Date (Holiday Checker),
-            CoinGecko (Satoshi Converter) and Open-Meteo (Weather Checker; the location you search for or share is sent
-            to return the forecast)
+            CoinGecko (Satoshi Converter), Radio Browser (World Radio), Cloudflare's speed test network (Network Speed
+            Test) and Open-Meteo (Weather Checker; the location you search for or share is sent to return the forecast)
           </li>
           <li>
             <strong>Frankfurter API</strong> — exchange rate data for Currency Converter (no personal data transmitted)

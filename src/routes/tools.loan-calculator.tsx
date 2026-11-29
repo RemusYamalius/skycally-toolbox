@@ -5,5 +5,5 @@ import LoanCalculatorPage from "@/components/loan-calculator/LoanCalculatorPage"
 
 export const Route = createFileRoute("/tools/loan-calculator")({
   head: () => buildToolMeta(toolBySlug("loan-calculator", tools)),
-  component: () => <LoanCalculatorPage defaultTab="personal" slug="loan-calculator" />,
+  component: () => <LoanCalculatorPage defaultTab="personal" slug="loan-calculator" lockTab />,
 });

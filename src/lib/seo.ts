@@ -81,9 +81,9 @@ export function buildPageMeta({
 
 export function buildToolMeta(tool: Tool) {
   // Unique title per tool — avoids duplicate title warnings
-  const title = `Free ${tool.name} Online — No Signup | Skycally`;
+  const title = tool.seoTitle ?? `Free ${tool.name} Online — No Signup | Skycally`;
   // Unique description per tool using tool.description (already unique per tool)
-  const description = truncate(`${tool.description} Free, private, works in your browser.`, 160);
+  const description = tool.seoDescription ?? truncate(`${tool.description} Free, private, works in your browser.`, 160);
   // Hidden tools (e.g. awaiting a paid data source) are noindexed automatically
   // so Google stops sending impressions to a page that isn't really launched.
   const base = buildPageMeta({ title, description, path: tool.path, noIndex: tool.hidden });

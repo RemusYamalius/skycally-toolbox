@@ -284,7 +284,7 @@ function PaycheckCalculatorPage() {
           {
             question: "What is the Social Security wage base cap?",
             answer:
-              "Social Security tax (6.2%) only applies to earnings up to an annual wage base — $176,100 for 2025, adjusted upward each year. Wages above that cap are not subject to Social Security tax. Medicare, on the other hand, has no cap, and an Additional 0.9% Medicare tax applies to wages above $200,000 for single filers and $250,000 for married filing jointly.",
+              "Social Security tax (6.2%) only applies to earnings up to an annual wage base — $184,500 for 2026 (it was $176,100 in 2025), and the Social Security Administration adjusts it every year. Wages above that cap are not subject to Social Security tax. Medicare, on the other hand, has no cap, and an Additional 0.9% Medicare tax applies to wages above $200,000 for single filers and $250,000 for married filing jointly.",
           },
           {
             question: "How often should I update my W-4?",

@@ -71,7 +71,8 @@ function daysFromToday(iso: string) {
 
 function HolidayChecker() {
   const currentYear = new Date().getFullYear();
-  const defaultYear = currentYear === 2025 || currentYear === 2026 ? currentYear : 2026;
+  const yearOptions = [currentYear - 1, currentYear, currentYear + 1];
+  const defaultYear = currentYear;
 
   const [countries, setCountries] = useState<Country[]>([]);
   const [countryCode, setCountryCode] = useState<string>("US");
@@ -174,8 +175,11 @@ function HolidayChecker() {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="2025">2025</SelectItem>
-            <SelectItem value="2026">2026</SelectItem>
+            {yearOptions.map((y) => (
+              <SelectItem key={y} value={String(y)}>
+                {y}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
 
@@ -291,14 +295,14 @@ function HolidayChecker() {
       <HowToUse
         steps={[
           "Search for a country using the search box, then select it from the dropdown.",
-          "Choose the year (2025 or 2026) and click Check Holidays.",
+          "Choose the year (last year, this year or next year) and click Check Holidays.",
           "See the full holiday list with the next upcoming holiday highlighted at the top.",
         ]}
       />
 
       <ToolSeoContent
-        title="Public Holiday Checker — National Holidays for Any Country, 2025 & 2026"
-        description="Find official public holidays for any country in 2025 and 2026. See the next upcoming holiday, full calendar, and days remaining. Free, instant, no signup required."
+        title="Public Holiday Checker — National Holidays for Any Country"
+        description="Find official public holidays for any country for last year, this year or next year. See the next upcoming holiday, full calendar, and days remaining. Free, instant, no signup required."
         body={[
           "Holiday Checker is a free online tool that lets you look up every official public holiday for any country, so you can plan trips, schedule international meetings, organize events, or simply know when the next long weekend is coming. Pick a country and a year and you instantly get the complete list of national observances with dates, weekdays, and the next upcoming holiday highlighted in a prominent card.",
           "The data is powered by the Nager.Date API, an open project that aggregates official holiday information for more than 100 countries — including all major nations in Europe, the Americas, Asia, Africa, and Oceania. Holiday lists are sourced from each country's official government calendars and updated every year, so you always see accurate national and public holidays.",
@@ -319,7 +323,7 @@ function HolidayChecker() {
           {
             question: "Can I check holidays for next year?",
             answer:
-              "Yes. Use the year selector to switch between 2025 and 2026. Both years are available for all supported countries.",
+              "Yes. Use the year selector to switch between last year, this year and next year. How far ahead a country's list is published depends on the Nager.Date data source, so a list for next year can be empty or incomplete for some countries.",
           },
           {
             question: "Do you store my searches?",

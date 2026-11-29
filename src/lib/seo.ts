@@ -3,6 +3,27 @@ import type { Tool } from "@/lib/tools";
 export const SITE_URL = "https://skycally.com";
 export const OG_IMAGE = "https://skycally.com/og-image.png";
 
+/** Tools that have their own social-share image at public/og/<slug>.png (1200x630).
+ *  Add a slug here after uploading its image; every other page keeps the default. */
+export const TOOL_OG_SLUGS = new Set<string>([
+  "element-mixer",
+  "image-animator",
+  "role-spinner",
+  "hand-gesture",
+  "truth-or-dare",
+  "word-processor",
+  "image-upscaler",
+  "object-detection",
+  "image-to-sketch",
+  "ick-test",
+  "pinball",
+]);
+
+function defaultOgImage(path: string): string {
+  const m = /^\/tools\/([^/]+)\/?$/.exec(path);
+  return m && TOOL_OG_SLUGS.has(m[1]) ? `${SITE_URL}/og/${m[1]}.png` : OG_IMAGE;
+}
+
 const truncate = (s: string, n: number) => (s.length <= n ? s : s.slice(0, n - 1).trimEnd() + "…");
 
 export interface PageMetaInput {
@@ -22,10 +43,11 @@ export function buildPageMeta({
   title,
   description,
   path,
-  ogImage = OG_IMAGE,
+  ogImage,
   ogType = "website",
   noIndex = false,
 }: PageMetaInput) {
+  ogImage = ogImage ?? defaultOgImage(path);
   const url = SITE_URL + (path === "/" ? "" : path);
   const t = truncate(title, 60);
   const d = truncate(description, 160);
@@ -79,12 +101,7 @@ export function buildToolMeta(tool: Tool) {
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           url: `${SITE_URL}${tool.path}`,
           description: tool.description,
-          featureList: tool.featureList ?? [
-            "No signup required",
-            "100% browser-based",
-            "Private — files never leave your device",
-            "Free forever",
-          ],
+          featureList: tool.featureList ?? ["No signup required", "Runs in your browser", "Free to use"],
         }),
       },
     ],

@@ -312,6 +312,26 @@ function PaycheckCalculatorPage() {
             label: "Social Security Administration: contribution and benefit base (wage base)",
             href: "https://www.ssa.gov/OACT/cola/cbb.html",
           },
+          {
+            label: "California Franchise Tax Board: 2026 indexed amounts (Tax News, October 2026)",
+            href: "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html",
+          },
+          {
+            label: "New York State Tax Law section 601: 2026 income tax rates",
+            href: "https://www.nysenate.gov/legislation/laws/TAX/601",
+          },
+          {
+            label: "New York Form IT-2105-I (2026): NYS and NYC tax rate schedules",
+            href: "https://www.tax.ny.gov/pdf/current_forms/it/it2105i.pdf",
+          },
+          {
+            label: "Georgia Department of Revenue: Important Tax Updates (4.99% flat rate)",
+            href: "https://dor.georgia.gov/taxes/important-tax-updates",
+          },
+          {
+            label: "Michigan Treasury: 2026 income tax rate (4.25%)",
+            href: "https://www.michigan.gov/treasury/news/2026/04/15/state-individual-income-tax-rate-for-2026-tax-year-determined",
+          },
         ]}
       />
 

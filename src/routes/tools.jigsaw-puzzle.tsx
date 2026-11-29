@@ -19,7 +19,7 @@ import { MUSIC_TRACKS } from "@/lib/jigsaw-puzzle/music";
 import { scrollToTop } from "@/hooks/use-scroll-top";
 
 const PATH = "/tools/jigsaw-puzzle";
-const TITLE = "Photo Jigsaw Puzzle Maker — Turn Any Picture Into a Puzzle | Skycally";
+const TITLE = "Photo Jigsaw Puzzle Maker — Turn Any Picture Into a Puzzle";
 const DESCRIPTION =
   "Free online jigsaw puzzle maker. Upload any photo, or pick a famous painting or wonder of the world, and solve it as a real jigsaw with interlocking pieces. Four difficulty levels, nothing leaves your device.";
 

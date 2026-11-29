@@ -23,7 +23,7 @@ import { RelatedTools } from "@/components/related-tools";
 export const Route = createFileRoute("/tools/youtube-comment-analyzer")({
   head: () => {
     const tool = toolBySlug("youtube-comment-analyzer", tools);
-    const title = "YouTube Comment Analyzer & Analytics Tool — Free Sentiment Analysis | Skycally";
+    const title = "YouTube Comment Analyzer — Free Sentiment Analysis";
     const description =
       "Free YouTube comment analytics tool. Fetch and analyze comments from any video — sentiment breakdown, top comments, word cloud. No signup.";
     const base = buildPageMeta({ title, description, path: tool.path });

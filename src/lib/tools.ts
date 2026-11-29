@@ -163,6 +163,10 @@ export interface Tool {
    *  back to a generic 4-item list — set this to give the tool its own
    *  accurate structured-data signal instead of duplicate boilerplate. */
   featureList?: string[];
+  /** Optional hand-written <title> and meta description (search-result text). When
+   *  omitted, buildToolMeta() builds them from name/description. */
+  seoTitle?: string;
+  seoDescription?: string;
   /** schema.org applicationCategory override (defaults to "WebApplication"
    *  in buildToolMeta() if omitted). */
   schemaCategory?: string;
@@ -2402,7 +2406,7 @@ export const tools: Tool[] = [
   {
     slug: "element-mixer",
     name: "Element Mixer",
-    description: "Mix chemical elements and discover real or imaginary compounds in your personal virtual lab.",
+    description: "Mix elements from the periodic table and discover compounds in your virtual lab.",
     category: "utility",
     icon: FlaskConical,
     path: "/tools/element-mixer",
@@ -2425,6 +2429,9 @@ export const tools: Tool[] = [
     category: "utility",
     icon: Calculator,
     path: "/tools/loan-calculator",
+    seoTitle: "Loan Calculator: Monthly Payment & Amortization",
+    seoDescription:
+      "Calculate the monthly payment, total interest and full amortization schedule of any fixed-payment loan, and compare terms and rates. Free, no signup.",
     featureList: [
       "Calculates monthly payments for any loan",
       "Shows total interest paid over the loan term",
@@ -2443,6 +2450,9 @@ export const tools: Tool[] = [
     category: "utility",
     icon: Calculator,
     path: "/tools/emi-calculator",
+    seoTitle: "EMI Calculator: Monthly Installment, Flat vs Reducing",
+    seoDescription:
+      "Calculate your EMI on a reducing balance, see how tenure changes total interest, and convert a flat-rate quote to its true annual rate. Free, no signup.",
     featureList: [
       "Calculates Equated Monthly Installment (EMI)",
       "Works for personal, home and vehicle loans",
@@ -2461,6 +2471,9 @@ export const tools: Tool[] = [
     category: "utility",
     icon: Calculator,
     path: "/tools/mortgage-calculator",
+    seoTitle: "Mortgage Calculator: Monthly Payment with Tax & PMI",
+    seoDescription:
+      "Estimate your full monthly mortgage payment (PITI) with property tax, insurance and PMI, and compare 15, 20 and 30-year terms. Free, no signup.",
     featureList: [
       "Calculates full PITI mortgage payments",
       "Includes principal, interest, tax, insurance and PMI",
@@ -2479,6 +2492,9 @@ export const tools: Tool[] = [
     category: "utility",
     icon: Calculator,
     path: "/tools/car-loan-calculator",
+    seoTitle: "Car Loan Calculator: Payment with Tax & Trade-In",
+    seoDescription:
+      "Work out your car loan payment from price, sales tax, down payment and trade-in, and compare 48 to 84 month terms. Free, no signup.",
     featureList: [
       "Calculates auto loan monthly payments",
       "Accounts for sales tax, down payment and trade-in",

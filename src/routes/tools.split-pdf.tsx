@@ -300,7 +300,7 @@ function SplitPdf() {
         body={[
           "Skycally's Split PDF tool lets you extract any combination of pages from a PDF and download them as a new document in seconds. Type your page selection using commas for individual pages (1,3,5) or hyphens for ranges (2-6), or combine both (1,3-5,8). A live preview shows exactly which pages will be included before you click Extract.",
           "The tool displays your PDF's total page count immediately after upload, so you always know what's available. Quick example buttons let you load common patterns with a single click — handy for extracting the first few pages, the last section, or alternating pages from a long document.",
-          "All splitting is performed locally in your browser using pdf-lib, a JavaScript PDF manipulation library. Your document is never uploaded to any server, making this tool completely private — ideal for extracting pages from contracts, invoices, medical reports, or any other sensitive document you don't want passing through third-party servers.",
+          "All splitting is performed locally in your browser using pdf-lib, a JavaScript PDF manipulation library. Your document is never uploaded to any server, so it stays on your device — ideal for extracting pages from contracts, invoices, medical reports, or any other sensitive document you don't want passing through third-party servers.",
           "The resulting PDF is a faithful copy of the selected pages from the original — all text, images, hyperlinks, fonts, and metadata are preserved exactly. The download filename includes your page selection for easy identification when working with multiple splits from the same document.",
         ]}
         faqs={[

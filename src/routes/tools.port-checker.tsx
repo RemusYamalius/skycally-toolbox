@@ -278,7 +278,7 @@ function PortCheckerPage() {
         steps={[
           "Enter a hostname or IPv4 address and the port you want to check.",
           "Use the common port chips to fill in well-known ports like 80, 443 or 8080.",
-          "Click Check Port — the result and response time appear instantly. No data leaves your browser.",
+          "Click Check Port — the result and response time appear instantly. The check is made directly from your browser to the host you enter, and nothing is sent to Skycally.",
         ]}
       />
 

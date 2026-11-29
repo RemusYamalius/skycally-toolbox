@@ -26,9 +26,9 @@ const SLUG = "sentiment-analysis";
 export const Route = createFileRoute("/tools/sentiment-analysis")({
   head: () => {
     const tool = toolBySlug(SLUG, tools);
-    const title = "Sentiment Analysis Online — Free AI Text Sentiment Tool | Skycally";
+    const title = "Sentiment Analysis Online — Free AI Text Sentiment Tool";
     const description =
-      "Free sentiment analysis online. Detect positive, negative or neutral sentiment in any text instantly with AI — no signup, 100% private, runs in your browser.";
+      "Free sentiment analysis online. Detect positive, negative or neutral sentiment in any text instantly with AI — no signup, runs in your browser.";
     const base = buildPageMeta({ title, description, path: tool.path });
     return {
       ...base,
@@ -51,8 +51,8 @@ export const Route = createFileRoute("/tools/sentiment-analysis")({
               "Batch mode analyzes up to 50 texts at once",
               "Powered by DistilBERT, runs locally via WebAssembly",
               "No signup required",
-              "100% private — text never leaves your device",
-              "Free forever",
+              "Your text never leaves your device",
+              "Free to use",
             ],
           }),
         },
@@ -183,7 +183,7 @@ function SentimentTool() {
   return (
     <ToolPageShell
       title="Sentiment Analysis Online"
-      description="Free sentiment analysis online — detect positive, negative, or neutral tone in any text. Powered by DistilBERT, runs locally in your browser, completely private."
+      description="Free sentiment analysis online — detect positive, negative, or neutral tone in any text. Powered by DistilBERT, runs locally in your browser, so your text is not sent to a server."
       showFileDisclaimer={false}
     >
       {/* Badges */}
@@ -194,7 +194,7 @@ function SentimentTool() {
         </div>
         <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-3 py-1.5 text-xs text-muted-foreground">
           <Shield className="w-3.5 h-3.5" style={{ color: "var(--green-brand)" }} aria-hidden="true" />
-          100% private — text never leaves your device
+          Your text never leaves your device
         </div>
       </div>
 
@@ -448,7 +448,7 @@ function SentimentTool() {
 
       <ToolSeoContent
         title="Sentiment Analysis Online — Free AI Text Sentiment Tool"
-        description="Run sentiment analysis online, free, using AI. Detect positive, negative, or neutral tone with a confidence score. Batch mode for multiple texts. 100% private, runs in your browser."
+        description="Run sentiment analysis online, free, using AI. Detect positive, negative, or neutral tone with a confidence score. Batch mode for multiple texts. Runs in your browser; your text stays on your device."
         body={[
           "Skycally's sentiment analysis online tool detects the emotional tone of any text — positive, negative, or neutral — using a DistilBERT model fine-tuned on the Stanford Sentiment Treebank. Paste any text from a product review to a social media post and get an instant sentiment label with a confidence percentage, with nothing sent to a server.",
           "Unlike most sentiment analysis online services that send your text to a remote API, this AI model runs entirely in your browser using Transformers.js and WebAssembly. The first analysis downloads the model (~60MB) once; all subsequent analyses in the same session are instant, making it practical for analyzing multiple texts in succession without any usage cap.",

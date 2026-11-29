@@ -88,7 +88,7 @@ function ArticlePage() {
       <h2>How to Compress a PDF Online for Free</h2>
       <p>
         Skycally's PDF Compressor runs entirely in your browser. Your file never leaves your device, which means your
-        documents stay completely private.
+        documents stay on your device.
       </p>
       <p>Here's how to do it:</p>
       <ol>

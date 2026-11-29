@@ -10,6 +10,7 @@ import { HowToUse } from "@/components/how-to-use";
 import { AdZone } from "@/components/ad-zone";
 import ToolSeoContent from "@/components/tool-seo-content";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolSources } from "@/components/tool-sources";
 import { Input } from "@/components/ui/input";
 
 import {
@@ -295,6 +296,21 @@ function PaycheckCalculatorPage() {
             question: "How accurate is this calculator?",
             answer:
               "This calculator provides a solid estimate using current federal tax brackets, FICA rates, and simplified state tax logic. Real paychecks can differ because of employer-specific W-4 handling, local or city taxes (like NYC or SF), pre-tax benefit variations, and mid-year income changes. Use this as a planning tool, not a substitute for professional tax advice.",
+          },
+        ]}
+      />
+
+      <ToolSources
+        verified="November 2026"
+        note="State income tax uses simplified rules and local taxes are not included, so your real paycheck can differ."
+        items={[
+          {
+            label: "IRS Rev. Proc. 2025-32: 2026 federal brackets and standard deduction",
+            href: "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+          },
+          {
+            label: "Social Security Administration: contribution and benefit base (wage base)",
+            href: "https://www.ssa.gov/OACT/cola/cbb.html",
           },
         ]}
       />

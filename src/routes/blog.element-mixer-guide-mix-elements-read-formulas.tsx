@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { BlogPostLayout } from "@/components/blog-post-layout";
 import { getBlogPostBySlug } from "@/lib/blog";
 import { buildPageMeta } from "@/lib/seo";
+import { BlogSources } from "@/components/blog-sources";
 
 const post = getBlogPostBySlug("element-mixer-guide-mix-elements-read-formulas")!;
 
@@ -49,22 +50,22 @@ function ArticlePage() {
         The <Link to="/tools/element-mixer">Element Mixer</Link> turns the periodic table into a playground. You pick
         elements, choose how many atoms of each you want, press Mix, and see what you have made. It looks like a game,
         but it also teaches something real: what a chemical formula means, why amounts matter, and how a handful of
-        elements make up the things around you. This guide explains how to use it well, which combinations to try
-        first, and what the tool does and does not do.
+        elements make up the things around you. This guide explains how to use it well, which combinations to try first,
+        and what the tool does and does not do.
       </p>
 
       <h2>What the Element Mixer is, and what it is not</h2>
       <p>
         All 118 elements of the periodic table are available. You can combine up to 6 different elements at once, with
-        up to 24 atoms of each. When you press Mix, the tool shows the formula you built. If that formula is one of
-        the roughly 60 substances in our lab database, you also get its name, a short description, what it is used
-        for, and a fun fact.
+        up to 24 atoms of each. When you press Mix, the tool shows the formula you built. If that formula is one of the
+        roughly 60 substances in our lab database, you also get its name, a short description, what it is used for, and
+        a fun fact.
       </p>
       <p>
-        It is important to be clear about the limits. The Element Mixer is a learning game, not a reaction simulator.
-        It does not model temperature, pressure, catalysts or balanced equations, and it does not tell you whether two
-        elements would actually react if you put them together. Think of it as a way to explore formulas and
-        familiar substances, not as a lab experiment.
+        It is important to be clear about the limits. The Element Mixer is a learning game, not a reaction simulator. It
+        does not model temperature, pressure, catalysts or balanced equations, and it does not tell you whether two
+        elements would actually react if you put them together. Think of it as a way to explore formulas and familiar
+        substances, not as a lab experiment.
       </p>
 
       <h2>How to use it, step by step</h2>
@@ -115,8 +116,8 @@ function ArticlePage() {
       </ul>
       <p>
         A real compound has a fixed ratio of elements. Water is always two parts hydrogen to one part oxygen. If you
-        build a ratio that is an exact multiple of a known substance, the Element Mixer tells you so. For example,
-        4 hydrogen and 2 oxygen atoms is shown as 2 × water, because that is exactly two water molecules.
+        build a ratio that is an exact multiple of a known substance, the Element Mixer tells you so. For example, 4
+        hydrogen and 2 oxygen atoms is shown as 2 × water, because that is exactly two water molecules.
       </p>
 
       <h2>Ten combinations to try first</h2>
@@ -164,19 +165,19 @@ function ArticlePage() {
         and gives a short general note, for example that a metal with oxygen is a metal oxide.
       </p>
       <p>
-        That message does not mean the compound is imaginary. Iron and oxygen in a 1 to 1 ratio is FeO, a real
-        compound called iron(II) oxide. Two carbon atoms and four hydrogen atoms is C₂H₄, ethylene, a very common
-        industrial chemical and a gas that helps fruit ripen. Hydrogen, carbon and nitrogen as HCN is hydrogen cyanide,
-        a real and very dangerous poison. These are simply not in our small database yet. Such combinations are listed
-        under Uncharted Mixes in your progress panel.
+        That message does not mean the compound is imaginary. Iron and oxygen in a 1 to 1 ratio is FeO, a real compound
+        called iron(II) oxide. Two carbon atoms and four hydrogen atoms is C₂H₄, ethylene, a very common industrial
+        chemical and a gas that helps fruit ripen. Hydrogen, carbon and nitrogen as HCN is hydrogen cyanide, a real and
+        very dangerous poison. These are simply not in our small database yet. Such combinations are listed under
+        Uncharted Mixes in your progress panel.
       </p>
 
       <h2>Why mixing on screen is not the same as mixing in real life</h2>
       <p>
         On screen, any elements can be put together. In real life, whether elements combine depends on conditions.
-        Hydrogen and oxygen are two gases that can sit side by side without reacting, until a spark or a catalyst
-        sets off a violent reaction that makes water. Many elements never combine under ordinary conditions at all, and
-        the noble gases barely form compounds.
+        Hydrogen and oxygen are two gases that can sit side by side without reacting, until a spark or a catalyst sets
+        off a violent reaction that makes water. Many elements never combine under ordinary conditions at all, and the
+        noble gases barely form compounds.
       </p>
       <p>
         One safety note, since this is a chemistry page: never mix household cleaners to see what happens. Bleach
@@ -185,9 +186,7 @@ function ArticlePage() {
       </p>
 
       <h2>Lab Progress: the six categories</h2>
-      <p>
-        The Lab Progress panel tracks what you have discovered. The 60 substances are grouped into six categories:
-      </p>
+      <p>The Lab Progress panel tracks what you have discovered. The 60 substances are grouped into six categories:</p>
       <ul>
         <li>
           <strong>Life Essentials (6):</strong> water, carbon dioxide, oxygen, nitrogen, ozone and glucose.
@@ -207,8 +206,8 @@ function ArticlePage() {
           elements.
         </li>
         <li>
-          <strong>Industrial Giants (14):</strong> ammonia, sulfuric acid, nitric acid and other chemicals that
-          industry uses in huge amounts.
+          <strong>Industrial Giants (14):</strong> ammonia, sulfuric acid, nitric acid and other chemicals that industry
+          uses in huge amounts.
         </li>
       </ul>
       <p>
@@ -231,25 +230,25 @@ function ArticlePage() {
           ones are they, and where do you meet them in daily life?
         </li>
         <li>
-          <strong>Break the ratio.</strong> Try 2 hydrogen and 2 oxygen, then 4 hydrogen and 2 oxygen. Why does one
-          give hydrogen peroxide and the other two molecules of water?
+          <strong>Break the ratio.</strong> Try 2 hydrogen and 2 oxygen, then 4 hydrogen and 2 oxygen. Why does one give
+          hydrogen peroxide and the other two molecules of water?
         </li>
       </ul>
 
       <h2>Colours on the periodic table</h2>
       <p>
         The table is colour-coded by element family: non-metals, noble gases, alkali metals, alkaline-earth metals,
-        metalloids, halogens, post-transition metals, transition metals, lanthanides and actinides. Elements in the
-        same family tend to behave in similar ways, which is why sodium and potassium show up in similar substances,
-        and why chlorine and fluorine both form salts with them. Watch the colours as you build; they hint at which
-        substances an element is likely to appear in.
+        metalloids, halogens, post-transition metals, transition metals, lanthanides and actinides. Elements in the same
+        family tend to behave in similar ways, which is why sodium and potassium show up in similar substances, and why
+        chlorine and fluorine both form salts with them. Watch the colours as you build; they hint at which substances
+        an element is likely to appear in.
       </p>
 
       <h2>Tell us what is missing</h2>
       <p>
         We add substances to the lab over time. If there is a compound you expected to find, or a result that looks
-        wrong to you, please <Link to="/contact">send us a message</Link>. For more about what people look for in
-        tools like this one, see{" "}
+        wrong to you, please <Link to="/contact">send us a message</Link>. For more about what people look for in tools
+        like this one, see{" "}
         <Link to="/blog/3-months-of-search-console-data-free-tools-site">
           What People Actually Look For in Free Online Tools
         </Link>
@@ -264,6 +263,20 @@ function ArticlePage() {
           Open the Element Mixer <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
+      <BlogSources
+        verified="November 2026"
+        note="The Element Mixer is a learning game, not a reaction simulator or safety guide."
+        items={[
+          {
+            label: "IUPAC — Periodic Table of Elements",
+            href: "https://iupac.org/what-we-do/periodic-table-of-elements/",
+          },
+          {
+            label: "Washington State Department of Health — Dangers of mixing bleach with cleaners",
+            href: "https://doh.wa.gov/node/6001",
+          },
+        ]}
+      />
     </BlogPostLayout>
   );
 }

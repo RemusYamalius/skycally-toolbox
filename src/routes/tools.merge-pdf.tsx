@@ -32,7 +32,12 @@ function Row({ item, onRemove }: { item: Item; onRemove: () => void }) {
   const style = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.5 : 1 };
   return (
     <div ref={setNodeRef} style={style} className="rounded-xl border border-border bg-card p-4 flex items-center gap-3">
-      <button aria-label="Drag to reorder PDF" {...attributes} {...listeners} className="p-1 cursor-grab active:cursor-grabbing text-muted-foreground">
+      <button
+        aria-label="Drag to reorder PDF"
+        {...attributes}
+        {...listeners}
+        className="p-1 cursor-grab active:cursor-grabbing text-muted-foreground"
+      >
         <GripVertical className="w-4 h-4" />
       </button>
       <div className="flex-1 min-w-0">
@@ -146,7 +151,7 @@ function MergePdf() {
 
       <ToolSeoContent
         title="Merge PDF Files Online Free — Combine PDFs Instantly"
-        description="Combine multiple PDF files into one document for free. Drag and drop to reorder pages before merging. 100% browser-based — your files never leave your device. No signup."
+        description="Combine multiple PDF files into one document for free. Drag and drop to reorder pages before merging. Runs in your browser — your files never leave your device. No signup."
         body={[
           "Skycally's PDF merger combines any number of PDF files into a single document entirely in your browser using pdf-lib, a JavaScript library with no server dependency. Upload your files, drag the rows to set the page order, and click Merge — the combined PDF downloads to your device instantly. Your documents never leave your computer.",
           "The page count for each file is detected automatically and displayed next to the filename, so you always know the total number of pages in your merged document before downloading. Files can be reordered at any time by dragging and dropping, and individual files can be removed by clicking the X button.",

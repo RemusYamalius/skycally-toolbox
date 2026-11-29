@@ -22,7 +22,7 @@ export const Route = createFileRoute("/tools/blind-match")({
   }),
   head: () => {
     const tool = toolBySlug("blind-match", tools);
-    const title = "Blind Match — Anonymous Compatibility Test | Share & Find Out | Skycally";
+    const title = "Blind Match — Anonymous Compatibility Test";
     const description =
       "Free compatibility test for couples: answer 20 honest questions, share one link, and get a relationship compatibility score. An anonymous couple quiz inspired by married at first sight.";
     const base = buildPageMeta({ title, description, path: tool.path });

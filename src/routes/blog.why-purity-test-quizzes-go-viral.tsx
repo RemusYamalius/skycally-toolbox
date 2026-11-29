@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { BlogPostLayout } from "@/components/blog-post-layout";
 import { getBlogPostBySlug } from "@/lib/blog";
 import { buildPageMeta } from "@/lib/seo";
+import { BlogSources } from "@/components/blog-sources";
 
 const post = getBlogPostBySlug("why-purity-test-quizzes-go-viral")!;
 
@@ -100,13 +101,13 @@ function ArticlePage() {
 
       <h2>The Zeigarnik effect, applied to a checklist</h2>
       <p>
-        A long checklist you've started but not finished creates the same psychological pull toward completion described
-        by the Zeigarnik effect — the tendency to keep thinking about and returning to unfinished tasks more than
-        completed ones — that shows up in plenty of unrelated contexts, from unfinished puzzles to half-read articles. A
-        100-item list you're partway through is a visible, specific unfinished task, which is part of why these tests
-        are unusually hard to abandon halfway — there's a real, well-documented cognitive pull toward seeing the number
-        through to a final result rather than closing the tab at item 40, the same pull that keeps someone playing "just
-        one more level" or leaves a half-finished puzzle sitting on a table for days rather than being put away.
+        A long checklist you've started but not finished creates a pull toward completion. This is often linked to the
+        Zeigarnik effect, though recent research suggests a more careful picture: a 2025 meta-analysis found no reliable
+        memory advantage for unfinished tasks, but did find a general tendency to resume tasks that were interrupted
+        (the Ovsiankina effect). That resumption tendency is the relevant part here. A 100-item list you're partway
+        through is a visible, specific unfinished task, which is part of why these tests are hard to abandon halfway —
+        the same pull that keeps someone playing "just one more level" or leaves a half-finished puzzle sitting on a
+        table for days rather than being put away.
       </p>
 
       <h2>Nostalgia is doing real work too</h2>
@@ -175,6 +176,24 @@ function ArticlePage() {
           Take the Purity Test <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
+      <BlogSources
+        verified="November 2026"
+        items={[
+          {
+            label: "The Rice Thresher (2017) — Purity Test evolves, spreads beyond Rice",
+            href: "https://ricethresher.org/article/2017/08/purity-test-evolves-spreads-beyond-rice",
+          },
+          {
+            label: "Festinger (1954) — A theory of social comparison processes",
+            href: "https://doi.org/10.1177/001872675400700202",
+          },
+          {
+            label:
+              "Ghibellini & Meier (2025) — Interruption, recall and resumption: a meta-analysis of the Zeigarnik and Ovsiankina effects",
+            href: "https://ideas.repec.org/a/pal/palcom/v12y2025i1d10.1057_s41599-025-05000-w.html",
+          },
+        ]}
+      />
     </BlogPostLayout>
   );
 }

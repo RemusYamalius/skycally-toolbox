@@ -3,23 +3,36 @@ import { addMonths, format } from "date-fns";
 export type RepaymentPlan = "standard" | "graduated" | "idr";
 export type LoanType = "federal-subsidized" | "federal-unsubsidized" | "graduate-plus" | "private";
 
-/** 2026 HHS poverty guidelines (48 contiguous states + DC). */
-export const FPL_BASE = 15650;
-export const FPL_PER_PERSON = 5380;
-/** SAVE shelters 225% of the federal poverty level. */
-export const IDR_EXEMPT_MULTIPLIER = 2.25;
-/** Undergraduate SAVE rate on discretionary income. */
-export const IDR_DISCRETIONARY_RATE = 0.05;
-/** Undergraduate forgiveness horizon under SAVE (20 years). */
-export const IDR_FORGIVENESS_MONTHS = 240;
+/**
+ * Repayment Assistance Plan (RAP) — the income-driven plan that replaced SAVE
+ * (SAVE was ended by a court order in March 2026). Rules as published by
+ * Federal Student Aid and the U.S. Department of Education (2026):
+ *  - annual payment = % of adjusted gross income (AGI) by $10,000 band:
+ *    AGI up to $10,000 pays a flat $120 a year; $10,001-$20,000 pays 1%;
+ *    each further $10,000 band adds 1 point, up to 9% for $90,001-$100,000;
+ *    above $100,000 pays 10%
+ *  - minus $50 per month for each dependent, with a $10 monthly minimum
+ *  - unpaid monthly interest is waived when the payment is made on time
+ *  - remaining balance is forgiven after 360 qualifying payments (30 years)
+ * Not modelled: the principal match of up to $50 a month the Department adds
+ * for low payments (so real balances can fall slightly faster than shown).
+ */
+export const RAP_FLAT_ANNUAL = 120;
+export const RAP_BAND = 10_000;
+export const RAP_MAX_RATE_PCT = 10;
+export const RAP_DEPENDENT_REDUCTION = 50;
+export const RAP_MIN_PAYMENT = 10;
+export const RAP_FORGIVENESS_MONTHS = 360;
 
 export interface LoanInput {
   balance: number;
   rate: number;
   termYears: number;
   plan: RepaymentPlan;
+  /** Adjusted gross income, used by the RAP plan. */
   grossIncome?: number;
-  familySize?: number;
+  /** Dependents claimed on the tax return, used by the RAP plan. */
+  dependents?: number;
 }
 
 export interface MonthlySnapshot {
@@ -42,18 +55,18 @@ export interface SimResult {
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-export function povertyLine(familySize: number): number {
-  const size = Math.max(1, Math.floor(familySize || 1));
-  return FPL_BASE + (size - 1) * FPL_PER_PERSON;
+/** RAP percentage of AGI for the income band (0 when AGI is within the flat $120 band). */
+export function rapRatePct(agi: number): number {
+  const income = Math.max(0, agi || 0);
+  if (income <= RAP_BAND) return 0;
+  return Math.min(RAP_MAX_RATE_PCT, Math.ceil(income / RAP_BAND) - 1);
 }
 
-export function idrExemptIncome(familySize: number): number {
-  return povertyLine(familySize) * IDR_EXEMPT_MULTIPLIER;
-}
-
-export function idrMonthlyPayment(grossIncome: number, familySize: number): number {
-  const discretionary = Math.max(0, (grossIncome || 0) - idrExemptIncome(familySize));
-  return (discretionary * IDR_DISCRETIONARY_RATE) / 12;
+export function rapMonthlyPayment(agi: number, dependents: number): number {
+  const income = Math.max(0, agi || 0);
+  const annual = income <= RAP_BAND ? RAP_FLAT_ANNUAL : (income * rapRatePct(income)) / 100;
+  const deps = Math.max(0, Math.floor(dependents || 0));
+  return Math.max(RAP_MIN_PAYMENT, annual / 12 - RAP_DEPENDENT_REDUCTION * deps);
 }
 
 /** Standard PMT: balance × r(1+r)^n / ((1+r)^n − 1). */
@@ -70,7 +83,7 @@ interface AmortOptions {
   /** payment(monthIndex1Based, currentBalance) → payment for that month */
   paymentFor: (month: number, balance: number) => number;
   maxMonths: number;
-  /** SAVE: unpaid interest is waived instead of accruing. */
+  /** RAP: unpaid interest is waived instead of accruing. */
   waiveUnpaidInterest?: boolean;
 }
 
@@ -192,11 +205,11 @@ export function simulate(input: LoanInput): SimResult {
     };
   }
 
-  // IDR (SAVE)
-  const pmt = idrMonthlyPayment(input.grossIncome ?? 0, input.familySize ?? 1);
+  // IDR (RAP)
+  const pmt = rapMonthlyPayment(input.grossIncome ?? 0, input.dependents ?? 0);
   const a = amortize(balance, rate, {
     paymentFor: () => pmt,
-    maxMonths: IDR_FORGIVENESS_MONTHS,
+    maxMonths: RAP_FORGIVENESS_MONTHS,
     waiveUnpaidInterest: true,
   });
   return {
@@ -242,5 +255,5 @@ export function fmtMonths(m: number): string {
 export const PLAN_LABELS: Record<RepaymentPlan, string> = {
   standard: "Standard",
   graduated: "Graduated",
-  idr: "IDR (SAVE)",
+  idr: "IDR (RAP)",
 };

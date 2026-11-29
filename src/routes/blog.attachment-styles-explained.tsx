@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { BlogPostLayout } from "@/components/blog-post-layout";
 import { getBlogPostBySlug } from "@/lib/blog";
 import { buildPageMeta } from "@/lib/seo";
+import { BlogSources } from "@/components/blog-sources";
 
 const post = getBlogPostBySlug("attachment-styles-explained")!;
 
@@ -191,6 +192,25 @@ function ArticlePage() {
           Take the Attachment Style Test <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
+      <BlogSources
+        verified="November 2026"
+        note="Online quizzes, including ours, are self-reflection tools and not a clinical assessment."
+        items={[
+          {
+            label: "Hazan & Shaver (1987) — Romantic love conceptualized as an attachment process",
+            href: "https://pubmed.ncbi.nlm.nih.gov/3572722/",
+          },
+          {
+            label:
+              "Bartholomew & Horowitz (1991) — Attachment styles among young adults: a test of a four-category model",
+            href: "https://pubmed.ncbi.nlm.nih.gov/1920064/",
+          },
+          {
+            label: "Roisman et al. (2002) — Earned-secure attachment status in retrospect and prospect",
+            href: "https://doi.org/10.1111/1467-8624.00467",
+          },
+        ]}
+      />
     </BlogPostLayout>
   );
 }

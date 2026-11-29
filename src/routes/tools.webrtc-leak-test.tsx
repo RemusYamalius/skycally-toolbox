@@ -333,7 +333,7 @@ function WebrtcLeakTestPage() {
           {
             question: "Does this test store my IP address?",
             answer:
-              "No. The test runs entirely in your browser using WebRTC APIs. No data is sent to or stored on Skycally's servers.",
+              "No. The test runs in your browser using WebRTC APIs, and your public IP is looked up through ipify.org. Nothing is sent to or stored on Skycally's servers.",
           },
         ]}
       />

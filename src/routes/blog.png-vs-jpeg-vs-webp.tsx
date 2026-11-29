@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { BlogPostLayout } from "@/components/blog-post-layout";
 import { getBlogPostBySlug } from "@/lib/blog";
 import { buildPageMeta } from "@/lib/seo";
+import { BlogSources } from "@/components/blog-sources";
 
 const post = getBlogPostBySlug("png-vs-jpeg-vs-webp")!;
 
@@ -87,12 +88,12 @@ function ArticlePage() {
       <p>
         WebP, developed by Google, supports both lossless and lossy compression in the same format — meaning it can
         directly replace either PNG or JPEG depending on which mode you use, rather than being a third, separate
-        category. In lossy mode, WebP images are commonly reported to run roughly 25-35% smaller than a JPEG at similar
-        visual quality. In lossless mode, WebP files tend to run meaningfully smaller than an equivalent PNG as well. It
-        also supports transparency (matching PNG's capability) and animation (functionally replacing animated GIF, at
-        dramatically better compression). Browser support is no longer a real obstacle — every major browser, including
-        Safari since 2020, renders WebP natively, which was the main practical reason to avoid it for years and largely
-        isn't anymore.
+        category. In lossy mode, Google's own compression study found WebP files to be 25% to 34% smaller than JPEG
+        files at an equivalent SSIM quality index. In lossless mode, WebP files tend to run meaningfully smaller than an
+        equivalent PNG as well. It also supports transparency (matching PNG's capability) and animation (functionally
+        replacing animated GIF, at dramatically better compression). Browser support is no longer a real obstacle —
+        every major browser, including Safari since 2020, renders WebP natively, which was the main practical reason to
+        avoid it for years and largely isn't anymore.
       </p>
 
       <h2>The specific cases where WebP isn't the automatic winner</h2>
@@ -124,12 +125,12 @@ function ArticlePage() {
       <h2>Why this actually matters for a website, not just file size</h2>
       <p>
         Image weight is very often the single largest contributor to how long a web page takes to load, which directly
-        affects Core Web Vitals metrics like Largest Contentful Paint — a page-speed factor Google explicitly uses as a
-        search ranking signal. Switching a page's images from JPEG/PNG to WebP is one of the highest-leverage,
-        lowest-effort performance improvements available for most websites, precisely because it requires no design
-        change at all — the image looks the same, just weighs less. This is why image format choice shows up so often in
-        web performance audits: it's rarely the most visible fix, but it's consistently one of the most impactful ones
-        per hour of effort spent.
+        affects Core Web Vitals metrics like Largest Contentful Paint — a metric Google recommends site owners get
+        right, saying that good scores align with what its core ranking systems seek to reward. Switching a page's
+        images from JPEG/PNG to WebP is one of the highest-leverage, lowest-effort performance improvements available
+        for most websites, precisely because it requires no design change at all — the image looks the same, just weighs
+        less. This is why image format choice shows up so often in web performance audits: it's rarely the most visible
+        fix, but it's consistently one of the most impactful ones per hour of effort spent.
       </p>
 
       <h2>What about AVIF?</h2>
@@ -183,6 +184,20 @@ function ArticlePage() {
           Try the Image Converter <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
+      <BlogSources
+        verified="November 2026"
+        note="Results vary by image. The WebP study compares file sizes at matching SSIM scores on its own test images, so your own savings may be higher or lower."
+        items={[
+          {
+            label: "Google for Developers — WebP compression study",
+            href: "https://developers.google.com/speed/webp/docs/webp_study",
+          },
+          {
+            label: "Google Search Central — Understanding Core Web Vitals and Google search results",
+            href: "https://developers.google.com/search/docs/appearance/core-web-vitals",
+          },
+        ]}
+      />
     </BlogPostLayout>
   );
 }

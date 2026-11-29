@@ -13,15 +13,15 @@ import { BlogCard } from "@/components/blog-card";
 // fresh GSC export is available; it's a snapshot, not a permanent ranking.
 const POPULAR_SLUGS = [
   "element-mixer",
-  "truth-or-dare",
-  "hand-gesture",
+  "image-animator",
   "role-spinner",
-  "pdf-watermark-remover",
-  "image-upscaler",
-  "link-shortener",
-  "face-landmarks",
-  "object-detection",
+  "hand-gesture",
+  "truth-or-dare",
   "word-processor",
+  "image-upscaler",
+  "object-detection",
+  "image-to-sketch",
+  "ick-test",
 ];
 
 const ALL_CATS: ToolCategory[] = ["video", "image", "audio", "pdf", "text", "utility", "games", "minigames", "ai"];
@@ -84,41 +84,12 @@ export default function HomeBelowFold() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6">
-      {/* New & Noteworthy — only rendered while at least one tool qualifies */}
-      {newTools.length > 0 && (
-        <section className="pt-16 pb-4">
-          <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5" style={{ color: "var(--cyan-brand)" }} aria-hidden="true" />
-              <div>
-                <h2 className="font-display text-2xl font-bold">New &amp; Noteworthy</h2>
-                <p className="text-sm text-muted-foreground mt-0.5">Just shipped — take a look</p>
-              </div>
-            </div>
-            {newTools.length > NEW_TOOLS_PREVIEW_COUNT && (
-              <Link
-                to="/tools"
-                search={{ sort: "newest" }}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition"
-              >
-                View all new tools <ArrowRight className="w-4 h-4" />
-              </Link>
-            )}
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {newTools.slice(0, NEW_TOOLS_PREVIEW_COUNT).map((t, i) => (
-              <ToolCard key={t.slug} tool={t} index={i} />
-            ))}
-          </div>
-        </section>
-      )}
-
       {/* Popular Tools */}
       <section className="pt-16 pb-4">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="font-display text-2xl font-bold">Most Popular</h2>
-            <p className="text-sm text-muted-foreground mt-0.5">The tools our users reach for most</p>
+            <p className="text-sm text-muted-foreground mt-0.5">Based on what visitors open most</p>
           </div>
           <Link
             to="/tools"
@@ -158,6 +129,35 @@ export default function HomeBelowFold() {
           })}
         </div>
       </section>
+
+      {/* New & Noteworthy — only rendered while at least one tool qualifies */}
+      {newTools.length > 0 && (
+        <section className="pt-16 pb-4">
+          <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-5 h-5" style={{ color: "var(--cyan-brand)" }} aria-hidden="true" />
+              <div>
+                <h2 className="font-display text-2xl font-bold">New &amp; Noteworthy</h2>
+                <p className="text-sm text-muted-foreground mt-0.5">Just shipped — take a look</p>
+              </div>
+            </div>
+            {newTools.length > NEW_TOOLS_PREVIEW_COUNT && (
+              <Link
+                to="/tools"
+                search={{ sort: "newest" }}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition"
+              >
+                View all new tools <ArrowRight className="w-4 h-4" />
+              </Link>
+            )}
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {newTools.slice(0, NEW_TOOLS_PREVIEW_COUNT).map((t, i) => (
+              <ToolCard key={t.slug} tool={t} index={i} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <AdZone id="homepage-top-banner" size="728x90" />
 

@@ -1,8 +1,8 @@
 import type { LoanInput, RepaymentPlan } from "./calc";
 
 // A realistic default: the median federal undergraduate balance at a typical
-// 2026 Direct Loan rate on the 10-year standard term. The income and family
-// size are only used when the visitor switches to the IDR (SAVE) plan, but
+// 2026 Direct Loan rate on the 10-year standard term. The income and
+// dependents are only used when the visitor switches to the IDR (RAP) plan, but
 // they are seeded here so the plan comparison is meaningful on first load.
 export const SAMPLE_LOAN: LoanInput = {
   balance: 30000,
@@ -10,7 +10,7 @@ export const SAMPLE_LOAN: LoanInput = {
   termYears: 10,
   plan: "standard",
   grossIncome: 45000,
-  familySize: 1,
+  dependents: 0,
 };
 
 export const TERM_OPTIONS = [10, 20, 25, 30];

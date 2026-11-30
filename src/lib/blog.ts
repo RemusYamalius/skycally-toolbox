@@ -24,6 +24,7 @@ import {
   Hand,
   Boxes,
   Pencil,
+  ThumbsDown,
 } from "lucide-react";
 import type { BlogAccent } from "@/components/blog-hero";
 
@@ -373,6 +374,20 @@ export const blogPosts: BlogPost[] = [
     ctaToolSlug: "image-to-sketch",
     heroIcon: Pencil,
     heroAccent: "violet",
+  },
+  {
+    slug: "what-is-the-ick-meaning-origin-and-what-research-says",
+    path: "/blog/what-is-the-ick-meaning-origin-and-what-research-says",
+    title: "What Is the Ick? Meaning, Origin and What Research Says",
+    description:
+      "What is the ick? Its meaning and origin, what a 2025 study found, how the Skycally Ick Test score works, and how to use your results sensibly.",
+    category: "Guides",
+    date: "2026-11-30",
+    dateLabel: "November 30, 2026",
+    author: "Skycally Team",
+    ctaToolSlug: "ick-test",
+    heroIcon: ThumbsDown,
+    heroAccent: "pink",
   },
 ];
 

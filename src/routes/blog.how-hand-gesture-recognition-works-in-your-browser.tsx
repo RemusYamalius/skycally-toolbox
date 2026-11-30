@@ -49,10 +49,9 @@ function ArticlePage() {
       <p>
         Hold up a peace sign in front of your webcam and the page names it a moment later. It feels like magic, but it
         is a straightforward idea that is easy to explain, and understanding it also tells you how to get better
-        results. The Skycally{" "}
-        <Link to="/tools/hand-gesture">Hand Gesture Recognition</Link> tool runs in your browser, uses your camera, and
-        does not upload your video. This guide explains how it works in two steps, what the on-screen numbers mean, how
-        to hold your hand so it is recognised, and what stays on your device.
+        results. The Skycally <Link to="/tools/hand-gesture">Hand Gesture Recognition</Link> tool runs in your browser,
+        uses your camera, and does not upload your video. This guide explains how it works in two steps, what the
+        on-screen numbers mean, how to hold your hand so it is recognised, and what stays on your device.
       </p>
 
       <h2>Step one: finding the hand</h2>
@@ -70,9 +69,8 @@ function ArticlePage() {
       <p>
         MediaPipe gives you points, not words. Something else has to decide that a particular arrangement of points
         means &ldquo;thumbs up.&rdquo; Google&rsquo;s own description of this stage is a simple rule-based recogniser
-        that works out whether each finger is bent or straight and then maps those finger states to a list of
-        predefined gestures, such as thumb up, closed fist, OK and rock. Skycally follows the same approach with its own
-        rules:
+        that works out whether each finger is bent or straight and then maps those finger states to a list of predefined
+        gestures, such as thumb up, closed fist, OK and rock. Skycally follows the same approach with its own rules:
       </p>
       <ul>
         <li>
@@ -83,14 +81,12 @@ function ArticlePage() {
           The thumb is judged by sideways position, and the tool takes into account whether it is a left or right hand.
         </li>
         <li>
-          The tool then compares the pattern of raised and lowered fingers with its list. Index and middle finger up with
-          the others down is Peace. Only the index finger up is Pointing. Index and little finger up is Rock On. All
-          fingers down is a Fist. All four fingers up is an Open Hand. A thumb up with every other finger down is Thumbs
-          Up.
+          The tool then compares the pattern of raised and lowered fingers with its list. Index and middle finger up
+          with the others down is Peace. Only the index finger up is Pointing. Index and little finger up is Rock On.
+          All fingers down is a Fist. All four fingers up is an Open Hand. A thumb up with every other finger down is
+          Thumbs Up.
         </li>
-        <li>
-          If a hand is detected but no rule fits, the tool shows &ldquo;Hand Detected.&rdquo;
-        </li>
+        <li>If a hand is detected but no rule fits, the tool shows &ldquo;Hand Detected.&rdquo;</li>
       </ul>
       <p>
         The gestures you can expect it to recognise are Open Hand, Fist, Thumbs Up, Thumbs Down, Pointing, Peace, Rock
@@ -100,10 +96,11 @@ function ArticlePage() {
 
       <h2>What the numbers on screen mean</h2>
       <p>
-        Next to each gesture you will see a percentage. It is worth understanding what it is. It is a fixed value that
-        belongs to the rule that matched, and it is not a measurement of how certain the model is about your particular
-        hand. Think of it as a label on the gesture rather than a probability. The tool also keeps a short history of
-        your last eight different gestures, so you can see the order in which they were recognised.
+        Next to each gesture you will see a percentage, labelled as a preset score. It is worth understanding what it
+        is. It is a fixed value that belongs to the rule that matched, and it is not a measurement of how certain the
+        model is about your particular hand. Think of it as a label on the gesture rather than a probability. The tool
+        also keeps a short history of your last eight different gestures, so you can see the order in which they were
+        recognised.
       </p>
       <p>
         There is one real detection threshold behind the scenes: the tool only reports a hand when MediaPipe is at least
@@ -146,9 +143,7 @@ function ArticlePage() {
       <h2>Using the tool</h2>
       <ol>
         <li>Open the page and wait for the hand-tracking model to finish loading.</li>
-        <li>
-          Allow camera access when your browser asks. On a phone, the tool asks for the front camera.
-        </li>
+        <li>Allow camera access when your browser asks. On a phone, the tool asks for the front camera.</li>
         <li>Hold a hand in view and watch the skeleton and the gesture name.</li>
         <li>
           Use the mirror button to switch between a mirrored view, which feels natural like a mirror, and the normal
@@ -169,22 +164,24 @@ function ArticlePage() {
       <h2>What this tool is not</h2>
       <ul>
         <li>
-          It is not a sign-language translator. Real sign languages use movement, facial expression and many hand
-          shapes that this simple rule set does not model.
+          It is not a sign-language translator. Real sign languages use movement, facial expression and many hand shapes
+          that this simple rule set does not model.
         </li>
         <li>It does not identify who you are. It tracks hand shapes, not faces or identities.</li>
         <li>
           It is a demonstration, not a control system. It names gestures and does not trigger actions on your computer.
         </li>
         <li>
-          It is not perfectly accurate. Lighting, angle and the shape of your hand all affect the result, and some people
-          form familiar gestures differently.
+          It is not perfectly accurate. Lighting, angle and the shape of your hand all affect the result, and some
+          people form familiar gestures differently.
         </li>
       </ul>
 
       <h2>Things to try</h2>
       <ul>
-        <li>Make each gesture slowly and watch how the skeleton changes. Notice which fingers the tool treats as up.</li>
+        <li>
+          Make each gesture slowly and watch how the skeleton changes. Notice which fingers the tool treats as up.
+        </li>
         <li>Turn your hand sideways while showing Peace and see when it stops being recognised.</li>
         <li>Try left and right hands and compare the results.</li>
         <li>

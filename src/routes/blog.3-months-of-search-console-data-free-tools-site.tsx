@@ -96,7 +96,7 @@ function ArticlePage() {
       <h2>Quick AI-flavored tasks</h2>
       <p>
         Another group of searches is about doing something that feels new in a few seconds: bringing a still photo to
-        life with the <Link to="/tools/image-animator">AI Image Animator</Link>, or trying a webcam experiment such as{" "}
+        life with the <Link to="/tools/image-animator">Image Animator</Link>, or trying a webcam experiment such as{" "}
         <Link to="/tools/hand-gesture">Hand Gesture Recognition</Link> that runs right in the browser. These visitors
         are curious and want to try before they commit to anything, which is one more reason a tool that works without
         an account makes such a difference.

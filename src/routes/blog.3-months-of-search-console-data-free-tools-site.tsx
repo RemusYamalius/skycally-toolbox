@@ -24,7 +24,7 @@ export const Route = createFileRoute("/blog/3-months-of-search-console-data-free
             "@type": "Article",
             headline: post.title,
             datePublished: post.date,
-            dateModified: post.date,
+            dateModified: post.updated ?? post.date,
             author: {
               "@type": "Organization",
               name: "Skycally",

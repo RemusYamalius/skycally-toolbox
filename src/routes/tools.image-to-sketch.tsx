@@ -94,23 +94,45 @@ function applySketch(img: HTMLImageElement, style: Style): string {
 }
 
 function boxBlur(src: ImageData, w: number, h: number, radius: number): ImageData {
+  // Same result as averaging every pixel in the (2r+1) x (2r+1) square around each pixel, but computed as a
+  // horizontal pass followed by a vertical pass with running sums. That keeps the work proportional to the
+  // number of pixels, so large photos no longer take much longer than small ones.
   const dst = new ImageData(w, h);
+  const horiz = new Int32Array(w * h);
+
   for (let y = 0; y < h; y++) {
+    const row = y * w;
+    let acc = 0;
+    for (let x = 0; x <= Math.min(radius, w - 1); x++) acc += src.data[(row + x) * 4];
     for (let x = 0; x < w; x++) {
-      let sum = 0,
-        count = 0;
-      for (let dy = -radius; dy <= radius; dy++) {
-        for (let dx = -radius; dx <= radius; dx++) {
-          const nx = x + dx,
-            ny = y + dy;
-          if (nx >= 0 && nx < w && ny >= 0 && ny < h) {
-            sum += src.data[(ny * w + nx) * 4];
-            count++;
-          }
-        }
+      if (x > 0) {
+        if (x + radius < w) acc += src.data[(row + x + radius) * 4];
+        if (x - radius - 1 >= 0) acc -= src.data[(row + x - radius - 1) * 4];
       }
+      horiz[row + x] = acc;
+    }
+  }
+
+  const colSum = new Int32Array(w);
+  for (let y = 0; y <= Math.min(radius, h - 1); y++) {
+    for (let x = 0; x < w; x++) colSum[x] += horiz[y * w + x];
+  }
+  for (let y = 0; y < h; y++) {
+    if (y > 0) {
+      if (y + radius < h) {
+        const add = (y + radius) * w;
+        for (let x = 0; x < w; x++) colSum[x] += horiz[add + x];
+      }
+      if (y - radius - 1 >= 0) {
+        const sub = (y - radius - 1) * w;
+        for (let x = 0; x < w; x++) colSum[x] -= horiz[sub + x];
+      }
+    }
+    const rowCount = Math.min(h - 1, y + radius) - Math.max(0, y - radius) + 1;
+    for (let x = 0; x < w; x++) {
+      const colCount = Math.min(w - 1, x + radius) - Math.max(0, x - radius) + 1;
+      const val = colSum[x] / (rowCount * colCount);
       const idx = (y * w + x) * 4;
-      const val = sum / count;
       dst.data[idx] = dst.data[idx + 1] = dst.data[idx + 2] = val;
       dst.data[idx + 3] = 255;
     }
@@ -283,7 +305,7 @@ function ImageToSketch() {
         body={[
           "Skycally's Image to Sketch tool transforms any photo into a hand-drawn sketch effect using advanced Canvas-based image processing — directly in your browser. Upload an image, choose your sketch style, click Convert, and download the result as a PNG. No server upload, no account required.",
           "Three distinct sketch styles give you creative flexibility: Pencil produces a soft, light drawing effect that mimics graphite on paper — ideal for portraits and landscapes. Charcoal creates bold, dark strokes with deeper contrast, perfect for dramatic artistic renditions. Edges uses Sobel edge detection to extract sharp outlines from the image, producing a clean line-art effect popular in illustration and graphic design.",
-          "The conversion uses pure JavaScript Canvas API processing — grayscale conversion, inversion, Gaussian-style box blur, and color dodge blending for the pencil and charcoal effects, and Sobel gradient detection for the edges style. All computation happens locally in your browser tab, so nothing is uploaded to a server, and it is offline-capable once loaded.",
+          "The conversion uses pure JavaScript Canvas API processing — grayscale conversion, inversion, box blur, and color dodge blending for the pencil and charcoal effects, and Sobel gradient detection for the edges style. All computation happens locally in your browser tab, so nothing is uploaded to a server, and the tool does not use artificial intelligence.",
           "A side-by-side before/after comparison lets you evaluate the result before downloading. Portraits with clear subjects, architectural photos, and landscapes with defined shapes give the best results. Busy or very low-contrast images may produce subtler effects.",
         ]}
         faqs={[
@@ -300,7 +322,7 @@ function ImageToSketch() {
           {
             question: "How long does conversion take?",
             answer:
-              "Conversion is nearly instant for most images, typically under 2 seconds depending on image size and your device's CPU.",
+              "Most photos convert in a second or two. Very large photos take longer, because every pixel is processed, and the Charcoal style does a little more work than Pencil. If the page feels slow, reduce the size of the photo first.",
           },
           {
             question: "What format is the sketch saved as?",

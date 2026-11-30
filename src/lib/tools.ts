@@ -2887,7 +2887,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "image-animator",
-    name: "AI Image Animator",
+    name: "Image Animator",
     description:
       "Free image animator — add cinematic zoom and pan motion to any photo. Export as MP4 or GIF, no signup, no daily limits.",
     category: "image",

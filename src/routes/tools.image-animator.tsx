@@ -213,7 +213,7 @@ function ImageAnimatorPage() {
 
   return (
     <ToolPageShell
-      title="AI Image Animator"
+      title="Image Animator"
       description="Free image animator — add cinematic zoom and pan motion to any photo. Export as MP4 or GIF, no signup, no daily limits, runs in your browser."
       showFileDisclaimer
     >

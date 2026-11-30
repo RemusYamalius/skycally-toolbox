@@ -1409,13 +1409,13 @@ export const tools: Tool[] = [
   {
     slug: "bmi-calculator",
     name: "BMI Calculator",
-    description: "Calculate your Body Mass Index and healthy weight range.",
+    description: "Calculate your Body Mass Index in metric or imperial units and see its WHO category.",
     category: "utility",
     icon: Activity,
     path: "/tools/bmi-calculator",
     featureList: [
       "Calculates Body Mass Index from height and weight",
-      "Shows your healthy weight range",
+      "Shows your WHO category on a colour-coded scale",
       "Supports metric and imperial units",
       "No signup required",
       "Runs in your browser",
@@ -1434,7 +1434,6 @@ export const tools: Tool[] = [
     featureList: [
       "Calculates exact age in years, months and days",
       "Counts down to the next birthday",
-      "Supports any two dates, not just today",
       "No signup required",
       "Runs in your browser",
       "Private — files never leave your device",

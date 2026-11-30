@@ -28,7 +28,7 @@ function UrlEncoderTool() {
     try {
       setOutput(mode === "encode" ? encodeURIComponent(input) : decodeURIComponent(input));
     } catch {
-      setError("Invalid URL-encoded string");
+      setError(mode === "encode" ? "This text could not be encoded" : "Invalid URL-encoded string");
       setOutput("");
     }
   };
@@ -133,8 +133,8 @@ function UrlEncoderTool() {
         description="Encode text to URL-safe percent-encoded format or decode %XX sequences back to readable text. Supports full Unicode, Arabic, emojis. Free, instant, no signup."
         body={[
           "URL encoding (also called percent-encoding) converts characters that are not allowed in URLs — including spaces, ampersands, question marks, hash symbols, and non-ASCII characters — into safe %XX hexadecimal sequences. This is essential when building query strings, constructing API endpoints, sharing search result URLs, or passing arbitrary text through HTTP parameters.",
-          "Skycally's URL Encoder uses the browser's native encodeURIComponent and decodeURIComponent APIs, which correctly handle the full Unicode character set including Arabic, Chinese, Japanese, Korean, emojis, and any other non-ASCII characters. Each character is encoded as its UTF-8 byte representation in %XX format.",
-          "URL decoding is the reverse process — it takes a percent-encoded string like 'Hello%20World%21' and converts it back to the original readable text 'Hello World!'. This is useful for reading garbled URLs copied from browser address bars, debugging API request logs, or understanding encoded form submissions.",
+          "Skycally's URL Encoder uses the browser's native encodeURIComponent and decodeURIComponent functions, which handle the full Unicode character set including Arabic, Chinese, Japanese, Korean, emojis, and any other non-ASCII characters. Letters, digits and the characters - _ . ! ~ * ' ( ) are left as they are. Every other character is encoded as its UTF-8 bytes in %XX format.",
+          "URL decoding is the reverse process — it takes a percent-encoded string like 'Hello%20World%21' and converts it back to the original readable text 'Hello World!'. This is useful for reading garbled URLs copied from browser address bars, debugging API request logs, or understanding encoded form submissions. Note that decoding does not turn + into a space. HTML forms use + for spaces, so replace any + with a space before decoding a string that came from a form.",
           "Common characters that require URL encoding include: space → %20, & → %26, = → %3D, + → %2B, # → %23, / → %2F, ? → %3F, @ → %40. Most programming languages have built-in URL encoding functions, but this tool lets you quickly test encoding without writing code.",
         ]}
         faqs={[

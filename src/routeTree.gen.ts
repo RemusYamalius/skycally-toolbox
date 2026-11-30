@@ -37,6 +37,7 @@ import { Route as BlogPsychologyBehindTruthOrDareRouteImport } from './routes/bl
 import { Route as BlogPsychologyOfJigsawPuzzlesRouteImport } from './routes/blog.psychology-of-jigsaw-puzzles'
 import { Route as BlogSilentBugCostingAdRevenue39PagesRouteImport } from './routes/blog.silent-bug-costing-ad-revenue-39-pages'
 import { Route as BlogVideoToGifOnlineFreeRouteImport } from './routes/blog.video-to-gif-online-free'
+import { Route as BlogWhatIsTheIckMeaningOriginAndWhatResearchSaysRouteImport } from './routes/blog.what-is-the-ick-meaning-origin-and-what-research-says'
 import { Route as BlogWhyPurityTestQuizzesGoViralRouteImport } from './routes/blog.why-purity-test-quizzes-go-viral'
 import { Route as BlogWhyWeRejected5ToolIdeasRouteImport } from './routes/blog.why-we-rejected-5-tool-ideas'
 import { Route as BlogWhyYourPaycheckIsntWhatYouExpectRouteImport } from './routes/blog.why-your-paycheck-isnt-what-you-expect'
@@ -366,6 +367,12 @@ const BlogVideoToGifOnlineFreeRoute =
   BlogVideoToGifOnlineFreeRouteImport.update({
     id: '/blog/video-to-gif-online-free',
     path: '/blog/video-to-gif-online-free',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogWhatIsTheIckMeaningOriginAndWhatResearchSaysRoute =
+  BlogWhatIsTheIckMeaningOriginAndWhatResearchSaysRouteImport.update({
+    id: '/blog/what-is-the-ick-meaning-origin-and-what-research-says',
+    path: '/blog/what-is-the-ick-meaning-origin-and-what-research-says',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogWhyPurityTestQuizzesGoViralRoute =
@@ -1262,6 +1269,7 @@ export interface FileRoutesByFullPath {
   '/blog/psychology-of-jigsaw-puzzles': typeof BlogPsychologyOfJigsawPuzzlesRoute
   '/blog/silent-bug-costing-ad-revenue-39-pages': typeof BlogSilentBugCostingAdRevenue39PagesRoute
   '/blog/video-to-gif-online-free': typeof BlogVideoToGifOnlineFreeRoute
+  '/blog/what-is-the-ick-meaning-origin-and-what-research-says': typeof BlogWhatIsTheIckMeaningOriginAndWhatResearchSaysRoute
   '/blog/why-purity-test-quizzes-go-viral': typeof BlogWhyPurityTestQuizzesGoViralRoute
   '/blog/why-we-rejected-5-tool-ideas': typeof BlogWhyWeRejected5ToolIdeasRoute
   '/blog/why-your-paycheck-isnt-what-you-expect': typeof BlogWhyYourPaycheckIsntWhatYouExpectRoute
@@ -1461,6 +1469,7 @@ export interface FileRoutesByTo {
   '/blog/psychology-of-jigsaw-puzzles': typeof BlogPsychologyOfJigsawPuzzlesRoute
   '/blog/silent-bug-costing-ad-revenue-39-pages': typeof BlogSilentBugCostingAdRevenue39PagesRoute
   '/blog/video-to-gif-online-free': typeof BlogVideoToGifOnlineFreeRoute
+  '/blog/what-is-the-ick-meaning-origin-and-what-research-says': typeof BlogWhatIsTheIckMeaningOriginAndWhatResearchSaysRoute
   '/blog/why-purity-test-quizzes-go-viral': typeof BlogWhyPurityTestQuizzesGoViralRoute
   '/blog/why-we-rejected-5-tool-ideas': typeof BlogWhyWeRejected5ToolIdeasRoute
   '/blog/why-your-paycheck-isnt-what-you-expect': typeof BlogWhyYourPaycheckIsntWhatYouExpectRoute
@@ -1661,6 +1670,7 @@ export interface FileRoutesById {
   '/blog/psychology-of-jigsaw-puzzles': typeof BlogPsychologyOfJigsawPuzzlesRoute
   '/blog/silent-bug-costing-ad-revenue-39-pages': typeof BlogSilentBugCostingAdRevenue39PagesRoute
   '/blog/video-to-gif-online-free': typeof BlogVideoToGifOnlineFreeRoute
+  '/blog/what-is-the-ick-meaning-origin-and-what-research-says': typeof BlogWhatIsTheIckMeaningOriginAndWhatResearchSaysRoute
   '/blog/why-purity-test-quizzes-go-viral': typeof BlogWhyPurityTestQuizzesGoViralRoute
   '/blog/why-we-rejected-5-tool-ideas': typeof BlogWhyWeRejected5ToolIdeasRoute
   '/blog/why-your-paycheck-isnt-what-you-expect': typeof BlogWhyYourPaycheckIsntWhatYouExpectRoute
@@ -1862,6 +1872,7 @@ export interface FileRouteTypes {
     | '/blog/psychology-of-jigsaw-puzzles'
     | '/blog/silent-bug-costing-ad-revenue-39-pages'
     | '/blog/video-to-gif-online-free'
+    | '/blog/what-is-the-ick-meaning-origin-and-what-research-says'
     | '/blog/why-purity-test-quizzes-go-viral'
     | '/blog/why-we-rejected-5-tool-ideas'
     | '/blog/why-your-paycheck-isnt-what-you-expect'
@@ -2061,6 +2072,7 @@ export interface FileRouteTypes {
     | '/blog/psychology-of-jigsaw-puzzles'
     | '/blog/silent-bug-costing-ad-revenue-39-pages'
     | '/blog/video-to-gif-online-free'
+    | '/blog/what-is-the-ick-meaning-origin-and-what-research-says'
     | '/blog/why-purity-test-quizzes-go-viral'
     | '/blog/why-we-rejected-5-tool-ideas'
     | '/blog/why-your-paycheck-isnt-what-you-expect'
@@ -2260,6 +2272,7 @@ export interface FileRouteTypes {
     | '/blog/psychology-of-jigsaw-puzzles'
     | '/blog/silent-bug-costing-ad-revenue-39-pages'
     | '/blog/video-to-gif-online-free'
+    | '/blog/what-is-the-ick-meaning-origin-and-what-research-says'
     | '/blog/why-purity-test-quizzes-go-viral'
     | '/blog/why-we-rejected-5-tool-ideas'
     | '/blog/why-your-paycheck-isnt-what-you-expect'
@@ -2460,6 +2473,7 @@ export interface RootRouteChildren {
   BlogPsychologyOfJigsawPuzzlesRoute: typeof BlogPsychologyOfJigsawPuzzlesRoute
   BlogSilentBugCostingAdRevenue39PagesRoute: typeof BlogSilentBugCostingAdRevenue39PagesRoute
   BlogVideoToGifOnlineFreeRoute: typeof BlogVideoToGifOnlineFreeRoute
+  BlogWhatIsTheIckMeaningOriginAndWhatResearchSaysRoute: typeof BlogWhatIsTheIckMeaningOriginAndWhatResearchSaysRoute
   BlogWhyPurityTestQuizzesGoViralRoute: typeof BlogWhyPurityTestQuizzesGoViralRoute
   BlogWhyWeRejected5ToolIdeasRoute: typeof BlogWhyWeRejected5ToolIdeasRoute
   BlogWhyYourPaycheckIsntWhatYouExpectRoute: typeof BlogWhyYourPaycheckIsntWhatYouExpectRoute
@@ -2828,6 +2842,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/video-to-gif-online-free'
       fullPath: '/blog/video-to-gif-online-free'
       preLoaderRoute: typeof BlogVideoToGifOnlineFreeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/what-is-the-ick-meaning-origin-and-what-research-says': {
+      id: '/blog/what-is-the-ick-meaning-origin-and-what-research-says'
+      path: '/blog/what-is-the-ick-meaning-origin-and-what-research-says'
+      fullPath: '/blog/what-is-the-ick-meaning-origin-and-what-research-says'
+      preLoaderRoute: typeof BlogWhatIsTheIckMeaningOriginAndWhatResearchSaysRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/why-purity-test-quizzes-go-viral': {
@@ -4056,6 +4077,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSilentBugCostingAdRevenue39PagesRoute:
     BlogSilentBugCostingAdRevenue39PagesRoute,
   BlogVideoToGifOnlineFreeRoute: BlogVideoToGifOnlineFreeRoute,
+  BlogWhatIsTheIckMeaningOriginAndWhatResearchSaysRoute:
+    BlogWhatIsTheIckMeaningOriginAndWhatResearchSaysRoute,
   BlogWhyPurityTestQuizzesGoViralRoute: BlogWhyPurityTestQuizzesGoViralRoute,
   BlogWhyWeRejected5ToolIdeasRoute: BlogWhyWeRejected5ToolIdeasRoute,
   BlogWhyYourPaycheckIsntWhatYouExpectRoute:

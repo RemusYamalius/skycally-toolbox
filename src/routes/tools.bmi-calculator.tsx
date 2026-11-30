@@ -16,7 +16,8 @@ export const Route = createFileRoute("/tools/bmi-calculator")({
   component: BmiCalculator,
 });
 
-function categorize(bmi: number) {
+function categorize(rawBmi: number) {
+  const bmi = Math.round(rawBmi * 10) / 10; // classify the value that is shown (one decimal)
   if (bmi < 18.5) return { label: "Underweight", color: "#3b82f6" };
   if (bmi < 25) return { label: "Normal", color: "var(--green-brand)" };
   if (bmi < 30) return { label: "Overweight", color: "#f59e0b" };
@@ -166,9 +167,9 @@ function BmiCalculator() {
         title="BMI Calculator — Body Mass Index, Metric & Imperial"
         description="Free BMI calculator. Enter your weight and height in metric or imperial units and instantly see your Body Mass Index, WHO category and color-coded scale position. No signup."
         body={[
-          "BMI (Body Mass Index) is calculated by dividing your weight in kilograms by the square of your height in metres: BMI = kg ÷ m². In imperial units, the formula is BMI = (lb ÷ in²) × 703. The World Health Organization uses four standard categories: Underweight (below 18.5), Normal weight (18.5–24.9), Overweight (25–29.9), and Obese (30 and above).",
+          "BMI (Body Mass Index) is calculated by dividing your weight in kilograms by the square of your height in metres: BMI = kg ÷ m². In imperial units, the formula is BMI = (lb ÷ in²) × 703. This calculator uses the four main World Health Organization ranges for adults: Underweight (below 18.5), Normal weight (18.5–24.9), Overweight (25–29.9), and Obese (30 and above). The WHO further divides the obese range into classes, which this tool does not show.",
           "Skycally's BMI Calculator supports both metric and imperial inputs, shows your result to one decimal place, and plots your position on a color-coded scale so you can instantly see how close you are to the boundaries of each category. The calculation updates live as you type — no button to press.",
-          "BMI is a useful screening tool but has important limitations. It does not measure body fat directly and does not account for muscle mass, bone density, age, sex, or ethnicity. Athletes and bodybuilders often score 'overweight' despite having very low body fat. Older adults may have a 'normal' BMI with high body fat. Always consult a healthcare professional for a complete assessment.",
+          "BMI is a useful screening tool but has important limitations. It does not measure body fat directly and does not account for muscle mass, bone density, age, sex, or ethnicity. Athletes and bodybuilders often score 'overweight' despite having very low body fat. Older adults may have a 'normal' BMI with high body fat. It is not designed for children and teens (who use age-specific charts) or for pregnant women. Always consult a healthcare professional for a complete assessment.",
           "BMI is best used as one data point alongside other measures rather than a standalone verdict on health. Waist circumference, body fat percentage, and overall fitness level often tell a more complete story than BMI alone. If you're tracking body composition as part of a broader health or fitness goal, pairing this calculator with our Calorie Calculator and Macro Calculator can help translate a BMI-based target into a practical daily eating plan.",
         ]}
         faqs={[
@@ -195,7 +196,7 @@ function BmiCalculator() {
           {
             question: "Can I have a normal BMI but still be unhealthy?",
             answer:
-              "Yes. 'Normal weight obesity' — a normal BMI with high body fat — is associated with metabolic risk. Conversely, some people with a slightly elevated BMI are metabolically healthy. BMI is a screening tool, not a diagnosis.",
+              "Yes. 'Normal weight obesity' — a normal BMI with high body fat — has been linked in research to higher metabolic risk. Conversely, some people with a slightly elevated BMI are metabolically healthy. BMI is a screening tool, not a diagnosis.",
           },
           {
             question: "How can I lower my BMI?",

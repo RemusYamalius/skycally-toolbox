@@ -25,7 +25,7 @@ export const Route = createFileRoute("/blog/psychology-behind-truth-or-dare")({
             "@type": "Article",
             headline: post.title,
             datePublished: post.date,
-            dateModified: post.date,
+            dateModified: post.updated ?? post.date,
             author: { "@type": "Organization", name: "Skycally", url: "https://skycally.com" },
             publisher: {
               "@type": "Organization",

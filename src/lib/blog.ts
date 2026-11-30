@@ -16,6 +16,10 @@ import {
   Share2,
   ShieldCheck,
   FlaskConical,
+  Clapperboard,
+  Shuffle,
+  Flame,
+  Maximize2,
 } from "lucide-react";
 import type { BlogAccent } from "@/components/blog-hero";
 
@@ -252,6 +256,62 @@ export const blogPosts: BlogPost[] = [
     author: "Skycally Team",
     ctaToolSlug: "element-mixer",
     heroIcon: FlaskConical,
+    heroAccent: "cyan",
+  },
+  {
+    slug: "how-to-animate-a-photo-online-free",
+    path: "/blog/how-to-animate-a-photo-online-free",
+    title: "How to Animate a Photo Online: Zoom, Pan and Ken Burns",
+    description:
+      "How to animate a photo online for free: the eight camera-move effects, which suits which photo, MP4 vs GIF, and what the tool does and does not do.",
+    category: "Guides",
+    date: "2026-11-30",
+    dateLabel: "November 30, 2026",
+    author: "Skycally Team",
+    ctaToolSlug: "image-animator",
+    heroIcon: Clapperboard,
+    heroAccent: "violet",
+  },
+  {
+    slug: "how-to-play-mafia-roles-and-setup",
+    path: "/blog/how-to-play-mafia-roles-and-setup",
+    title: "How to Play Mafia: Roles, Setup and How Many Mafia to Use",
+    description:
+      "How to play Mafia: the roles, how night and day work, how many Mafia members to use for your group size, and how to hand out secret roles fairly.",
+    category: "Guides",
+    date: "2026-11-30",
+    dateLabel: "November 30, 2026",
+    author: "Skycally Team",
+    ctaToolSlug: "role-spinner",
+    heroIcon: Shuffle,
+    heroAccent: "pink",
+  },
+  {
+    slug: "how-to-play-truth-or-dare-rules-and-ideas",
+    path: "/blog/how-to-play-truth-or-dare-rules-and-ideas",
+    title: "How to Play Truth or Dare: Rules, Variations and Ideas",
+    description:
+      "How to play Truth or Dare: the rules, house rules worth agreeing first, how to write good questions and safe dares, and variations for a long game.",
+    category: "Guides",
+    date: "2026-11-30",
+    dateLabel: "November 30, 2026",
+    author: "Skycally Team",
+    ctaToolSlug: "truth-or-dare",
+    heroIcon: Flame,
+    heroAccent: "amber",
+  },
+  {
+    slug: "image-upscaling-explained-what-it-can-and-cant-fix",
+    path: "/blog/image-upscaling-explained-what-it-can-and-cant-fix",
+    title: "Image Upscaling Explained: What It Can and Can't Fix",
+    description:
+      "How image upscaling works, what Lanczos resampling can and cannot improve, 2x vs 4x, and when you need an AI upscaler instead.",
+    category: "Guides",
+    date: "2026-11-30",
+    dateLabel: "November 30, 2026",
+    author: "Skycally Team",
+    ctaToolSlug: "image-upscaler",
+    heroIcon: Maximize2,
     heroAccent: "cyan",
   },
 ];

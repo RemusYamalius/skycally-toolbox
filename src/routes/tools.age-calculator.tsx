@@ -15,6 +15,19 @@ export const Route = createFileRoute("/tools/age-calculator")({
   component: AgeCalculator,
 });
 
+// Parse a YYYY-MM-DD value as a local calendar date. new Date("YYYY-MM-DD") is read as UTC,
+// which shifts the day for visitors west of UTC.
+function parseLocalDate(value: string) {
+  const [y, m, d] = value.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function toInputValue(d: Date) {
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${mm}-${dd}`;
+}
+
 function diff(birth: Date, today: Date) {
   let years = today.getFullYear() - birth.getFullYear();
   let months = today.getMonth() - birth.getMonth();
@@ -28,14 +41,14 @@ function diff(birth: Date, today: Date) {
     years -= 1;
     months += 12;
   }
-  const totalDays = Math.floor((today.getTime() - birth.getTime()) / 86_400_000);
+  const totalDays = Math.round((today.getTime() - birth.getTime()) / 86_400_000);
   return { years, months, days, totalDays };
 }
 
 function nextBirthday(birth: Date, today: Date) {
   const next = new Date(today.getFullYear(), birth.getMonth(), birth.getDate());
   if (next < today) next.setFullYear(today.getFullYear() + 1);
-  const days = Math.ceil((next.getTime() - today.getTime()) / 86_400_000);
+  const days = Math.round((next.getTime() - today.getTime()) / 86_400_000);
   return { date: next, days };
 }
 
@@ -50,13 +63,14 @@ function Stat({ label, value }: { label: string; value: string | number }) {
 
 function AgeCalculator() {
   const tool = toolBySlug("age-calculator", tools);
-  const today = new Date();
-  const defaultDate = new Date(today.getFullYear() - 25, today.getMonth(), today.getDate()).toISOString().slice(0, 10);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const defaultDate = toInputValue(new Date(today.getFullYear() - 25, today.getMonth(), today.getDate()));
   const [birthday, setBirthday] = useState<string>(defaultDate);
 
   const result = useMemo(() => {
     if (!birthday) return null;
-    const b = new Date(birthday);
+    const b = parseLocalDate(birthday);
     if (isNaN(b.getTime()) || b > today) return null;
     const d = diff(b, today);
     const nb = nextBirthday(b, today);
@@ -70,7 +84,7 @@ function AgeCalculator() {
         <Input
           type="date"
           value={birthday}
-          max={today.toISOString().slice(0, 10)}
+          max={toInputValue(today)}
           onChange={(e) => setBirthday(e.target.value)}
           className="text-lg"
         />
@@ -106,9 +120,11 @@ function AgeCalculator() {
             </div>
             <div className="text-right">
               <div className="font-display text-3xl font-extrabold text-[var(--green-brand)]">
-                {result.nextBirthday.days} {result.nextBirthday.days === 1 ? "day" : "days"}
+                {result.nextBirthday.days === 0
+                  ? "Today!"
+                  : `${result.nextBirthday.days} ${result.nextBirthday.days === 1 ? "day" : "days"}`}
               </div>
-              <div className="text-xs text-muted-foreground">to go</div>
+              {result.nextBirthday.days > 0 && <div className="text-xs text-muted-foreground">to go</div>}
             </div>
           </div>
         </div>
@@ -128,10 +144,10 @@ function AgeCalculator() {
         title="Age Calculator — Exact Age in Years, Months & Days"
         description="Free online age calculator. Enter your date of birth and instantly see your exact age, total days and hours lived, and a countdown to your next birthday. No signup."
         body={[
-          "Skycally's Age Calculator computes your precise age the moment you select your date of birth. Instead of just a year count, you get a complete breakdown: years, months, and days — the same level of precision used in medical records, legal documents, and official paperwork. The calculation correctly handles varying month lengths and leap years.",
+          "Skycally's Age Calculator computes your precise age the moment you select your date of birth. Instead of just a year count, you get a complete breakdown: years, months, and days. The calculation uses real calendar dates, so it handles varying month lengths and leap years.",
           "Beyond your age, the tool shows total days, weeks, hours, and minutes you've been alive — figures that are surprisingly large and often put life into perspective. It also calculates your next birthday date and exactly how many days remain, which is useful for planning celebrations, gifts, or surprises.",
           "The calculator works for any date of birth — use it for yourself, your children, friends, historical figures, or even fictional characters. Everything runs locally in your browser with no data stored or transmitted.",
-          "Exact age calculations come up more often than people expect: eligibility checks for age-restricted services, verifying a child's age for school enrollment cutoffs, calculating a pet's age in human-equivalent terms, or simply settling a friendly debate about who is older down to the day. Because the tool works with any two dates, it also works as a general date-difference calculator when you need the age someone was (or will be) on a specific date rather than today.",
+          "Exact age calculations come up more often than people expect: checking eligibility for age-restricted services, comparing a child's age with a school enrollment cutoff, or settling a friendly debate about who is older down to the day. The tool measures age as of today. It does not compare two arbitrary dates, so to find someone's age on a past or future date you need to subtract the dates yourself.",
         ]}
         faqs={[
           {
@@ -152,12 +168,12 @@ function AgeCalculator() {
           {
             question: "How is the next birthday calculated?",
             answer:
-              "The tool finds this year's occurrence of your birth month and day. If that date has already passed this year, it uses next year's date. The day count is the number of full days remaining from today.",
+              "The tool finds this year's occurrence of your birth month and day. If that date has already passed this year, it uses next year's date. The count is the number of days from today to that date, and it shows 'Today!' if your birthday is today.",
           },
           {
             question: "Why do the hours and minutes seem so large?",
             answer:
-              "Hours = total days × 24, and minutes = total days × 1,440. For a 30-year-old, that's roughly 263,000 hours or 15.8 million minutes. These large numbers are accurate — we just rarely think about time at that scale.",
+              "Hours = total days × 24, and minutes = total days × 1,440. They are worked out from whole days, so they are close approximations and do not count the hours that have passed since midnight. For a 30-year-old that is roughly 263,000 hours or 15.8 million minutes.",
           },
           {
             question: "Can I use this for newborns?",
@@ -172,7 +188,7 @@ function AgeCalculator() {
           {
             question: "What is the oldest date I can enter?",
             answer:
-              "The calculator accepts any valid historical date. You can enter dates from the early 1900s or before, though very old dates may have calendar differences (the Gregorian calendar wasn't universally adopted until the 20th century in some countries).",
+              "The calculator accepts any date up to today. It uses the modern Gregorian calendar for every date, including dates from before countries adopted it, which happened at different times and in some places as late as the 20th century. For very old dates the result can therefore differ from the calendar used at the time.",
           },
         ]}
       />

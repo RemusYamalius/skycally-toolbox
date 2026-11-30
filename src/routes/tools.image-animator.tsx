@@ -214,7 +214,7 @@ function ImageAnimatorPage() {
   return (
     <ToolPageShell
       title="AI Image Animator"
-      description="Free AI image animator — bring any photo to life with cinematic motion effects. Export as MP4 or GIF, no signup, no limits, runs in your browser."
+      description="Free image animator — add cinematic zoom and pan motion to any photo. Export as MP4 or GIF, no signup, no daily limits, runs in your browser."
       showFileDisclaimer
     >
       {fromGenerator && (
@@ -224,8 +224,8 @@ function ImageAnimatorPage() {
         >
           <Info className="w-4 h-4 mt-0.5" style={{ color: "var(--cyan-brand)" }} aria-hidden />
           <p className="text-muted-foreground">
-            Tip: your image from the AI Image Generator is ready to animate. Upload it below (right-click → Save
-            Image if you haven't yet), pick an effect, and hit Animate.
+            Tip: your image from the AI Image Generator is ready to animate. Upload it below (right-click → Save Image
+            if you haven't yet), pick an effect, and hit Animate.
           </p>
         </div>
       )}
@@ -343,9 +343,7 @@ function ImageAnimatorPage() {
                       {effect.emoji}
                     </div>
                     <div className="text-sm font-medium">{effect.label}</div>
-                    <div className="text-[11px] text-muted-foreground line-clamp-2 mt-0.5">
-                      {effect.description}
-                    </div>
+                    <div className="text-[11px] text-muted-foreground line-clamp-2 mt-0.5">{effect.description}</div>
                   </button>
                 );
               })}
@@ -508,11 +506,7 @@ function ImageAnimatorPage() {
             )}
 
             {result && result.extension === "gif" && (
-              <img
-                src={result.url}
-                alt="Animated result"
-                className="max-w-full max-h-full object-contain"
-              />
+              <img src={result.url} alt="Animated result" className="max-w-full max-h-full object-contain" />
             )}
 
             {result && result.extension !== "gif" && (
@@ -581,7 +575,10 @@ function ImageAnimatorPage() {
       <section className="mt-8 rounded-2xl border border-border bg-card/40 p-5 text-sm text-muted-foreground space-y-2">
         <p>
           Create an image first with our{" "}
-          <a href="/tools/ai-image-generator" className="text-primary underline underline-offset-2 hover:text-primary/80">
+          <a
+            href="/tools/ai-image-generator"
+            className="text-primary underline underline-offset-2 hover:text-primary/80"
+          >
             AI Image Generator
           </a>
           , then animate it here for a complete AI-powered creative workflow.
@@ -614,7 +611,7 @@ function ImageAnimatorPage() {
       />
 
       <ToolSeoContent
-        title="Free AI Image Animator — Bring Photos to Life"
+        title="Free Image Animator — Add Zoom and Pan Motion to Photos"
         description="Animate any image for free with cinematic motion effects — Ken Burns, zoom, pan, parallax. Export as MP4 or GIF."
         body={SEO_BODY}
         faqs={SEO_FAQS}
@@ -669,9 +666,9 @@ function SegmentedRow({ label, value, options, onChange }: SegmentedRowProps) {
 // ─── SEO content ──────────────────────────────────────────────────────────
 
 const SEO_BODY: string[] = [
-  "Skycally's Image Animator transforms any still photo into a smooth, cinematic video clip using professional motion effects — completely free, with no account required and no daily limits. Choose from eight effects including the classic Ken Burns slow zoom, directional pans, zoom in and out, and a hypnotic parallax depth effect. Export your animated image as an MP4 video or animated GIF, at resolutions up to 1080p. Everything processes in your browser — your image never leaves your device.",
+  "Skycally's Image Animator transforms any still photo into a smooth, cinematic video clip using camera-style motion effects — completely free, with no account required and no daily limits. Choose from eight effects including the classic Ken Burns slow zoom, directional pans, zoom in and out, and a gentle looping parallax drift. Export your animated image as an MP4 video or animated GIF, at resolutions up to 1080p. Everything processes in your browser — your image never leaves your device. The tool moves a virtual camera across your photo; it does not use generative AI and does not animate the people or objects inside the picture.",
   "The Ken Burns effect — named after the documentary filmmaker who popularised it — is one of the most powerful tools in visual storytelling. A slow, almost imperceptible zoom combined with a gentle pan transforms a flat photograph into something that feels alive and cinematic. This is the same technique used in professional documentaries, memorial slideshows, social media reels, and YouTube videos to add emotional depth to still images. With this tool, you can apply it in seconds and download the result as a ready-to-share video file.",
-  "Eight motion presets cover every creative need. Zoom In draws the viewer's eye to the center of the image with growing intensity. Zoom Out reveals the full scene dramatically. Pan Left, Right, Up, and Down simulate a camera travelling across the frame — ideal for landscapes, architecture, and group photos. The Parallax effect uses a sine-wave oscillation to create a subtle looping depth illusion that works particularly well on portraits and cityscapes. A live CSS preview shows the effect on your image before you commit to the full render.",
+  "Eight motion presets cover the most common camera moves. Zoom In draws the viewer's eye to the center of the image with growing intensity. Zoom Out reveals the full scene dramatically. Pan Left, Right, Up, and Down simulate a camera travelling across the frame — ideal for landscapes, architecture, and group photos. The Parallax effect uses a sine-wave oscillation to create a subtle looping drift that works well for backgrounds and portraits. A live CSS preview shows the effect on your image before you commit to the full render.",
   "Output settings give you full control over the result. Choose between MP4 (smaller file, better for video platforms and messaging apps) and animated GIF (universally compatible with email, web pages, and chat apps). Duration options from 3 to 10 seconds let you match the animation to your platform — short for Instagram Stories, longer for presentations and slideshows. Pair this tool with the AI Image Generator to create an image from scratch and immediately bring it to life, or use the Image Filters tool to enhance your photo before animating.",
 ];
 
@@ -709,7 +706,12 @@ const SEO_FAQS = [
   {
     question: "What is the Parallax effect?",
     answer:
-      "The Parallax effect applies a subtle looping oscillation to the image — a gentle sine-wave motion that shifts the image slightly left-right and up-down in a continuous loop. It creates the impression of 3D depth and works especially well on portraits, landscapes, and architectural photography. It produces a seamlessly looping clip with no visible cut point.",
+      "The Parallax effect applies a subtle looping oscillation to the image — a gentle sine-wave motion that zooms in and out by a few percent and shifts the image slightly left-right and up-down. It does not separate the foreground from the background, so it is not true depth parallax, but the slow movement gives a still photo a sense of life. It is the one effect that ends exactly where it began, so it produces a seamlessly looping clip with no visible cut point.",
+  },
+  {
+    question: "Does this tool use artificial intelligence?",
+    answer:
+      "No. The Image Animator moves a virtual camera across your photo using zoom and pan effects, and it does not generate new motion. It cannot make people or objects inside the picture move. If you need that, you will need a different kind of software.",
   },
   {
     question: "Can I animate AI-generated images?",

@@ -87,9 +87,6 @@ function detectGesture(landmarks: any[], handedness: string): GestureResult {
   // Three fingers — index + middle + ring
   if (index && middle && ring && !pinky) return { name: "Three", emoji: "3️⃣", confidence: 0.88 };
 
-  // Four fingers — all except thumb
-  if (index && middle && ring && pinky && !thumb) return { name: "Four", emoji: "4️⃣", confidence: 0.88 };
-
   // Pinky up 🌸
   if (!index && !middle && !ring && pinky) return { name: "Pinky", emoji: "🌸", confidence: 0.82 };
 
@@ -285,7 +282,9 @@ function HandGestureTool() {
               <p className="text-xs text-muted-foreground mb-1">Gesture</p>
               <p className="text-2xl font-bold">{gesture ? `${gesture.emoji} ${gesture.name}` : "—"}</p>
               {gesture && (
-                <p className="text-xs text-muted-foreground mt-1">{Math.round(gesture.confidence * 100)}% confidence</p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {Math.round(gesture.confidence * 100)}% preset score
+                </p>
               )}
             </div>
             <div className="rounded-xl border border-border bg-card p-4 text-center">
@@ -370,7 +369,6 @@ function HandGestureTool() {
                 { emoji: "🤙", name: "Call Me" },
                 { emoji: "👌", name: "OK" },
                 { emoji: "3️⃣", name: "Three" },
-                { emoji: "4️⃣", name: "Four" },
                 { emoji: "🌸", name: "Pinky" },
               ].map((g) => (
                 <div
@@ -433,11 +431,11 @@ function HandGestureTool() {
       />
 
       <ToolSeoContent
-        title="Hand Gesture Recognition — Real-Time AI Detection, 12 Gestures"
-        description="Detect hand gestures in real time using AI and your webcam. Recognizes 12 gestures including thumbs up, peace, fist, rock on, call me and more. Powered by MediaPipe Hands. Free, no signup, runs in your browser."
+        title="Hand Gesture Recognition — Real-Time Hand Tracking in Your Browser"
+        description="Detect hand gestures in real time with your webcam. Recognizes 11 gestures including thumbs up, peace, fist, rock on and call me. Powered by MediaPipe Hands. Free, no signup, camera video stays in your browser."
         body={[
-          "Skycally's Hand Gesture Recognition tool uses Google's MediaPipe Hands model — a state-of-the-art ML pipeline that detects and tracks 21 hand landmarks in real time directly in your browser. The model runs at up to 30 frames per second on modern devices, tracking the precise 3D position of each finger joint and knuckle with sub-centimeter accuracy. No video is ever uploaded — all processing happens locally using WebGL acceleration.",
-          "The tool recognizes 12 distinct hand gestures: Open Hand, Fist, Thumbs Up, Thumbs Down, Pointing, Peace/Victory, Rock On, Call Me, OK, Three fingers, Four fingers, and Pinky. Each detected gesture is highlighted in the reference grid below the camera feed, with a confidence score showing how certain the model is. The gesture history panel tracks the last 8 unique gestures in sequence.",
+          "Skycally's Hand Gesture Recognition tool uses MediaPipe Hands, an open-source hand-tracking system from Google that finds 21 landmark points on each hand — the wrist, the knuckles, and the joints and tips of the fingers — in real time, inside your browser. Your camera video is processed locally and is not uploaded. The tool's code and model files are downloaded from a public code library when the page opens.",
+          "The tool recognizes 11 hand gestures: Open Hand, Fist, Thumbs Up, Thumbs Down, Pointing, Peace/Victory, Rock On, Call Me, OK, Three fingers, and Pinky. MediaPipe supplies the hand landmarks, and the tool then names the gesture with simple rules based on which fingers are raised, the same rule-based approach Google describes for turning hand landmarks into gestures. Each detected gesture is highlighted in the reference grid below the camera feed, together with a preset score that belongs to the matching rule. The gesture history panel tracks the last 8 unique gestures in sequence.",
           "Up to 2 hands can be tracked simultaneously, each shown with a different color skeleton overlay. The 21 landmark points and hand connections are drawn in real time over the camera feed. A mirror mode lets you see your hand as you would in a mirror (which feels more natural for most users), while normal mode shows the unflipped camera view. The Screenshot button captures the current canvas with all overlays for sharing or documentation.",
           "Hand gesture recognition technology has applications across many fields: sign language recognition and accessibility tools, contactless user interfaces for kiosks and medical environments, gaming controls and AR/VR interaction, fitness and physical therapy tracking, and creative tools like gesture-controlled music or art. This tool provides a real-time demonstration of what the underlying technology can do.",
         ]}
@@ -445,7 +443,7 @@ function HandGestureTool() {
           {
             question: "What gestures can be recognized?",
             answer:
-              "12 gestures: Open Hand (✋), Fist (✊), Thumbs Up (👍), Thumbs Down (👎), Pointing (☝️), Peace (✌️), Rock On (🤘), Call Me (🤙), OK (👌), Three (3️⃣), Four (4️⃣), and Pinky (🌸). The detected gesture is highlighted in the reference grid in real time.",
+              "11 gestures: Open Hand (✋), Fist (✊), Thumbs Up (👍), Thumbs Down (👎), Pointing (☝️), Peace (✌️), Rock On (🤘), Call Me (🤙), OK (👌), Three (3️⃣), and Pinky (🌸). The detected gesture is highlighted in the reference grid in real time. If a hand is found but no rule fits, the tool shows Hand Detected.",
           },
           {
             question: "How many hands can be tracked at once?",
@@ -453,14 +451,14 @@ function HandGestureTool() {
               "Up to 2 hands simultaneously. Each hand is shown with a different color skeleton (purple for the first, green for the second). Gesture detection is applied to the primary (first detected) hand.",
           },
           {
-            question: "What does the confidence score mean?",
+            question: "What does the percentage next to the gesture mean?",
             answer:
-              "The confidence score (shown as a percentage) indicates how certain the gesture classifier is about the detected gesture. A score above 90% means the gesture is clearly detected. Lower scores may indicate ambiguous hand positions, poor lighting, or partial hand visibility.",
+              "It is a preset score attached to each gesture rule. It is not a measurement of how certain the model is about your particular hand, so treat it as a label rather than a probability. The only live threshold is inside MediaPipe: the tool reports a hand only when MediaPipe is at least 75% confident that a hand is present.",
           },
           {
             question: "Why is gesture detection sometimes inaccurate?",
             answer:
-              "Accuracy depends on: (1) lighting — bright, even light works best, avoid backlighting; (2) background contrast — a plain background behind your hand improves detection; (3) distance — keep your hand 30–70 cm from the camera; (4) angle — face your palm toward the camera for best results.",
+              "Accuracy depends on: (1) lighting — bright, even light works best, avoid backlighting; (2) background — a plain background behind your hand helps; (3) framing — keep your whole hand in view, at about an arm's length or closer; (4) angle — keep your fingers pointing up and face your palm toward the camera, because the rules compare finger heights in the picture.",
           },
           {
             question: "What is the mirror mode?",
@@ -470,7 +468,7 @@ function HandGestureTool() {
           {
             question: "Is my camera footage sent to any server?",
             answer:
-              "No. MediaPipe Hands runs entirely in your browser using WebAssembly and WebGL. Your camera feed is processed locally and never transmitted to any server. The tool works offline after the initial model download.",
+              "No. MediaPipe Hands runs in your browser, and your camera feed is processed locally. It is not sent to Skycally's servers. The tool does need an internet connection to start, because its code and model files are downloaded from a public code library when the page loads.",
           },
           {
             question: "What does FPS mean and why does it matter?",
@@ -480,7 +478,7 @@ function HandGestureTool() {
           {
             question: "What is MediaPipe Hands?",
             answer:
-              "MediaPipe Hands is an open-source hand tracking solution developed by Google. It uses a two-stage ML pipeline: a palm detector that locates hands in the frame, followed by a hand landmark model that tracks 21 keypoints per hand in 3D. It is the same technology used in Google Meet's background effects and various AR applications.",
+              "MediaPipe Hands is an open-source hand tracking solution developed by Google. It uses a two-stage ML pipeline: a palm detector that locates hands in the frame, followed by a hand landmark model that tracks 21 keypoints per hand in 3D. It is open source and designed to run in real time on ordinary devices.",
           },
         ]}
       />

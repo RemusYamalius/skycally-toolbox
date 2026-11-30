@@ -176,7 +176,7 @@ function Base64Tool() {
           {
             question: "What happens if I enter invalid Base64?",
             answer:
-              "The tool displays a clear error message. Common causes of invalid Base64 include incorrect padding (Base64 strings must have a length divisible by 4, padded with = characters), invalid characters (only A–Z, a–z, 0–9, +, /, and = are valid), or corrupted data.",
+              "The tool shows 'Invalid Base64 string'. Common causes are characters outside A–Z, a–z, 0–9, +, / and = (for example the URL-safe variant, which uses - and _ instead of + and /), a length that cannot be valid Base64, or a string that is valid Base64 but does not decode to UTF-8 text, such as an image or another binary file. Missing = padding is usually accepted.",
           },
           {
             question: "Is my data sent to a server?",

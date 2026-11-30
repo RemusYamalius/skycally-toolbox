@@ -20,6 +20,10 @@ import {
   Shuffle,
   Flame,
   Maximize2,
+  FileText,
+  Hand,
+  Boxes,
+  Pencil,
 } from "lucide-react";
 import type { BlogAccent } from "@/components/blog-hero";
 
@@ -313,6 +317,62 @@ export const blogPosts: BlogPost[] = [
     ctaToolSlug: "image-upscaler",
     heroIcon: Maximize2,
     heroAccent: "cyan",
+  },
+  {
+    slug: "free-online-word-processor-guide",
+    path: "/blog/free-online-word-processor-guide",
+    title: "Free Online Word Processor: Write and Export Without Word",
+    description:
+      "How to use a free online word processor: formatting, templates, Arabic and RTL, exporting to Word and PDF, and how automatic saving really works.",
+    category: "Guides",
+    date: "2026-11-30",
+    dateLabel: "November 30, 2026",
+    author: "Skycally Team",
+    ctaToolSlug: "word-processor",
+    heroIcon: FileText,
+    heroAccent: "cyan",
+  },
+  {
+    slug: "how-hand-gesture-recognition-works-in-your-browser",
+    path: "/blog/how-hand-gesture-recognition-works-in-your-browser",
+    title: "How Hand Gesture Recognition Works in Your Browser",
+    description:
+      "How hand gesture recognition works in a browser: the 21-point hand skeleton, the rules that name gestures, what the numbers mean, and what stays on your device.",
+    category: "Guides",
+    date: "2026-11-30",
+    dateLabel: "November 30, 2026",
+    author: "Skycally Team",
+    ctaToolSlug: "hand-gesture",
+    heroIcon: Hand,
+    heroAccent: "pink",
+  },
+  {
+    slug: "how-object-detection-works-labels-scores-and-limits",
+    path: "/blog/how-object-detection-works-labels-scores-and-limits",
+    title: "How Object Detection Works: Labels, Scores and Limits",
+    description:
+      "How object detection works: bounding boxes, confidence scores, the 80 things COCO-SSD can recognise, where it goes wrong, and what it should not be used for.",
+    category: "Guides",
+    date: "2026-11-30",
+    dateLabel: "November 30, 2026",
+    author: "Skycally Team",
+    ctaToolSlug: "object-detection",
+    heroIcon: Boxes,
+    heroAccent: "amber",
+  },
+  {
+    slug: "photo-to-sketch-how-the-effect-works",
+    path: "/blog/photo-to-sketch-how-the-effect-works",
+    title: "Photo to Sketch: How the Effect Works and What Looks Best",
+    description:
+      "How the photo-to-sketch effect works: pencil, charcoal and edge styles, which photos give the best results, and how to prepare an image.",
+    category: "Guides",
+    date: "2026-11-30",
+    dateLabel: "November 30, 2026",
+    author: "Skycally Team",
+    ctaToolSlug: "image-to-sketch",
+    heroIcon: Pencil,
+    heroAccent: "violet",
   },
 ];
 

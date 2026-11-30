@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://skycally.com/tools/image-animator</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -147,7 +147,7 @@
   </url>
   <url>
     <loc>https://skycally.com/tools/image-upscaler</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -183,7 +183,7 @@
   </url>
   <url>
     <loc>https://skycally.com/tools/image-to-sketch</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -681,7 +681,7 @@
   </url>
   <url>
     <loc>https://skycally.com/tools/hand-gesture</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -885,7 +885,7 @@
   </url>
   <url>
     <loc>https://skycally.com/tools/truth-or-dare</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1113,6 +1113,30 @@
   </url>
   <url>
   <loc>https://skycally.com/blog/image-upscaling-explained-what-it-can-and-cant-fix</loc>
+  <lastmod>2026-11-30</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.6</priority>
+  </url>
+  <url>
+  <loc>https://skycally.com/blog/free-online-word-processor-guide</loc>
+  <lastmod>2026-11-30</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.6</priority>
+  </url>
+  <url>
+  <loc>https://skycally.com/blog/how-hand-gesture-recognition-works-in-your-browser</loc>
+  <lastmod>2026-11-30</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.6</priority>
+  </url>
+  <url>
+  <loc>https://skycally.com/blog/how-object-detection-works-labels-scores-and-limits</loc>
+  <lastmod>2026-11-30</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.6</priority>
+  </url>
+  <url>
+  <loc>https://skycally.com/blog/photo-to-sketch-how-the-effect-works</loc>
   <lastmod>2026-11-30</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>

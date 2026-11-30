@@ -24,12 +24,14 @@ import { Route as BlogElementMixerGuideMixElementsReadFormulasRouteImport } from
 import { Route as BlogFreeOnlineWordProcessorGuideRouteImport } from './routes/blog.free-online-word-processor-guide'
 import { Route as BlogHowCompoundInterestActuallyWorksRouteImport } from './routes/blog.how-compound-interest-actually-works'
 import { Route as BlogHowHandGestureRecognitionWorksInYourBrowserRouteImport } from './routes/blog.how-hand-gesture-recognition-works-in-your-browser'
+import { Route as BlogHowObjectDetectionWorksLabelsScoresAndLimitsRouteImport } from './routes/blog.how-object-detection-works-labels-scores-and-limits'
 import { Route as BlogHowToAnimateAPhotoOnlineFreeRouteImport } from './routes/blog.how-to-animate-a-photo-online-free'
 import { Route as BlogHowToPlayMafiaRolesAndSetupRouteImport } from './routes/blog.how-to-play-mafia-roles-and-setup'
 import { Route as BlogHowToPlayTruthOrDareRulesAndIdeasRouteImport } from './routes/blog.how-to-play-truth-or-dare-rules-and-ideas'
 import { Route as BlogHowToTestInternetSpeedOnlineFreeRouteImport } from './routes/blog.how-to-test-internet-speed-online-free'
 import { Route as BlogHowWeTestEverySkycallyToolRouteImport } from './routes/blog.how-we-test-every-skycally-tool'
 import { Route as BlogImageUpscalingExplainedWhatItCanAndCantFixRouteImport } from './routes/blog.image-upscaling-explained-what-it-can-and-cant-fix'
+import { Route as BlogPhotoToSketchHowTheEffectWorksRouteImport } from './routes/blog.photo-to-sketch-how-the-effect-works'
 import { Route as BlogPngVsJpegVsWebpRouteImport } from './routes/blog.png-vs-jpeg-vs-webp'
 import { Route as BlogPsychologyBehindTruthOrDareRouteImport } from './routes/blog.psychology-behind-truth-or-dare'
 import { Route as BlogPsychologyOfJigsawPuzzlesRouteImport } from './routes/blog.psychology-of-jigsaw-puzzles'
@@ -289,6 +291,12 @@ const BlogHowHandGestureRecognitionWorksInYourBrowserRoute =
     path: '/blog/how-hand-gesture-recognition-works-in-your-browser',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogHowObjectDetectionWorksLabelsScoresAndLimitsRoute =
+  BlogHowObjectDetectionWorksLabelsScoresAndLimitsRouteImport.update({
+    id: '/blog/how-object-detection-works-labels-scores-and-limits',
+    path: '/blog/how-object-detection-works-labels-scores-and-limits',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogHowToAnimateAPhotoOnlineFreeRoute =
   BlogHowToAnimateAPhotoOnlineFreeRouteImport.update({
     id: '/blog/how-to-animate-a-photo-online-free',
@@ -323,6 +331,12 @@ const BlogImageUpscalingExplainedWhatItCanAndCantFixRoute =
   BlogImageUpscalingExplainedWhatItCanAndCantFixRouteImport.update({
     id: '/blog/image-upscaling-explained-what-it-can-and-cant-fix',
     path: '/blog/image-upscaling-explained-what-it-can-and-cant-fix',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogPhotoToSketchHowTheEffectWorksRoute =
+  BlogPhotoToSketchHowTheEffectWorksRouteImport.update({
+    id: '/blog/photo-to-sketch-how-the-effect-works',
+    path: '/blog/photo-to-sketch-how-the-effect-works',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogPngVsJpegVsWebpRoute = BlogPngVsJpegVsWebpRouteImport.update({
@@ -1235,12 +1249,14 @@ export interface FileRoutesByFullPath {
   '/blog/free-online-word-processor-guide': typeof BlogFreeOnlineWordProcessorGuideRoute
   '/blog/how-compound-interest-actually-works': typeof BlogHowCompoundInterestActuallyWorksRoute
   '/blog/how-hand-gesture-recognition-works-in-your-browser': typeof BlogHowHandGestureRecognitionWorksInYourBrowserRoute
+  '/blog/how-object-detection-works-labels-scores-and-limits': typeof BlogHowObjectDetectionWorksLabelsScoresAndLimitsRoute
   '/blog/how-to-animate-a-photo-online-free': typeof BlogHowToAnimateAPhotoOnlineFreeRoute
   '/blog/how-to-play-mafia-roles-and-setup': typeof BlogHowToPlayMafiaRolesAndSetupRoute
   '/blog/how-to-play-truth-or-dare-rules-and-ideas': typeof BlogHowToPlayTruthOrDareRulesAndIdeasRoute
   '/blog/how-to-test-internet-speed-online-free': typeof BlogHowToTestInternetSpeedOnlineFreeRoute
   '/blog/how-we-test-every-skycally-tool': typeof BlogHowWeTestEverySkycallyToolRoute
   '/blog/image-upscaling-explained-what-it-can-and-cant-fix': typeof BlogImageUpscalingExplainedWhatItCanAndCantFixRoute
+  '/blog/photo-to-sketch-how-the-effect-works': typeof BlogPhotoToSketchHowTheEffectWorksRoute
   '/blog/png-vs-jpeg-vs-webp': typeof BlogPngVsJpegVsWebpRoute
   '/blog/psychology-behind-truth-or-dare': typeof BlogPsychologyBehindTruthOrDareRoute
   '/blog/psychology-of-jigsaw-puzzles': typeof BlogPsychologyOfJigsawPuzzlesRoute
@@ -1432,12 +1448,14 @@ export interface FileRoutesByTo {
   '/blog/free-online-word-processor-guide': typeof BlogFreeOnlineWordProcessorGuideRoute
   '/blog/how-compound-interest-actually-works': typeof BlogHowCompoundInterestActuallyWorksRoute
   '/blog/how-hand-gesture-recognition-works-in-your-browser': typeof BlogHowHandGestureRecognitionWorksInYourBrowserRoute
+  '/blog/how-object-detection-works-labels-scores-and-limits': typeof BlogHowObjectDetectionWorksLabelsScoresAndLimitsRoute
   '/blog/how-to-animate-a-photo-online-free': typeof BlogHowToAnimateAPhotoOnlineFreeRoute
   '/blog/how-to-play-mafia-roles-and-setup': typeof BlogHowToPlayMafiaRolesAndSetupRoute
   '/blog/how-to-play-truth-or-dare-rules-and-ideas': typeof BlogHowToPlayTruthOrDareRulesAndIdeasRoute
   '/blog/how-to-test-internet-speed-online-free': typeof BlogHowToTestInternetSpeedOnlineFreeRoute
   '/blog/how-we-test-every-skycally-tool': typeof BlogHowWeTestEverySkycallyToolRoute
   '/blog/image-upscaling-explained-what-it-can-and-cant-fix': typeof BlogImageUpscalingExplainedWhatItCanAndCantFixRoute
+  '/blog/photo-to-sketch-how-the-effect-works': typeof BlogPhotoToSketchHowTheEffectWorksRoute
   '/blog/png-vs-jpeg-vs-webp': typeof BlogPngVsJpegVsWebpRoute
   '/blog/psychology-behind-truth-or-dare': typeof BlogPsychologyBehindTruthOrDareRoute
   '/blog/psychology-of-jigsaw-puzzles': typeof BlogPsychologyOfJigsawPuzzlesRoute
@@ -1630,12 +1648,14 @@ export interface FileRoutesById {
   '/blog/free-online-word-processor-guide': typeof BlogFreeOnlineWordProcessorGuideRoute
   '/blog/how-compound-interest-actually-works': typeof BlogHowCompoundInterestActuallyWorksRoute
   '/blog/how-hand-gesture-recognition-works-in-your-browser': typeof BlogHowHandGestureRecognitionWorksInYourBrowserRoute
+  '/blog/how-object-detection-works-labels-scores-and-limits': typeof BlogHowObjectDetectionWorksLabelsScoresAndLimitsRoute
   '/blog/how-to-animate-a-photo-online-free': typeof BlogHowToAnimateAPhotoOnlineFreeRoute
   '/blog/how-to-play-mafia-roles-and-setup': typeof BlogHowToPlayMafiaRolesAndSetupRoute
   '/blog/how-to-play-truth-or-dare-rules-and-ideas': typeof BlogHowToPlayTruthOrDareRulesAndIdeasRoute
   '/blog/how-to-test-internet-speed-online-free': typeof BlogHowToTestInternetSpeedOnlineFreeRoute
   '/blog/how-we-test-every-skycally-tool': typeof BlogHowWeTestEverySkycallyToolRoute
   '/blog/image-upscaling-explained-what-it-can-and-cant-fix': typeof BlogImageUpscalingExplainedWhatItCanAndCantFixRoute
+  '/blog/photo-to-sketch-how-the-effect-works': typeof BlogPhotoToSketchHowTheEffectWorksRoute
   '/blog/png-vs-jpeg-vs-webp': typeof BlogPngVsJpegVsWebpRoute
   '/blog/psychology-behind-truth-or-dare': typeof BlogPsychologyBehindTruthOrDareRoute
   '/blog/psychology-of-jigsaw-puzzles': typeof BlogPsychologyOfJigsawPuzzlesRoute
@@ -1829,12 +1849,14 @@ export interface FileRouteTypes {
     | '/blog/free-online-word-processor-guide'
     | '/blog/how-compound-interest-actually-works'
     | '/blog/how-hand-gesture-recognition-works-in-your-browser'
+    | '/blog/how-object-detection-works-labels-scores-and-limits'
     | '/blog/how-to-animate-a-photo-online-free'
     | '/blog/how-to-play-mafia-roles-and-setup'
     | '/blog/how-to-play-truth-or-dare-rules-and-ideas'
     | '/blog/how-to-test-internet-speed-online-free'
     | '/blog/how-we-test-every-skycally-tool'
     | '/blog/image-upscaling-explained-what-it-can-and-cant-fix'
+    | '/blog/photo-to-sketch-how-the-effect-works'
     | '/blog/png-vs-jpeg-vs-webp'
     | '/blog/psychology-behind-truth-or-dare'
     | '/blog/psychology-of-jigsaw-puzzles'
@@ -2026,12 +2048,14 @@ export interface FileRouteTypes {
     | '/blog/free-online-word-processor-guide'
     | '/blog/how-compound-interest-actually-works'
     | '/blog/how-hand-gesture-recognition-works-in-your-browser'
+    | '/blog/how-object-detection-works-labels-scores-and-limits'
     | '/blog/how-to-animate-a-photo-online-free'
     | '/blog/how-to-play-mafia-roles-and-setup'
     | '/blog/how-to-play-truth-or-dare-rules-and-ideas'
     | '/blog/how-to-test-internet-speed-online-free'
     | '/blog/how-we-test-every-skycally-tool'
     | '/blog/image-upscaling-explained-what-it-can-and-cant-fix'
+    | '/blog/photo-to-sketch-how-the-effect-works'
     | '/blog/png-vs-jpeg-vs-webp'
     | '/blog/psychology-behind-truth-or-dare'
     | '/blog/psychology-of-jigsaw-puzzles'
@@ -2223,12 +2247,14 @@ export interface FileRouteTypes {
     | '/blog/free-online-word-processor-guide'
     | '/blog/how-compound-interest-actually-works'
     | '/blog/how-hand-gesture-recognition-works-in-your-browser'
+    | '/blog/how-object-detection-works-labels-scores-and-limits'
     | '/blog/how-to-animate-a-photo-online-free'
     | '/blog/how-to-play-mafia-roles-and-setup'
     | '/blog/how-to-play-truth-or-dare-rules-and-ideas'
     | '/blog/how-to-test-internet-speed-online-free'
     | '/blog/how-we-test-every-skycally-tool'
     | '/blog/image-upscaling-explained-what-it-can-and-cant-fix'
+    | '/blog/photo-to-sketch-how-the-effect-works'
     | '/blog/png-vs-jpeg-vs-webp'
     | '/blog/psychology-behind-truth-or-dare'
     | '/blog/psychology-of-jigsaw-puzzles'
@@ -2421,12 +2447,14 @@ export interface RootRouteChildren {
   BlogFreeOnlineWordProcessorGuideRoute: typeof BlogFreeOnlineWordProcessorGuideRoute
   BlogHowCompoundInterestActuallyWorksRoute: typeof BlogHowCompoundInterestActuallyWorksRoute
   BlogHowHandGestureRecognitionWorksInYourBrowserRoute: typeof BlogHowHandGestureRecognitionWorksInYourBrowserRoute
+  BlogHowObjectDetectionWorksLabelsScoresAndLimitsRoute: typeof BlogHowObjectDetectionWorksLabelsScoresAndLimitsRoute
   BlogHowToAnimateAPhotoOnlineFreeRoute: typeof BlogHowToAnimateAPhotoOnlineFreeRoute
   BlogHowToPlayMafiaRolesAndSetupRoute: typeof BlogHowToPlayMafiaRolesAndSetupRoute
   BlogHowToPlayTruthOrDareRulesAndIdeasRoute: typeof BlogHowToPlayTruthOrDareRulesAndIdeasRoute
   BlogHowToTestInternetSpeedOnlineFreeRoute: typeof BlogHowToTestInternetSpeedOnlineFreeRoute
   BlogHowWeTestEverySkycallyToolRoute: typeof BlogHowWeTestEverySkycallyToolRoute
   BlogImageUpscalingExplainedWhatItCanAndCantFixRoute: typeof BlogImageUpscalingExplainedWhatItCanAndCantFixRoute
+  BlogPhotoToSketchHowTheEffectWorksRoute: typeof BlogPhotoToSketchHowTheEffectWorksRoute
   BlogPngVsJpegVsWebpRoute: typeof BlogPngVsJpegVsWebpRoute
   BlogPsychologyBehindTruthOrDareRoute: typeof BlogPsychologyBehindTruthOrDareRoute
   BlogPsychologyOfJigsawPuzzlesRoute: typeof BlogPsychologyOfJigsawPuzzlesRoute
@@ -2711,6 +2739,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogHowHandGestureRecognitionWorksInYourBrowserRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/how-object-detection-works-labels-scores-and-limits': {
+      id: '/blog/how-object-detection-works-labels-scores-and-limits'
+      path: '/blog/how-object-detection-works-labels-scores-and-limits'
+      fullPath: '/blog/how-object-detection-works-labels-scores-and-limits'
+      preLoaderRoute: typeof BlogHowObjectDetectionWorksLabelsScoresAndLimitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/how-to-animate-a-photo-online-free': {
       id: '/blog/how-to-animate-a-photo-online-free'
       path: '/blog/how-to-animate-a-photo-online-free'
@@ -2751,6 +2786,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/image-upscaling-explained-what-it-can-and-cant-fix'
       fullPath: '/blog/image-upscaling-explained-what-it-can-and-cant-fix'
       preLoaderRoute: typeof BlogImageUpscalingExplainedWhatItCanAndCantFixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/photo-to-sketch-how-the-effect-works': {
+      id: '/blog/photo-to-sketch-how-the-effect-works'
+      path: '/blog/photo-to-sketch-how-the-effect-works'
+      fullPath: '/blog/photo-to-sketch-how-the-effect-works'
+      preLoaderRoute: typeof BlogPhotoToSketchHowTheEffectWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/png-vs-jpeg-vs-webp': {
@@ -3995,6 +4037,8 @@ const rootRouteChildren: RootRouteChildren = {
     BlogHowCompoundInterestActuallyWorksRoute,
   BlogHowHandGestureRecognitionWorksInYourBrowserRoute:
     BlogHowHandGestureRecognitionWorksInYourBrowserRoute,
+  BlogHowObjectDetectionWorksLabelsScoresAndLimitsRoute:
+    BlogHowObjectDetectionWorksLabelsScoresAndLimitsRoute,
   BlogHowToAnimateAPhotoOnlineFreeRoute: BlogHowToAnimateAPhotoOnlineFreeRoute,
   BlogHowToPlayMafiaRolesAndSetupRoute: BlogHowToPlayMafiaRolesAndSetupRoute,
   BlogHowToPlayTruthOrDareRulesAndIdeasRoute:
@@ -4004,6 +4048,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogHowWeTestEverySkycallyToolRoute: BlogHowWeTestEverySkycallyToolRoute,
   BlogImageUpscalingExplainedWhatItCanAndCantFixRoute:
     BlogImageUpscalingExplainedWhatItCanAndCantFixRoute,
+  BlogPhotoToSketchHowTheEffectWorksRoute:
+    BlogPhotoToSketchHowTheEffectWorksRoute,
   BlogPngVsJpegVsWebpRoute: BlogPngVsJpegVsWebpRoute,
   BlogPsychologyBehindTruthOrDareRoute: BlogPsychologyBehindTruthOrDareRoute,
   BlogPsychologyOfJigsawPuzzlesRoute: BlogPsychologyOfJigsawPuzzlesRoute,

@@ -22,6 +22,7 @@ import { Route as BlogBestFreeOnlineToolsForDevelopers2025RouteImport } from './
 import { Route as BlogCompressPdfOnlineFreeRouteImport } from './routes/blog.compress-pdf-online-free'
 import { Route as BlogElementMixerGuideMixElementsReadFormulasRouteImport } from './routes/blog.element-mixer-guide-mix-elements-read-formulas'
 import { Route as BlogHowCompoundInterestActuallyWorksRouteImport } from './routes/blog.how-compound-interest-actually-works'
+import { Route as BlogHowToAnimateAPhotoOnlineFreeRouteImport } from './routes/blog.how-to-animate-a-photo-online-free'
 import { Route as BlogHowToTestInternetSpeedOnlineFreeRouteImport } from './routes/blog.how-to-test-internet-speed-online-free'
 import { Route as BlogHowWeTestEverySkycallyToolRouteImport } from './routes/blog.how-we-test-every-skycally-tool'
 import { Route as BlogPngVsJpegVsWebpRouteImport } from './routes/blog.png-vs-jpeg-vs-webp'
@@ -269,6 +270,12 @@ const BlogHowCompoundInterestActuallyWorksRoute =
   BlogHowCompoundInterestActuallyWorksRouteImport.update({
     id: '/blog/how-compound-interest-actually-works',
     path: '/blog/how-compound-interest-actually-works',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogHowToAnimateAPhotoOnlineFreeRoute =
+  BlogHowToAnimateAPhotoOnlineFreeRouteImport.update({
+    id: '/blog/how-to-animate-a-photo-online-free',
+    path: '/blog/how-to-animate-a-photo-online-free',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogHowToTestInternetSpeedOnlineFreeRoute =
@@ -1191,6 +1198,7 @@ export interface FileRoutesByFullPath {
   '/blog/compress-pdf-online-free': typeof BlogCompressPdfOnlineFreeRoute
   '/blog/element-mixer-guide-mix-elements-read-formulas': typeof BlogElementMixerGuideMixElementsReadFormulasRoute
   '/blog/how-compound-interest-actually-works': typeof BlogHowCompoundInterestActuallyWorksRoute
+  '/blog/how-to-animate-a-photo-online-free': typeof BlogHowToAnimateAPhotoOnlineFreeRoute
   '/blog/how-to-test-internet-speed-online-free': typeof BlogHowToTestInternetSpeedOnlineFreeRoute
   '/blog/how-we-test-every-skycally-tool': typeof BlogHowWeTestEverySkycallyToolRoute
   '/blog/png-vs-jpeg-vs-webp': typeof BlogPngVsJpegVsWebpRoute
@@ -1382,6 +1390,7 @@ export interface FileRoutesByTo {
   '/blog/compress-pdf-online-free': typeof BlogCompressPdfOnlineFreeRoute
   '/blog/element-mixer-guide-mix-elements-read-formulas': typeof BlogElementMixerGuideMixElementsReadFormulasRoute
   '/blog/how-compound-interest-actually-works': typeof BlogHowCompoundInterestActuallyWorksRoute
+  '/blog/how-to-animate-a-photo-online-free': typeof BlogHowToAnimateAPhotoOnlineFreeRoute
   '/blog/how-to-test-internet-speed-online-free': typeof BlogHowToTestInternetSpeedOnlineFreeRoute
   '/blog/how-we-test-every-skycally-tool': typeof BlogHowWeTestEverySkycallyToolRoute
   '/blog/png-vs-jpeg-vs-webp': typeof BlogPngVsJpegVsWebpRoute
@@ -1574,6 +1583,7 @@ export interface FileRoutesById {
   '/blog/compress-pdf-online-free': typeof BlogCompressPdfOnlineFreeRoute
   '/blog/element-mixer-guide-mix-elements-read-formulas': typeof BlogElementMixerGuideMixElementsReadFormulasRoute
   '/blog/how-compound-interest-actually-works': typeof BlogHowCompoundInterestActuallyWorksRoute
+  '/blog/how-to-animate-a-photo-online-free': typeof BlogHowToAnimateAPhotoOnlineFreeRoute
   '/blog/how-to-test-internet-speed-online-free': typeof BlogHowToTestInternetSpeedOnlineFreeRoute
   '/blog/how-we-test-every-skycally-tool': typeof BlogHowWeTestEverySkycallyToolRoute
   '/blog/png-vs-jpeg-vs-webp': typeof BlogPngVsJpegVsWebpRoute
@@ -1767,6 +1777,7 @@ export interface FileRouteTypes {
     | '/blog/compress-pdf-online-free'
     | '/blog/element-mixer-guide-mix-elements-read-formulas'
     | '/blog/how-compound-interest-actually-works'
+    | '/blog/how-to-animate-a-photo-online-free'
     | '/blog/how-to-test-internet-speed-online-free'
     | '/blog/how-we-test-every-skycally-tool'
     | '/blog/png-vs-jpeg-vs-webp'
@@ -1958,6 +1969,7 @@ export interface FileRouteTypes {
     | '/blog/compress-pdf-online-free'
     | '/blog/element-mixer-guide-mix-elements-read-formulas'
     | '/blog/how-compound-interest-actually-works'
+    | '/blog/how-to-animate-a-photo-online-free'
     | '/blog/how-to-test-internet-speed-online-free'
     | '/blog/how-we-test-every-skycally-tool'
     | '/blog/png-vs-jpeg-vs-webp'
@@ -2149,6 +2161,7 @@ export interface FileRouteTypes {
     | '/blog/compress-pdf-online-free'
     | '/blog/element-mixer-guide-mix-elements-read-formulas'
     | '/blog/how-compound-interest-actually-works'
+    | '/blog/how-to-animate-a-photo-online-free'
     | '/blog/how-to-test-internet-speed-online-free'
     | '/blog/how-we-test-every-skycally-tool'
     | '/blog/png-vs-jpeg-vs-webp'
@@ -2341,6 +2354,7 @@ export interface RootRouteChildren {
   BlogCompressPdfOnlineFreeRoute: typeof BlogCompressPdfOnlineFreeRoute
   BlogElementMixerGuideMixElementsReadFormulasRoute: typeof BlogElementMixerGuideMixElementsReadFormulasRoute
   BlogHowCompoundInterestActuallyWorksRoute: typeof BlogHowCompoundInterestActuallyWorksRoute
+  BlogHowToAnimateAPhotoOnlineFreeRoute: typeof BlogHowToAnimateAPhotoOnlineFreeRoute
   BlogHowToTestInternetSpeedOnlineFreeRoute: typeof BlogHowToTestInternetSpeedOnlineFreeRoute
   BlogHowWeTestEverySkycallyToolRoute: typeof BlogHowWeTestEverySkycallyToolRoute
   BlogPngVsJpegVsWebpRoute: typeof BlogPngVsJpegVsWebpRoute
@@ -2611,6 +2625,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/how-compound-interest-actually-works'
       fullPath: '/blog/how-compound-interest-actually-works'
       preLoaderRoute: typeof BlogHowCompoundInterestActuallyWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/how-to-animate-a-photo-online-free': {
+      id: '/blog/how-to-animate-a-photo-online-free'
+      path: '/blog/how-to-animate-a-photo-online-free'
+      fullPath: '/blog/how-to-animate-a-photo-online-free'
+      preLoaderRoute: typeof BlogHowToAnimateAPhotoOnlineFreeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/how-to-test-internet-speed-online-free': {
@@ -3866,6 +3887,7 @@ const rootRouteChildren: RootRouteChildren = {
     BlogElementMixerGuideMixElementsReadFormulasRoute,
   BlogHowCompoundInterestActuallyWorksRoute:
     BlogHowCompoundInterestActuallyWorksRoute,
+  BlogHowToAnimateAPhotoOnlineFreeRoute: BlogHowToAnimateAPhotoOnlineFreeRoute,
   BlogHowToTestInternetSpeedOnlineFreeRoute:
     BlogHowToTestInternetSpeedOnlineFreeRoute,
   BlogHowWeTestEverySkycallyToolRoute: BlogHowWeTestEverySkycallyToolRoute,

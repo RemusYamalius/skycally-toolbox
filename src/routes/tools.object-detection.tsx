@@ -280,9 +280,9 @@ function ObjectDetectionTool() {
         }
         body={[
           "Upload an image or enable your camera for real-time object detection. The AI draws bounding boxes around detected objects and labels them with confidence percentages. Detected objects are also listed in a sidebar for easy reference — no signup required to use any of it.",
-          "The COCO-SSD model can recognize 80 common object categories including people, vehicles, animals, furniture, food and everyday items. COCO-SSD stands for Common Objects in Context — Single Shot Detector, a widely used real-time object detection architecture trained on Microsoft's COCO dataset of over 200,000 labeled images. The model runs entirely in your browser using TensorFlow.js — no images or video frames are sent to any server.",
+          "The COCO-SSD model can recognize 80 common object categories including people, vehicles, animals, furniture, food and everyday items. COCO-SSD stands for Common Objects in Context — Single Shot Detector, a widely used real-time object detection architecture trained on Microsoft's COCO dataset of around 328,000 images and 2.5 million labeled objects. The model runs entirely in your browser using TensorFlow.js — no images or video frames are sent to any server.",
           "Object detection differs from simple image classification: instead of just labeling what's in a photo, it locates exactly where each object is with a bounding box, and can detect multiple different objects in the same frame simultaneously. This makes it useful for counting items, building accessibility tools that describe a scene out loud, prototyping computer-vision ideas, or simply exploring what modern AI can recognize in a photo you already have.",
-          "Because everything runs client-side via TensorFlow.js and WebAssembly, this tool works entirely offline once the ~25MB model has loaded, and nothing you upload or capture via your camera is ever transmitted anywhere. That makes it suitable for testing with personal or sensitive photos where a cloud-based detection API would be a privacy concern.",
+          "Because the detection runs client-side with TensorFlow.js, nothing you upload or capture with your camera is sent to our servers. The tool's code and the model are downloaded from a public code library when the page opens, so you need an internet connection to start it. That makes it suitable for testing with personal photos where a cloud-based detection API would be a privacy concern.",
         ]}
         faqs={[
           {
@@ -293,7 +293,7 @@ function ObjectDetectionTool() {
           {
             question: "How accurate is the detection?",
             answer:
-              "Accuracy varies by object and image quality. Well-lit, clear images of common objects typically achieve 70-95% confidence. The model works best with objects clearly visible and not overlapping.",
+              "Accuracy varies by object and image quality. The tool uses the small, fast default version of COCO-SSD, which trades some accuracy for speed. It shows only detections with a score of at least 50%, and at most 20 per image. A percentage is the model's confidence, not a guarantee, and it works best with objects that are clearly visible and not overlapping.",
           },
           {
             question: "Does real-time camera detection affect privacy?",
@@ -303,7 +303,7 @@ function ObjectDetectionTool() {
           {
             question: "Why does the model take time to load?",
             answer:
-              "The COCO-SSD model is approximately 25MB and loads once when you first visit the page. Subsequent uses within the same session are instant.",
+              "The model is downloaded when you open the page, so the first load takes longer on a slow connection. Your browser may keep it cached afterwards, which makes later visits faster.",
           },
           {
             question: "What is COCO-SSD?",
@@ -313,7 +313,7 @@ function ObjectDetectionTool() {
           {
             question: "Can it detect multiple objects at once?",
             answer:
-              "Yes. The model detects and draws a separate bounding box for every object it recognizes in the frame, whether that's 1 object or 20, and lists each one with its own confidence score.",
+              "Yes. The model detects and draws a separate bounding box for every object it recognizes in the frame, up to a maximum of 20 detections per image, and lists each one with its own confidence score.",
           },
           {
             question: "Does it work on mobile devices?",

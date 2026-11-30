@@ -470,7 +470,7 @@ function WordProcessor() {
           "Type or paste your content into the page below.",
           "Use the toolbar to format text, insert tables, images, and lists.",
           "Drag the markers on the top and side rulers to set custom page margins.",
-          "Export your document as PDF, a fully formatted Word (.docx) file, or plain text.",
+          "Export your document as a PDF, a Word (.docx) file, or plain text.",
         ]}
       />
 
@@ -479,9 +479,9 @@ function WordProcessor() {
         description="A free browser-based word processor with A4 page layout, rich formatting, RTL/Arabic support, and export to .docx and PDF. No account, no download, no signup required."
         body={[
           "Skycally's Word Processor is a full-featured document editor that runs entirely in your browser. It uses the same TipTap editor engine trusted by thousands of developers, delivering a clean A4 page layout with draggable rulers, real margin control, and the formatting tools you expect — headings, bold, italic, underline, text color, highlight, tables, images, bulleted and numbered lists, and text alignment. Your document auto-saves to your browser every 30 seconds, so your work is never lost if you accidentally close the tab.",
-          "Exporting is straightforward. Click the File menu to download your document as a fully formatted .docx file compatible with Microsoft Word, LibreOffice, and Google Docs — all formatting including fonts, colors, bold, lists, tables, and embedded images is preserved. You can also export as PDF using your browser's built-in print dialog, or copy the plain text if you just need the words. For longer documents, Reading Mode eliminates all toolbars and gives you a distraction-free full-screen view.",
+          "Exporting is straightforward. Use the buttons in the toolbar to download your document as a .docx file that opens in Microsoft Word, LibreOffice, and Google Docs. Headings, lists, tables, images, page breaks, text colors, highlights, and basic styles such as bold and italic are converted; fonts depend on the computer that opens the file, so it is worth opening the exported file once to check the layout. You can also export as PDF using your browser's print window (choose Save as PDF), or save the plain text if you just need the words. For longer documents, Reading Mode eliminates all toolbars and gives you a distraction-free full-screen view.",
           "One feature that sets this editor apart is full right-to-left (RTL) writing support. Switch text direction with one click and choose from Arabic-optimized fonts including Cairo, Tajawal, Amiri, and Scheherazade New. This makes it one of the few free browser-based editors that handles Arabic, Hebrew, and other RTL languages correctly without any plugin or extension. The editor also supports Voice Typing on compatible browsers, so you can dictate your document hands-free.",
-          "Because editing happens locally in your browser, the text you type is not uploaded to a server. This makes the editor suitable for sensitive documents — contracts, personal letters, academic work — where privacy matters. The one exception is voice typing: it uses your browser's speech recognition, which in Chrome and Edge sends the audio to Google or Microsoft. There are no file size limits, no page count limits, and no watermarks on exported documents.",
+          "Because editing happens locally in your browser, the text you type is not uploaded to a server. This makes the editor suitable for sensitive documents — contracts, personal letters, academic work — where privacy matters. The one exception is voice typing: it uses your browser's speech recognition, which in Chrome and Edge sends the audio to Google or Microsoft. The tool sets no page or word limit and adds no watermark to exported documents. The automatic copy kept in your browser is limited by your browser's storage, which images count toward.",
         ]}
         faqs={[
           {
@@ -492,7 +492,7 @@ function WordProcessor() {
           {
             question: "Can I export to Microsoft Word (.docx)?",
             answer:
-              "Yes. Click the File menu and choose Export as .docx. The downloaded file preserves all your formatting — fonts, colors, bold, italic, headings, lists, tables, and embedded images — and opens correctly in Microsoft Word, LibreOffice, and Google Docs.",
+              "Yes. Click the Export .docx button in the toolbar. The file includes your headings, lists, tables, images, page breaks, colors, highlights, and basic styles such as bold and italic, and it opens in Microsoft Word, LibreOffice, and Google Docs. Fonts depend on the computer that opens the file, so open it once to check the layout before you send it.",
           },
           {
             question: "Is Arabic and RTL writing supported?",
@@ -517,7 +517,7 @@ function WordProcessor() {
           {
             question: "Is there a page or word count limit?",
             answer:
-              "No. There are no page limits, word limits, or file size restrictions. The editor handles documents of any length, though very large documents (50,000+ words) may become slower depending on your device's performance.",
+              "The tool sets no page or word limit. The editor handles documents of any length, though very large documents (50,000+ words) may become slower depending on your device's performance. The only practical limit is the browser storage used for automatic saving, which is a few megabytes and which images count toward, so export large documents as .docx or PDF.",
           },
           {
             question: "Are my documents private?",

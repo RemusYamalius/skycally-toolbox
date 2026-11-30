@@ -65,9 +65,7 @@ function ArticlePage() {
 
       <h2>The three styles</h2>
       <h3>Pencil</h3>
-      <p>
-        The pencil style is a well-known technique, and it works in four steps:
-      </p>
+      <p>The pencil style is a well-known technique, and it works in four steps:</p>
       <ol>
         <li>Convert the photo to greyscale.</li>
         <li>Make an inverted copy, so that dark areas become light and light areas become dark.</li>
@@ -93,40 +91,42 @@ function ArticlePage() {
       <h3>Edges</h3>
       <p>
         The edges style is different. It uses the Sobel operator, a classic edge-detection method presented by Irwin
-        Sobel and Gary Feldman in 1968. For every pixel, it compares the brightness of the eight surrounding pixels using
-        two small three-by-three grids, one for horizontal change and one for vertical change, and combines them into a
-        single measure of how sharply the brightness changes there. Strong changes, which are edges, become dark lines on
-        a white page. The result is a clean outline drawing, closer to line art than to shading.
+        Sobel and Gary Feldman in 1968. For every pixel, it compares the brightness of the eight surrounding pixels
+        using two small three-by-three grids, one for horizontal change and one for vertical change, and combines them
+        into a single measure of how sharply the brightness changes there. Strong changes, which are edges, become dark
+        lines on a white page. The result is a clean outline drawing, closer to line art than to shading.
       </p>
 
       <h2>Which photos give the best sketches</h2>
       <ul>
         <li>
-          <strong>Clear subjects with good contrast.</strong> The effect works on differences in brightness, so a subject
-          that stands out from its background produces strong lines.
+          <strong>Clear subjects with good contrast.</strong> The effect works on differences in brightness, so a
+          subject that stands out from its background produces strong lines.
         </li>
         <li>
           <strong>Portraits taken in side or soft light.</strong> Shadows on the face give the drawing form. Flat
           lighting gives flat drawings.
         </li>
         <li>
-          <strong>Architecture and objects.</strong> Buildings, bridges, bicycles and furniture have clear outlines, which
-          suits pencil and edges especially well.
+          <strong>Architecture and objects.</strong> Buildings, bridges, bicycles and furniture have clear outlines,
+          which suits pencil and edges especially well.
         </li>
         <li>
           <strong>Landscapes with defined shapes.</strong> Mountains, trees against the sky and rooftops sketch well.
           Large areas of uniform colour, such as a clear sky, stay blank, as they would on paper.
         </li>
       </ul>
-      <p>The worst results come from busy, low-contrast or very noisy photos, where the effect turns texture into scribble.</p>
+      <p>
+        The worst results come from busy, low-contrast or very noisy photos, where the effect turns texture into
+        scribble.
+      </p>
 
       <h2>Preparing your photo</h2>
       <ol>
         <li>
-          <strong>Reduce very large photos first.</strong> The blur step does more work as an image gets bigger, and the
-          charcoal style does more than pencil, so a full-size photo straight from a modern phone camera can take a long
-          time or make the tab unresponsive. Resizing to a smaller size before you start is the simplest way to keep it
-          quick.
+          <strong>Consider reducing very large photos.</strong> Every pixel is processed, so a full-size photo straight
+          from a modern phone camera takes noticeably longer than a smaller one, and the charcoal style does a little
+          more work than pencil. If the page feels slow, resize the photo first.
         </li>
         <li>
           <strong>Crop to the subject.</strong> Remove the empty parts so that the drawing focuses on what matters.

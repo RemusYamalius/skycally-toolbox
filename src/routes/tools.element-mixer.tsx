@@ -254,7 +254,7 @@ const REAL_WORLD: Record<string, string> = {
 const FILTERS: Array<{ id: FilterId; label: string }> = [
   { id: "all", label: "All" },
   { id: "metals", label: "Metals" },
-  { id: "nonmetals", label: "Non-Metals" },
+  { id: "nonmetals", label: "Non-metals & metalloids" },
   { id: "noble", label: "Noble Gases" },
   { id: "lanthanides", label: "Lanthanides" },
   { id: "actinides", label: "Actinides" },

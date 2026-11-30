@@ -26,7 +26,7 @@ export const Route = createFileRoute("/blog/how-to-test-internet-speed-online-fr
             "@type": "Article",
             headline: post.title,
             datePublished: post.date,
-            dateModified: post.date,
+            dateModified: post.updated ?? post.date,
             author: {
               "@type": "Organization",
               name: "Skycally",

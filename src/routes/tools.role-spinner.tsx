@@ -503,8 +503,8 @@ function RoleSpinner() {
         body={[
           "Skycally's Role Spinner takes the awkwardness out of distributing secret roles for social deduction games. Add your players, configure how many Mafia, Doctors, Sheriffs, Citizens — or any custom roles — you want in play, then let the spinner do the rest. A first wheel picks a random player, and a second wheel assigns them a role drawn from the remaining pool, ensuring every game starts with a perfectly fair, fully randomized setup.",
           "The spinner supports any combination of named roles — perfect for Mafia, Werewolf, Secret Hitler, Among Us-style party games, classroom activities, team-building exercises, or any moment when you need to hand out hidden identities without arguments. Role counts are configurable, so you can tailor the game balance for any group size from 4 to 20+ players.",
-          "Everything runs locally in your browser: names and roles never leave your device, making it safe to use even when someone is screen-sharing. Once all roles are assigned, copy the full assignment table with one click for moderators or post-game recaps. The animated dual-wheel presentation builds suspense and makes each reveal a moment.",
-          "Unlike passing folded pieces of paper or whispering roles, the spinner provides a transparent process everyone can watch without seeing each other's results. Each player receives their role privately on their own screen, maintaining the secrecy that social deduction games depend on.",
+          "Everything runs locally in your browser: names and roles are not uploaded anywhere. If you are screen-sharing, make sure the shared screen does not show a role pop-up or the final results table. Once all roles are assigned, copy the full assignment table with one click for moderators or post-game recaps. The animated dual-wheel presentation builds suspense and makes each reveal a moment.",
+          "Unlike passing folded pieces of paper or whispering roles, the spinner gives everyone a transparent, random process. It works on a single device: the role appears in a pop-up for the player whose turn it is, so hold the screen toward that player, or let the narrator run it. The final screen lists every role, so keep it away from the group until the game is over.",
         ]}
         faqs={[
           {
@@ -530,7 +530,7 @@ function RoleSpinner() {
           {
             question: "Is the role assignment private?",
             answer:
-              "Each player's role is revealed on their own screen — other players cannot see it unless they look at the same device. This maintains the secrecy that social deduction games require.",
+              "The spinner runs on one device, and a player's role stays on the screen for as long as the pop-up is open. Turn the screen toward that player (or let the narrator run it), then press Next Player. Do not show the final results table to the group until the game is over, because it lists every role.",
           },
           {
             question: "Can I copy the full assignment list?",
@@ -540,7 +540,7 @@ function RoleSpinner() {
           {
             question: "Does the role assignment stay on the server?",
             answer:
-              "No. All assignments happen locally in your browser. Nothing is sent to any server, making it safe to use with shared screens or in sensitive environments.",
+              "No. All assignments happen locally in your browser, and nothing is sent to a server. If you share your screen, make sure it does not show a role pop-up or the final results table.",
           },
           {
             question: "Can I re-spin if someone gets the wrong role?",

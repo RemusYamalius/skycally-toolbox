@@ -25,7 +25,7 @@ export const Route = createFileRoute("/blog/how-compound-interest-actually-works
             "@type": "Article",
             headline: post.title,
             datePublished: post.date,
-            dateModified: post.date,
+            dateModified: post.updated ?? post.date,
             author: { "@type": "Organization", name: "Skycally", url: "https://skycally.com" },
             publisher: {
               "@type": "Organization",

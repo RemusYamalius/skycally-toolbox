@@ -35,6 +35,8 @@ export interface BlogPost {
   description: string;
   category: string;
   date: string;
+  /** Optional: set when an article is materially updated; used for dateModified in JSON-LD. */
+  updated?: string;
   dateLabel: string;
   author: string;
   ctaToolSlug: string;
@@ -103,6 +105,7 @@ export const blogPosts: BlogPost[] = [
       "Check your download speed, upload speed, ping, and jitter instantly in your browser — no apps, no signup, completely free.",
     category: "Network Tools",
     date: "2026-06-04",
+    updated: "2026-11-29",
     dateLabel: "June 4, 2026",
     author: "Skycally Team",
     ctaToolSlug: "network-speed-test",
@@ -117,6 +120,7 @@ export const blogPosts: BlogPost[] = [
       "Games for friends, science you can play with, quick AI tricks and everyday document chores: what visitors search for, and how it shapes what we build.",
     category: "Insights",
     date: "2026-11-27",
+    updated: "2026-11-29",
     dateLabel: "November 27, 2026",
     author: "Skycally Team",
     ctaToolSlug: "element-mixer",
@@ -131,6 +135,7 @@ export const blogPosts: BlogPost[] = [
       "Why does a party game make people admit things they'd never say otherwise? Self-disclosure, reciprocity and the 'stranger on a train' effect in Truth or Dare.",
     category: "Psychology",
     date: "2026-08-06",
+    updated: "2026-11-29",
     dateLabel: "August 6, 2026",
     author: "Skycally Team",
     ctaToolSlug: "truth-or-dare",
@@ -145,6 +150,7 @@ export const blogPosts: BlogPost[] = [
       "Three checks before any tool is published — a phone test, several browsers and a privacy review — plus what we can't promise and what to do if something breaks.",
     category: "Behind the Scenes",
     date: "2026-11-27",
+    updated: "2026-11-29",
     dateLabel: "November 27, 2026",
     author: "Skycally Team",
     ctaToolSlug: "image-converter",
@@ -159,6 +165,7 @@ export const blogPosts: BlogPost[] = [
       "The real formula behind compound interest, worked examples with actual numbers, why monthly contributions matter, and how interest rate differs from APY.",
     category: "Finance",
     date: "2026-08-08",
+    updated: "2026-11-29",
     dateLabel: "August 8, 2026",
     author: "Skycally Team",
     ctaToolSlug: "compound-interest",
@@ -173,6 +180,7 @@ export const blogPosts: BlogPost[] = [
       "The math behind the gap between salary and take-home pay: Social Security and Medicare tax, the wage base cap high earners hit, and how pre-tax deductions work.",
     category: "Finance",
     date: "2026-08-09",
+    updated: "2026-11-29",
     dateLabel: "August 9, 2026",
     author: "Skycally Team",
     ctaToolSlug: "paycheck-calculator",
@@ -187,6 +195,7 @@ export const blogPosts: BlogPost[] = [
       "What happens in your brain when you solve a jigsaw puzzle: dopamine, flow, why it's used in cognitive research, and why unfinished puzzles are hard to leave.",
     category: "Psychology",
     date: "2026-08-10",
+    updated: "2026-11-29",
     dateLabel: "August 10, 2026",
     author: "Skycally Team",
     ctaToolSlug: "jigsaw-puzzle",
@@ -201,6 +210,7 @@ export const blogPosts: BlogPost[] = [
       "Where attachment theory comes from, what the four adult attachment styles describe, and why your style isn't a fixed label you're stuck with forever.",
     category: "Psychology",
     date: "2026-08-10",
+    updated: "2026-11-29",
     dateLabel: "August 10, 2026",
     author: "Skycally Team",
     ctaToolSlug: "attachment-style-test",
@@ -215,6 +225,7 @@ export const blogPosts: BlogPost[] = [
       "Surprise uploads, account walls after the work, hidden watermarks and fake download buttons: how to spot a risky free online tool and test it on your device.",
     category: "Privacy & Safety",
     date: "2026-11-27",
+    updated: "2026-11-29",
     dateLabel: "November 27, 2026",
     author: "Skycally Team",
     ctaToolSlug: "image-compressor",
@@ -229,6 +240,7 @@ export const blogPosts: BlogPost[] = [
       "Lossless vs lossy compression, when transparency matters, and why WebP usually beats both older formats — plus the exceptions where it doesn't.",
     category: "Image Tools",
     date: "2026-08-12",
+    updated: "2026-11-29",
     dateLabel: "August 12, 2026",
     author: "Skycally Team",
     ctaToolSlug: "image-converter",
@@ -243,6 +255,7 @@ export const blogPosts: BlogPost[] = [
       "A decades-old college tradition keeps resurfacing on new platforms: social comparison, shareable scores, and why a simple checklist is hard to leave.",
     category: "Psychology",
     date: "2026-08-13",
+    updated: "2026-11-29",
     dateLabel: "August 13, 2026",
     author: "Skycally Team",
     ctaToolSlug: "purity-test",

@@ -24,7 +24,7 @@ export const Route = createFileRoute("/blog/why-we-rejected-5-tool-ideas")({
             "@type": "Article",
             headline: post.title,
             datePublished: post.date,
-            dateModified: post.date,
+            dateModified: post.updated ?? post.date,
             author: { "@type": "Organization", name: "Skycally", url: "https://skycally.com" },
             publisher: {
               "@type": "Organization",

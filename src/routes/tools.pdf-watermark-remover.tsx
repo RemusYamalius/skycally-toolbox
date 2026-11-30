@@ -1380,6 +1380,14 @@ function PdfWatermarkRemover() {
     >
       <div className="w-full max-w-2xl mx-auto space-y-5">
         <div
+          role="note"
+          className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-foreground/90"
+        >
+          <strong>Use this tool only on documents you have the right to edit.</strong> It is meant for files you created
+          yourself or have permission to modify. It is not designed to unlock password-protected PDFs or to bypass copy
+          protection.
+        </div>
+        <div
           onDrop={onDrop}
           onDragOver={(e) => e.preventDefault()}
           onClick={() => !file && inputRef.current?.click()}
@@ -1584,7 +1592,7 @@ function PdfWatermarkRemover() {
           "Skycally's PDF Watermark Remover automatically detects and removes three types of watermarks from PDF files: text overlays (including diagonal and rotated watermarks like DRAFT, CONFIDENTIAL, SAMPLE, and COPY), large background image watermarks, and stamp or annotation watermarks. All processing runs locally in your browser using pdf-lib — your document never leaves your device.",
           "The tool works by parsing the PDF content streams directly and identifying elements that match watermark patterns: text blocks with rotated transformation matrices (the diagonal text typical of most watermarks), elements with low opacity or transparency, text matching common watermark keywords, and images covering more than 40% of the page area. Matching elements are surgically removed from the page content while leaving all other text, images, and formatting intact.",
           "When a watermark is embedded so deeply into the page content that it cannot be removed structurally — common with some PDF generators that merge the watermark directly into the base content layer — Advanced Mode is available. Advanced Mode rasterizes each page at 2× resolution using pdfjs-dist, then rebuilds the PDF from high-quality JPEG images. The watermark disappears completely, but the resulting text is no longer selectable or searchable.",
-          "This tool is useful for removing watermarks from documents you have legitimate rights to edit — such as trial software exports, draft documents you authored, or PDFs where you need to remove a watermark you added yourself. Always ensure you have the legal right to modify a document before removing its watermark.",
+          "This tool is meant for documents you have the right to edit: a draft you wrote yourself, a watermark you added earlier, an export from software you are licensed to use, or a file whose owner has given you permission. It is not a way to take other people's work and hide where it came from, and it does not unlock password-protected PDFs or bypass copy protection. If you are not sure you are allowed to change a document, ask the person or organisation that owns it.",
         ]}
         faqs={[
           {
@@ -1625,7 +1633,12 @@ function PdfWatermarkRemover() {
           {
             question: "Does it work on password-protected PDFs?",
             answer:
-              "The tool attempts to open password-protected PDFs in read mode (ignoreEncryption: true), which works for some protection levels. Strongly encrypted PDFs may fail to open. If you receive an error, you will need to remove the password protection first using your PDF reader.",
+              "No. The tool does not unlock or decrypt password-protected PDFs, and it is not designed to bypass password or permission restrictions. If a file is protected and you are allowed to edit it, open it with its password in your PDF reader, save an unprotected copy, and then use this tool on the copy.",
+          },
+          {
+            question: "Is it legal to remove a watermark from a PDF?",
+            answer:
+              "This is general information, not legal advice. Removing a watermark from a document you created, from a draft of your own, or from a file you have permission to edit is normally fine. Removing one from someone else's work in order to use it without permission, or to hide its source, can infringe copyright or break the terms under which the file was shared. Please use the tool only where you have the right to change the document.",
           },
         ]}
       />

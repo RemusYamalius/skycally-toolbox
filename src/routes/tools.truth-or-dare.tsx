@@ -35,9 +35,9 @@ import { RelatedTools } from "@/components/related-tools";
 export const Route = createFileRoute("/tools/truth-or-dare")({
   head: () => {
     const tool = toolBySlug("truth-or-dare", tools);
-    const title = "Truth or Dare Online Spin Generator | Skycally";
+    const title = "Truth or Dare Spinner Online — Spin the Bottle | Skycally";
     const description =
-      "Spin for a random Truth or Dare online, free. 40+ built-in questions and dares, plus a custom randomizer to add your own. No signup, works anywhere.";
+      "Spin the bottle for a random Truth or Dare, free online. 61 truths and 61 dares built in, plus your own custom ones. No signup, works on any device.";
     const base = buildPageMeta({ title, description, path: tool.path });
     return {
       ...base,
@@ -407,7 +407,7 @@ function TruthOrDare() {
             <div className="flex items-center justify-between rounded-lg border border-border bg-card/30 p-3">
               <div>
                 <p className="text-sm font-medium">Use custom only</p>
-                <p className="text-xs text-muted-foreground">Ignore the 40 built-in questions.</p>
+                <p className="text-xs text-muted-foreground">Ignore the built-in questions and dares.</p>
               </div>
               <Switch checked={useCustomOnly} onCheckedChange={setUseCustomOnly} />
             </div>
@@ -519,7 +519,7 @@ function TruthOrDare() {
 
       <ToolSeoContent
         title="Truth or Dare Online Spin Generator — Play with Custom Questions"
-        description="Spin for a random Truth or Dare online. This free truth or dare generator and randomizer includes 40+ built-in questions and dares, plus custom mode to add your own. Browser-based, no signup required."
+        description="Spin for a random Truth or Dare online. This free truth or dare generator and randomizer includes 61 truths and 61 dares built in, plus custom mode to add your own. Browser-based, no signup required."
         body={[
           "Skycally's Truth or Dare online spin generator brings the classic party game to any screen. Choose between Truth, Dare, or Mixed mode and hit Spin to land on a random challenge — no bottle needed. With 61 hand-picked truth questions and 61 creative dare challenges built into the randomizer — plus a fully custom mode where you can add your own — every spin stays fresh and personal.",
           "The built-in questions are designed to be fun and appropriate for most groups, ranging from light-hearted ice-breakers to more revealing personal questions. Dare challenges are creative and engaging without being extreme. For groups who want something more personal or tailored, custom mode lets you replace the built-in deck entirely with your own prompts before you spin.",

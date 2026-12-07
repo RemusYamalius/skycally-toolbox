@@ -618,6 +618,9 @@ export const tools: Tool[] = [
     slug: "image-to-sketch",
     name: "Image to Sketch",
     description: "Transform any photo into a pencil or charcoal sketch instantly.",
+    seoTitle: "Convert Photo to Sketch Online Free — Pencil & Charcoal",
+    seoDescription:
+      "Turn any photo into a pencil, charcoal or edge sketch in your browser. Free, no signup, and your photo is never uploaded.",
     category: "image",
     icon: Pencil,
     path: "/tools/image-to-sketch",

@@ -73,9 +73,9 @@ import {
 export const Route = createFileRoute("/tools/word-processor")({
   head: () =>
     buildPageMeta({
-      title: "Free Online Word Processor — No Signup, No Microsoft Account",
+      title: "Free Online Word Processor — No Signup, Export to Word & PDF",
       description:
-        "Write and format documents free in your browser. No Google account, no Microsoft account needed. Supports Arabic RTL, drag-to-resize margins, and exports to PDF and fully formatted Word. Try Skycally's free word processor now.",
+        "Write documents free in your browser. No account needed. Arabic RTL support, A4 pages, export to Word (.docx), PDF and plain text.",
       path: "/tools/word-processor",
     }),
   component: WordProcessor,

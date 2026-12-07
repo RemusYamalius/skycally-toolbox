@@ -377,9 +377,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "photo-to-sketch-how-the-effect-works",
     path: "/blog/photo-to-sketch-how-the-effect-works",
-    title: "Photo to Sketch: How the Effect Works and What Looks Best",
+    title: "How to Convert a Photo Into a Sketch (Free, Online)",
     description:
-      "How the photo-to-sketch effect works: pencil, charcoal and edge styles, which photos give the best results, and how to prepare an image.",
+      "How to turn a photo into a pencil, charcoal or edge sketch online for free, how the effect works, which photos look best, and how to prepare your image.",
     category: "Guides",
     date: "2026-11-30",
     dateLabel: "November 30, 2026",

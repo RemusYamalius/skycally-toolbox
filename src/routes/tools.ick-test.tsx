@@ -267,7 +267,9 @@ function IckTest() {
                   🤢
                 </span>
                 <h2 className="font-display text-4xl sm:text-6xl font-black tracking-tight drop-shadow">
-                  What gives you<br />the ick?
+                  What gives you
+                  <br />
+                  the ick?
                 </h2>
                 <p className="mt-4 text-base sm:text-lg opacity-90 max-w-md mx-auto">
                   The ick is that sudden, unexplainable turn-off from one tiny thing someone does. Rate 30 of them and
@@ -511,7 +513,10 @@ function IckTest() {
         <div className="mt-8 rounded-xl border border-border bg-card/40 p-4 text-sm text-muted-foreground">
           <p>
             Looking for more social games? Try{" "}
-            <Link to="/tools/would-you-rather" className="text-foreground underline underline-offset-4 hover:opacity-80">
+            <Link
+              to="/tools/would-you-rather"
+              className="text-foreground underline underline-offset-4 hover:opacity-80"
+            >
               Would You Rather
             </Link>
             ,{" "}
@@ -552,8 +557,8 @@ function IckTest() {
         description="A free ick test quiz that turns the TikTok 'ick' into a real score. Rate 30 icks from a 200-strong ick list and get your ick sensitivity score instantly."
         body={[
           "The 'ick' is that sudden, irrational wave of turn-off you feel when someone does one small thing — the way they run for a bus, the way they type, the way they blow on every bite of food. It went viral because everyone has one, and almost nobody can explain it. This ick test quiz makes that feeling measurable: you rate 30 randomly drawn icks and get a percentage that shows how easily you catch one.",
-          "The ick list behind the test contains 200 original icks split across seven categories — appearance, habits, texting, social, dating, food and general behaviour. Each round pulls a balanced sample from the categories you switch on, so no two rounds feel the same, and the same ick rarely appears twice in a row. You can also add your own icks; they get mixed into the pool and are saved in your browser, never uploaded anywhere.",
-          "Your ick sensitivity score is simply the share of cards you marked as an ick, rounded to a whole number. Under 20% puts you in Ick-Proof territory; over 80% and you're One Ick Away from writing someone off over a handshake. Alongside the score you get your biggest ick category, which is usually the more interesting result — plenty of people are relaxed about looks but completely unforgiving about texting habits.",
+          "The ick list behind the test contains 200 original icks split across seven categories — appearance, habits, texting, social, dating, food and general behaviour. Each round pulls a balanced sample from the categories you switch on, so no two rounds feel the same, and no ick appears twice within a round. You can also add your own icks; they get mixed into the pool and are saved in your browser, never uploaded anywhere.",
+          "Your ick sensitivity score is simply the share of cards you marked as an ick, rounded to a whole number. 20% or below puts you in Ick-Proof territory; over 80% and you're One Ick Away from writing someone off over a handshake. Alongside the score you get your biggest ick category, which is usually the more interesting result — plenty of people are relaxed about looks but completely unforgiving about texting habits.",
           "When you finish, the result card builds a Wordle-style emoji grid of your answers (🤢 for icks, 😌 for the ones that didn't bother you) so you can copy and paste it straight into a group chat and compare scores. It's built to be played out loud with friends: the disagreements are the whole point. Nothing is stored on a server, there's no signup, and you can replay with a fresh set of 30 icks as often as you like.",
         ]}
         faqs={[
@@ -575,7 +580,7 @@ function IckTest() {
           {
             question: "How many icks are in the list?",
             answer:
-              "There are 200 hand-written icks across seven categories, plus any custom icks you add yourself. Each round draws 30 of them at random from the categories you have enabled.",
+              "There are 200 hand-written icks across seven categories, plus any custom icks you add yourself. Each round draws 30 of them at random from the categories you have enabled. Every category holds 28 or 29 icks, so if you switch on only one, one or two cards from other categories fill out the round.",
           },
           {
             question: "Is the Ick Test free?",

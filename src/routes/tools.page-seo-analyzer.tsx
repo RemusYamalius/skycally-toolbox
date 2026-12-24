@@ -8,6 +8,7 @@ import { ToolPageShell } from "@/components/tool-page-shell";
 import { HowToUse } from "@/components/how-to-use";
 import ToolSeoContent from "@/components/tool-seo-content";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolUnavailableNotice } from "@/components/tool-unavailable-notice";
 import { CountrySelect } from "@/components/seo/country-select";
 import { buildToolMeta, toolBySlug } from "@/lib/seo";
 import { tools } from "@/lib/tools";
@@ -56,31 +57,35 @@ function PageSeoAnalyzerPage() {
       description="Analyze any URL's Google rankings — see which keywords it ranks for, positions, volumes and traffic. Powered by live Semrush data."
       showFileDisclaimer={false}
     >
+      <ToolUnavailableNotice />
+
       <form onSubmit={onSubmit} className="bg-card border border-border rounded-2xl p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
-            <FileSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <input
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-              placeholder="https://example.com/page-to-analyze"
-              aria-label="Page URL to analyze"
-              className="w-full rounded-xl border border-border bg-background pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-              disabled={loading}
-              maxLength={500}
-            />
+        <fieldset disabled className="m-0 min-w-0 space-y-4 border-0 p-0">
+          <div className="flex flex-col sm:flex-row gap-3">
+            <div className="relative flex-1">
+              <FileSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <input
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                placeholder="https://example.com/page-to-analyze"
+                aria-label="Page URL to analyze"
+                className="w-full rounded-xl border border-border bg-background pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                disabled={loading}
+                maxLength={500}
+              />
+            </div>
+            <CountrySelect value={database} onChange={setDatabase} disabled={loading} />
+            <button
+              type="submit"
+              disabled={loading || !url.trim()}
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-background transition disabled:opacity-50"
+              style={{ background: "var(--cyan-brand)" }}
+            >
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileSearch className="w-4 h-4" />}
+              Analyze
+            </button>
           </div>
-          <CountrySelect value={database} onChange={setDatabase} disabled={loading} />
-          <button
-            type="submit"
-            disabled={loading || !url.trim()}
-            className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-background transition disabled:opacity-50"
-            style={{ background: "var(--cyan-brand)" }}
-          >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileSearch className="w-4 h-4" />}
-            Analyze
-          </button>
-        </div>
+        </fieldset>
       </form>
 
       {result && (
@@ -189,8 +194,7 @@ function PageSeoAnalyzerPage() {
           },
           {
             question: "Is my URL data stored?",
-            answer:
-              "No. URLs are proxied to the Semrush API for the lookup and are not saved or logged.",
+            answer: "No. URLs are proxied to the Semrush API for the lookup and are not saved or logged.",
           },
         ]}
       />

@@ -8,6 +8,7 @@ import { ToolPageShell } from "@/components/tool-page-shell";
 import { HowToUse } from "@/components/how-to-use";
 import ToolSeoContent from "@/components/tool-seo-content";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolUnavailableNotice } from "@/components/tool-unavailable-notice";
 import { buildToolMeta, toolBySlug } from "@/lib/seo";
 import { tools } from "@/lib/tools";
 import { runBacklinkChecker, type BacklinkCheckerResult } from "@/lib/backlink-checker.functions";
@@ -55,41 +56,45 @@ function BacklinkCheckerPage() {
       description="Check any domain's backlink profile — authority score, total links, referring domains and top referrers. No signup."
       showFileDisclaimer={false}
     >
+      <ToolUnavailableNotice />
+
       <form onSubmit={onSubmit} className="bg-card border border-border rounded-2xl p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
-            <Link2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <input
-              value={target}
-              onChange={(e) => setTarget(e.target.value)}
-              placeholder={targetType === "url" ? "https://example.com/page" : "example.com"}
-              aria-label="Domain or URL to check backlinks for"
-              className="w-full rounded-xl border border-border bg-background pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+        <fieldset disabled className="m-0 min-w-0 space-y-4 border-0 p-0">
+          <div className="flex flex-col sm:flex-row gap-3">
+            <div className="relative flex-1">
+              <Link2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <input
+                value={target}
+                onChange={(e) => setTarget(e.target.value)}
+                placeholder={targetType === "url" ? "https://example.com/page" : "example.com"}
+                aria-label="Domain or URL to check backlinks for"
+                className="w-full rounded-xl border border-border bg-background pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                disabled={loading}
+                maxLength={255}
+              />
+            </div>
+            <select
+              value={targetType}
+              onChange={(e) => setTargetType(e.target.value as typeof targetType)}
               disabled={loading}
-              maxLength={255}
-            />
+              className="rounded-xl border border-border bg-card px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
+              aria-label="Target type"
+            >
+              <option value="root_domain">Root domain</option>
+              <option value="domain">Subdomain</option>
+              <option value="url">Exact URL</option>
+            </select>
+            <button
+              type="submit"
+              disabled={loading || !target.trim()}
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-background transition disabled:opacity-50"
+              style={{ background: "var(--cyan-brand)" }}
+            >
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Link2 className="w-4 h-4" />}
+              Check
+            </button>
           </div>
-          <select
-            value={targetType}
-            onChange={(e) => setTargetType(e.target.value as typeof targetType)}
-            disabled={loading}
-            className="rounded-xl border border-border bg-card px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
-            aria-label="Target type"
-          >
-            <option value="root_domain">Root domain</option>
-            <option value="domain">Subdomain</option>
-            <option value="url">Exact URL</option>
-          </select>
-          <button
-            type="submit"
-            disabled={loading || !target.trim()}
-            className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-background transition disabled:opacity-50"
-            style={{ background: "var(--cyan-brand)" }}
-          >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Link2 className="w-4 h-4" />}
-            Check
-          </button>
-        </div>
+        </fieldset>
       </form>
 
       {result && (

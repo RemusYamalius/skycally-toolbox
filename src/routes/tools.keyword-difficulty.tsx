@@ -8,6 +8,7 @@ import { ToolPageShell } from "@/components/tool-page-shell";
 import { HowToUse } from "@/components/how-to-use";
 import ToolSeoContent from "@/components/tool-seo-content";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolUnavailableNotice } from "@/components/tool-unavailable-notice";
 import { CountrySelect } from "@/components/seo/country-select";
 import { buildToolMeta, toolBySlug } from "@/lib/seo";
 import { tools } from "@/lib/tools";
@@ -61,28 +62,32 @@ function KeywordDifficultyPage() {
       description="Check how hard it is to rank on Google for up to 10 keywords at once. Real Semrush difficulty scores. Free, no signup."
       showFileDisclaimer={false}
     >
+      <ToolUnavailableNotice />
+
       <form onSubmit={onSubmit} className="bg-card border border-border rounded-2xl p-5 space-y-4">
-        <textarea
-          value={keywords}
-          onChange={(e) => setKeywords(e.target.value)}
-          placeholder="Enter up to 10 keywords, one per line (or comma-separated)&#10;e.g.&#10;content marketing&#10;seo tools&#10;keyword research"
-          className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring min-h-[120px] font-mono"
-          disabled={loading}
-          maxLength={1000}
-          aria-label="Keywords to check difficulty for"
-        />
-        <div className="flex flex-col sm:flex-row gap-3">
-          <CountrySelect value={database} onChange={setDatabase} disabled={loading} />
-          <button
-            type="submit"
-            disabled={loading || !keywords.trim()}
-            className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-background transition disabled:opacity-50 sm:ml-auto"
-            style={{ background: "var(--cyan-brand)" }}
-          >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Target className="w-4 h-4" />}
-            Check Difficulty
-          </button>
-        </div>
+        <fieldset disabled className="m-0 min-w-0 space-y-4 border-0 p-0">
+          <textarea
+            value={keywords}
+            onChange={(e) => setKeywords(e.target.value)}
+            placeholder="Enter up to 10 keywords, one per line (or comma-separated)&#10;e.g.&#10;content marketing&#10;seo tools&#10;keyword research"
+            className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring min-h-[120px] font-mono"
+            disabled={loading}
+            maxLength={1000}
+            aria-label="Keywords to check difficulty for"
+          />
+          <div className="flex flex-col sm:flex-row gap-3">
+            <CountrySelect value={database} onChange={setDatabase} disabled={loading} />
+            <button
+              type="submit"
+              disabled={loading || !keywords.trim()}
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-background transition disabled:opacity-50 sm:ml-auto"
+              style={{ background: "var(--cyan-brand)" }}
+            >
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Target className="w-4 h-4" />}
+              Check Difficulty
+            </button>
+          </div>
+        </fieldset>
       </form>
 
       {result && result.entries.length > 0 && (

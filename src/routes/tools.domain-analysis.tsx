@@ -8,6 +8,7 @@ import { ToolPageShell } from "@/components/tool-page-shell";
 import { HowToUse } from "@/components/how-to-use";
 import ToolSeoContent from "@/components/tool-seo-content";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolUnavailableNotice } from "@/components/tool-unavailable-notice";
 import { CountrySelect } from "@/components/seo/country-select";
 import { buildToolMeta, toolBySlug } from "@/lib/seo";
 import { tools } from "@/lib/tools";
@@ -56,31 +57,35 @@ function DomainAnalysisPage() {
       description="Estimate any site's organic traffic, keyword count and top ranking pages using live Semrush data. No signup."
       showFileDisclaimer={false}
     >
+      <ToolUnavailableNotice />
+
       <form onSubmit={onSubmit} className="bg-card border border-border rounded-2xl p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
-            <Globe className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <input
-              value={domain}
-              onChange={(e) => setDomain(e.target.value)}
-              placeholder="Enter a domain (e.g. example.com)"
-              aria-label="Domain to analyze"
-              className="w-full rounded-xl border border-border bg-background pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-              disabled={loading}
-              maxLength={255}
-            />
+        <fieldset disabled className="m-0 min-w-0 space-y-4 border-0 p-0">
+          <div className="flex flex-col sm:flex-row gap-3">
+            <div className="relative flex-1">
+              <Globe className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <input
+                value={domain}
+                onChange={(e) => setDomain(e.target.value)}
+                placeholder="Enter a domain (e.g. example.com)"
+                aria-label="Domain to analyze"
+                className="w-full rounded-xl border border-border bg-background pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                disabled={loading}
+                maxLength={255}
+              />
+            </div>
+            <CountrySelect value={database} onChange={setDatabase} disabled={loading} />
+            <button
+              type="submit"
+              disabled={loading || !domain.trim()}
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-background transition disabled:opacity-50"
+              style={{ background: "var(--cyan-brand)" }}
+            >
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Globe className="w-4 h-4" />}
+              Analyze
+            </button>
           </div>
-          <CountrySelect value={database} onChange={setDatabase} disabled={loading} />
-          <button
-            type="submit"
-            disabled={loading || !domain.trim()}
-            className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-background transition disabled:opacity-50"
-            style={{ background: "var(--cyan-brand)" }}
-          >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Globe className="w-4 h-4" />}
-            Analyze
-          </button>
-        </div>
+        </fieldset>
       </form>
 
       {result && (
